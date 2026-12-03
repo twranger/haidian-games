@@ -29,7 +29,7 @@ function players(H){return Object.keys(H.seats).length}
 function stat(A){var o={n:0,c:0,s:0};Object.keys(A||{}).forEach(function(k){var a=A[k];o.n++;o.c+=a.ev.length;o.s+=a.sc});o.c=o.n?(o.c/o.n).toFixed(1):'—';o.s=o.n?(o.s/o.n).toFixed(1):'—';return o}
 function both(g){var n=0,t=0;Object.keys(g.a).forEach(function(k){var b=g.b[k];if(!b)return;t++;if(g.a[k].ev.length>=2&&b.ev.length>=2)n++});return {n:n,t:t}}
 ROOM.start({
- key:'askframe',title:'外向還是內向？',kick:'第 3 節・全班連線',studentUrl:'askframe.html',
+ key:'askframe',title:'外向還是內向？',kick:'UNIT 1 冷確查・全班連線',studentUrl:'askframe.html',
  rules:'<p>平板會問你兩個問題，每一題從同一張清單裡，勾出你做過、能當作證明的事，再替自己打一個分數。</p><p>沒有對錯，外向和內向都很好。只統計全班人數，不公布誰勾了什麼。</p>',
  startLabel:'開始第一題',
  init:function(H){H.g={a:{},b:{}}},
@@ -45,7 +45,7 @@ ROOM.start({
    h+='<div class="cmp"><div class="card"><h2 style="color:#D95D39">問「你外向嗎？」</h2><p class="stat">平均找到 <span class="num" style="color:#D95D39">'+A.c+'</span> 件證據</p><p class="stat">替自己打的外向分數：平均 '+A.s+' 分</p></div>'+
     '<div class="card"><h2 style="color:#2A6F68">問「你內向嗎？」</h2><p class="stat">平均找到 <span class="num" style="color:#2A6F68">'+Bs.c+'</span> 件證據</p><p class="stat">替自己打的外向分數：平均 '+Bs.s+' 分</p></div></div>'+
     '<div class="card warm"><p class="stat">兩題都找到 2 件以上證據的人：'+Bo.n+' / '+Bo.t+' 人</p><p style="font-size:24px">清單一模一樣。問你「外向嗎」，你就去找外向的證據；問你「內向嗎」，你就去找內向的證據。</p></div>'+
-    '<div class="card dark"><p class="stat">題目怎麼問，就決定你去找什麼證據。所以心理測驗的結果，常常讓人覺得「好準」。</p></div>'}
+    '<div class="card dark"><p class="stat">題目怎麼問，就決定你去找什麼證據。查資料、看新聞也一樣：先有答案再去找，就只會找到支持自己的。</p></div>'}
   return h},
  studentView:function(ST,me,api){var g=ST.g||{},q=ST.ph==='a'||ST.ph==='b'?ST.ph:null,h='';
   if(q){var k=q+g.t0,L=api.local[k]||{ev:[]},W=Q[q].word;
