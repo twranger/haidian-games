@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="fresh.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>認識新同學・全班連線</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script src="live.js"></script>
+<script src="room.js"></script>
+<style>
+.words{display:flex;flex-wrap:wrap;gap:10px}
+.w{font-size:clamp(22px,4.6vw,30px);font-weight:900;background:#fff;border:3px solid #E3DED7;border-radius:999px;padding:6px 18px}
+.host .w{font-size:clamp(40px,4.6vw,68px);padding:10px 30px}
+.host .w.sm{font-size:clamp(26px,2.6vw,38px);padding:6px 22px}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.host .ani .w{animation:pop .45s ease-out both}
+@media (prefers-reduced-motion:reduce){.host .ani .w{animation:none}}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.five .btn{font-size:clamp(26px,6vw,40px);padding:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q{font-size:clamp(21px,4vw,27px);font-weight:900;line-height:1.5}
+.hint{display:flex;justify-content:space-between;font-size:17px;color:#475569}
+.huge{font-size:clamp(56px,7vw,110px);font-weight:900;line-height:1}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.bars i{display:block;width:100%;border-radius:8px 8px 0 0;min-height:4px}
+.bars b{font-size:20px}.bars span{font-size:20px;color:#475569}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.row .nm{font-size:30px;font-weight:900;width:90px}
+</style>
+</head>
+<body>
+<script>
+var W=['聰明','勤勞','衝動','愛批評','固執','愛嫉妒'];
+var P={a:{name:'阿明',words:W,col:'#2A6F68'},b:{name:'阿華',words:W.slice().reverse(),col:'#D95D39'}};
+var STEP=1100;
+function players(H){return Object.keys(H.seats).length}
+function chips(words,sm){return '<div class="words">'+words.map(function(w,i){return '<span class="w'+(sm?' sm':'')+'" style="animation-delay:'+(i*STEP/1000)+'s">'+w+'</span>'}).join('')+'</div>'}
+function stat(A){var o={n:0,s:0,h:[0,0,0,0,0],y:0};Object.keys(A||{}).forEach(function(k){var a=A[k];if(a.sc>=1&&a.sc<=5){o.n++;o.s+=a.sc;o.h[a.sc-1]++;if(a.tm===1)o.y++}});o.avg=o.n?(o.s/o.n).toFixed(1):'—';o.p=o.n?Math.round(o.y/o.n*100)+'%':'—';return o}
+function bars(S,col){var m=Math.max(1,Math.max.apply(null,S.h));return '<div class="bars">'+S.h.map(function(c,i){return '<div><b>'+c+'</b><i style="height:'+(c/m*120)+'px;background:'+col+'"></i><span>'+(i+1)+' 分</span></div>'}).join('')+'</div>'}
+function card(who,S){var p=P[who];return '<div class="card"><h2 style="color:'+p.col+'">'+p.name+'</h2><p class="stat">平均 <span style="font-size:64px;color:'+p.col+'">'+S.avg+'</span> 分（'+S.n+' 人）</p>'+bars(S,p.col)+'<p class="stat">想和他同一組：'+S.p+'</p></div>'}
+ROOM.start({
+ key:'newfriend',title:'認識新同學',kick:'第 2 節・全班連線',studentUrl:'newfriend.html',
+ rules:'<p>大螢幕會一個詞、一個詞介紹一位新同學。</p><p>看完以後，在平板上替他打分數：<b>你覺得他好不好相處？</b>1 分是很難相處，5 分是很好相處。</p><p>今天會認識兩位新同學，中間隔一段時間。</p>',
+ startLabel:'開始認識阿明',
+ init:function(H){H.g={a:{},b:{}}},
+ onStart:function(H){H.g={a:{},b:{},t0:Date.now()};H.ph='a'},
+ pub:function(H){var g=H.g;return {g:{t0:g.t0,na:Object.keys(g.a).length,nb:Object.keys(g.b).length}}},
+ onMsg:function(H,d,seat){if(d.t!=='ans')return;var who=H.ph==='a'?'a':H.ph==='b'?'b':null;if(!who||d.who!==who)return;var sc=+d.sc;if(!(sc>=1&&sc<=5))return;H.g[who][seat]={sc:sc,tm:d.tm===1?1:0};return true},
+ act:{pause:function(H){H.ph='pause'},next:function(H){H.g.t0=Date.now();H.ph='b'},reveal:function(H){H.ph='reveal'},back:function(H){H.ph='b'}},
+ bar:function(H){if(H.ph==='a')return '<button class="btn" data-act="pause">先停在這裡，回到簡報</button>';if(H.ph==='pause')return '<button class="btn te" data-act="next">認識第二位新同學：阿華</button>';if(H.ph==='b')return '<button class="btn" data-act="reveal">揭曉</button>';if(H.ph==='reveal')return '<button class="btn gh" data-act="back">回到阿華（還有人沒送出）</button>';return ''},
+ hostView:function(H){var g=H.g,N=players(H),h='';
+  if(H.ph==='a'||H.ph==='b'){var p=P[H.ph],n=Object.keys(g[H.ph]).length;
+   h+='<div class="card dark"><p class="huge">'+p.name+'</p><p class="stat">認識他的人這樣形容他：</p></div><div class="card ani">'+chips(p.words)+'</div>'+
+    '<div class="card"><p class="stat">你覺得'+p.name+'好不好相處？在平板上打 1～5 分。</p><p class="lead">已經送出：'+n+' / '+N+' 人</p></div>'}
+  else if(H.ph==='pause'){var Sa=stat(g.a);h+='<div class="card dark"><p class="huge">阿明：已經有 '+Sa.n+' 人打分數</p><p class="stat">先回到簡報上課。等一下再認識第二位新同學。</p></div>'}
+  else{var A=stat(g.a),B=stat(g.b);
+   h+='<div class="cmp">'+card('a',A)+card('b',B)+'</div>'+
+    '<div class="card warm"><p class="stat">揭曉：兩個人的六個詞一模一樣，只是順序相反！</p><div class="row"><span class="nm" style="color:#2A6F68">阿明</span>'+chips(P.a.words,1)+'</div><div class="row"><span class="nm" style="color:#D95D39">阿華</span>'+chips(P.b.words,1)+'</div></div>'+
+    '<div class="card dark"><p class="stat">先聽到的詞變成第一印象，後面的詞都被它「染上顏色」。</p></div>'}
+  return h},
+ studentView:function(ST,me,api){var g=ST.g||{},who=ST.ph==='a'?'a':ST.ph==='b'?'b':null,h='';
+  if(who){var p=P[who],k=who+g.t0,L=api.local[k]||{};
+   if(L.sent)h+='<h1>送出了！</h1><p class="lead">你給'+p.name+' '+L.sc+' 分。看大螢幕，等老師。</p>';
+   else h+='<h1>新同學'+p.name+'</h1><p class="q">認識他的人這樣形容他（從左到右）：</p>'+chips(p.words)+
+    '<p class="q">① 你覺得'+p.name+'好不好相處？</p><div class="five">'+[1,2,3,4,5].map(function(v){return '<button class="btn '+(L.sc===v?'te on':'gh')+'" data-act="sc" data-arg="'+v+'">'+v+'</button>'}).join('')+'</div><div class="hint"><span>1 很難相處</span><span>5 很好相處</span></div>'+
+    '<p class="q">② 分組做報告時，你想和'+p.name+'同一組嗎？</p><div class="two"><button class="btn '+(L.tm===1?'te on':'gh')+'" data-act="tm" data-arg="1">想</button><button class="btn '+(L.tm===0?'te on':'gh')+'" data-act="tm" data-arg="0">不想</button></div>'+
+    '<button class="btn" data-act="send" '+(L.sc&&L.tm!=null?'':'disabled')+'>送出</button>'}
+  else if(ST.ph==='reveal'){var la=null,lb=null;Object.keys(api.local).forEach(function(k){var v=api.local[k];if(v&&v.sent){if(k.charAt(0)==='a')la=v.sc;else if(k.charAt(0)==='b')lb=v.sc}});
+   h+='<h1>看大螢幕！</h1><div class="card"><p class="stat">你給阿明 '+(la||'—')+' 分、阿華 '+(lb||'—')+' 分。</p><p class="lead">兩個人的六個詞一模一樣，只是順序相反。</p></div>'}
+  else h+='<h1>先看簡報</h1><p class="lead">等一下還會認識第二位新同學。平板先放著。</p>';
+  return h},
+ sact:(function(){function key(ST){return (ST.ph==='a'?'a':'b')+ST.g.t0}
+  function set(f){return function(ST,me,api,v){var k=key(ST),L=api.local[k]||{};L[f]=+v;api.local[k]=L;api.save()}}
+  return {sc:set('sc'),tm:set('tm'),send:function(ST,me,api){var k=key(ST),L=api.local[k]||{};if(!(L.sc&&L.tm!=null))return;api.send({t:'ans',who:ST.ph==='a'?'a':'b',sc:L.sc,tm:L.tm});L.sent=1;api.local[k]=L;api.save()}}})()
+});
+</script>
+</body>
+</html>
