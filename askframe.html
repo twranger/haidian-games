@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="fresh.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>外向還是內向・全班連線</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script src="live.js"></script>
+<script src="room.js"></script>
+<style>
+.list{display:flex;flex-direction:column;gap:8px}
+.list .btn{font-size:clamp(19px,4vw,24px);font-weight:700;text-align:left;padding:12px 16px}
+.eleven{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.eleven .btn{font-size:clamp(17px,3.6vw,24px);padding:10px 0}
+.q{font-size:clamp(22px,4.2vw,30px);font-weight:900;line-height:1.45}
+.hint{display:flex;justify-content:space-between;font-size:17px;color:#475569}
+.huge{font-size:clamp(56px,7vw,110px);font-weight:900;line-height:1}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.num{font-size:64px;font-weight:900;line-height:1.1}
+</style>
+</head>
+<body>
+<script>
+var B=['下課常和一群同學一起玩','喜歡自己一個人看書或畫畫','在班上敢舉手回答問題','到新地方，會先在旁邊看一看','喜歡在大家面前表演或報告','和一兩個好朋友聊天，比和一大群人玩開心','很容易和新同學聊起來','做事以前，喜歡先想清楚','生日喜歡辦熱鬧的派對','安靜的時候，覺得很放鬆'];
+var Q={a:{word:'外向',col:'#D95D39'},b:{word:'內向',col:'#2A6F68'}};
+function players(H){return Object.keys(H.seats).length}
+function stat(A){var o={n:0,c:0,s:0};Object.keys(A||{}).forEach(function(k){var a=A[k];o.n++;o.c+=a.ev.length;o.s+=a.sc});o.c=o.n?(o.c/o.n).toFixed(1):'—';o.s=o.n?(o.s/o.n).toFixed(1):'—';return o}
+function both(g){var n=0,t=0;Object.keys(g.a).forEach(function(k){var b=g.b[k];if(!b)return;t++;if(g.a[k].ev.length>=2&&b.ev.length>=2)n++});return {n:n,t:t}}
+ROOM.start({
+ key:'askframe',title:'外向還是內向？',kick:'UNIT 1 冷確查・全班連線',studentUrl:'askframe.html',
+ rules:'<p>平板會問你兩個問題，每一題從同一張清單裡，勾出你做過、能當作證明的事，再替自己打一個分數。</p><p>沒有對錯，外向和內向都很好。只統計全班人數，不公布誰勾了什麼。</p>',
+ startLabel:'開始第一題',
+ init:function(H){H.g={a:{},b:{}}},
+ onStart:function(H){H.g={a:{},b:{},t0:Date.now()};H.ph='a'},
+ pub:function(H){var g=H.g;return {g:{t0:g.t0}}},
+ onMsg:function(H,d,seat){if(d.t!=='ans'||d.q!==H.ph||(H.ph!=='a'&&H.ph!=='b'))return;var sc=+d.sc;if(!(sc>=0&&sc<=10))return;
+  var ev=(Array.isArray(d.ev)?d.ev:[]).map(Number).filter(function(i,j,a){return i>=0&&i<B.length&&a.indexOf(i)===j});H.g[H.ph][seat]={ev:ev,sc:sc};return true},
+ act:{next:function(H){H.g.t1=Date.now();H.ph='b'},reveal:function(H){H.ph='reveal'},back:function(H){H.ph='b'}},
+ bar:function(H){if(H.ph==='a')return '<button class="btn te" data-act="next">換第二題</button>';if(H.ph==='b')return '<button class="btn" data-act="reveal">揭曉</button>';if(H.ph==='reveal')return '<button class="btn gh" data-act="back">回到第二題（還有人沒送出）</button>';return ''},
+ hostView:function(H){var g=H.g,N=players(H),h='';
+  if(H.ph==='a'||H.ph==='b'){var q=Q[H.ph];h+='<div class="card dark"><p class="stat">第 '+(H.ph==='a'?'一':'二')+' 題</p><p class="huge">你是一個<span style="color:'+(H.ph==='a'?'#F2A65A':'#8FD3C9')+'">'+q.word+'</span>的人嗎？</p><p class="stat">在平板上勾出能證明的事，再替自己打分數。</p></div><div class="card"><p class="stat">已經送出：'+Object.keys(g[H.ph]).length+' / '+N+' 人</p></div>'}
+  else{var A=stat(g.a),Bs=stat(g.b),Bo=both(g);
+   h+='<div class="cmp"><div class="card"><h2 style="color:#D95D39">問「你外向嗎？」</h2><p class="stat">平均找到 <span class="num" style="color:#D95D39">'+A.c+'</span> 件證據</p><p class="stat">替自己打的外向分數：平均 '+A.s+' 分</p></div>'+
+    '<div class="card"><h2 style="color:#2A6F68">問「你內向嗎？」</h2><p class="stat">平均找到 <span class="num" style="color:#2A6F68">'+Bs.c+'</span> 件證據</p><p class="stat">替自己打的外向分數：平均 '+Bs.s+' 分</p></div></div>'+
+    '<div class="card warm"><p class="stat">兩題都找到 2 件以上證據的人：'+Bo.n+' / '+Bo.t+' 人</p><p style="font-size:24px">清單一模一樣。問你「外向嗎」，你就去找外向的證據；問你「內向嗎」，你就去找內向的證據。</p></div>'+
+    '<div class="card dark"><p class="stat">題目怎麼問，就決定你去找什麼證據。查資料、看新聞也一樣：先有答案再去找，就只會找到支持自己的。</p></div>'}
+  return h},
+ studentView:function(ST,me,api){var g=ST.g||{},q=ST.ph==='a'||ST.ph==='b'?ST.ph:null,h='';
+  if(q){var k=q+g.t0,L=api.local[k]||{ev:[]},W=Q[q].word;
+   if(L.sent)h+='<h1>送出了！</h1><p class="lead">你勾了 '+L.ev.length+' 件事。看大螢幕，等老師。</p>';
+   else h+='<h1>第 '+(q==='a'?'一':'二')+' 題：你是一個'+W+'的人嗎？</h1><p class="q">① 勾出你做過、能證明你「'+W+'」的事（可以勾很多個，也可以都不勾）</p><div class="list">'+
+    B.map(function(t,i){var on=L.ev.indexOf(i)>=0;return '<button class="btn '+(on?'te on':'gh')+'" data-act="ev" data-arg="'+i+'" aria-pressed="'+on+'">'+(on?'已勾：':'')+t+'</button>'}).join('')+'</div>'+
+    '<p class="q">② 你覺得自己有多外向？</p><div class="eleven">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(v){return '<button class="btn '+(L.sc===v?'te on':'gh')+'" data-act="sc" data-arg="'+v+'">'+v+'</button>'}).join('')+'</div><div class="hint"><span>0 一點也不外向</span><span>10 非常外向</span></div>'+
+    '<button class="btn" data-act="send" '+(L.sc!=null?'':'disabled')+'>送出</button>'}
+  else if(ST.ph==='reveal'){var ca=null,cb=null;Object.keys(api.local).forEach(function(k){var v=api.local[k];if(v&&v.sent){if(k.charAt(0)==='a')ca=v.ev.length;else if(k.charAt(0)==='b')cb=v.ev.length}});
+   h+='<h1>看大螢幕！</h1><div class="card"><p class="stat">問你外向時，你找到 '+(ca==null?'—':ca)+' 件證據；問你內向時，你找到 '+(cb==null?'—':cb)+' 件。</p><p class="lead">兩題用的是同一張清單。</p></div>'}
+  else h+='<h1>看大螢幕！</h1><p class="lead">等老師開始。</p>';
+  return h},
+ sact:(function(){function key(ST){return ST.ph+ST.g.t0}
+  return {ev:function(ST,me,api,v){var k=key(ST),L=api.local[k]||{ev:[]},i=+v,j=L.ev.indexOf(i);if(j>=0)L.ev.splice(j,1);else L.ev.push(i);api.local[k]=L;api.save()},
+   sc:function(ST,me,api,v){var k=key(ST),L=api.local[k]||{ev:[]};L.sc=+v;api.local[k]=L;api.save()},
+   send:function(ST,me,api){var k=key(ST),L=api.local[k]||{ev:[]};if(L.sc==null)return;api.send({t:'ans',q:ST.ph,ev:L.ev,sc:L.sc});L.sent=1;api.local[k]=L;api.save()}}})()
+});
+</script>
+</body>
+</html>
