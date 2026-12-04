@@ -56,6 +56,7 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={pk:{}};H.ph='ready'},
  pub:function(H){var g=H.g;return {g:{t0:g.t0,n:Object.keys(g.pk||{}).length,open:H.ph==='real'||H.ph==='sum'}}},
+ waiting:function(H){if(H.ph!=='play')return null;var P=H.g.pk||{};return {label:'還沒選完',doneText:'選完了',seats:Object.keys(H.seats).filter(function(s){return !P[s]||Object.keys(P[s]).length<T.length})}},
  onMsg:function(H,d,seat){if(d.t==='pk'&&H.ph==='play'&&d.p){var p={};T.forEach(function(t){if(BY[d.p[t.id]])p[t.id]=d.p[t.id]});H.g.pk[seat]=p;return true}},
  tick:function(H){if(H.ph==='play'&&Date.now()-H.g.t0>=DUR*1000){H.ph='pop';return true}},
  tickText:function(H){return '還剩 '+Math.max(0,Math.ceil(DUR-(Date.now()-H.g.t0)/1000))+' 秒'},

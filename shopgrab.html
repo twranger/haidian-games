@@ -63,6 +63,7 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={cart:{}};H.ph='ready'},
  pub:function(H){var g=H.g,open=H.ph==='rank1'||H.ph==='rank2'||H.ph==='sum';return {g:{t0:g.t0,n:Object.keys(g.cart||{}).length,top:open?ranks(g,H.ph==='rank1'?shown:real).slice(0,3):null}}},
+ waiting:function(H){if(H.ph!=='play')return null;var C=H.g.cart||{};return {label:'還沒買任何東西',doneText:'買了東西',seats:Object.keys(H.seats).filter(function(s){return !C[s]||!C[s].length})}},
  onMsg:function(H,d,seat){if(d.t==='cart'&&H.ph==='play'){var c=(d.items||[]).filter(function(i){return BY[i]});if(cost(c)<=START){H.g.cart[seat]=c;return true}}},
  tick:function(H){if(H.ph==='play'&&Date.now()-H.g.t0>=DUR*1000){H.ph='rank1';return true}},
  tickText:function(H){return '還剩 '+Math.max(0,Math.ceil(DUR-(Date.now()-H.g.t0)/1000))+' 秒'},
