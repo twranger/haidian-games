@@ -10,25 +10,33 @@
 <script src="live.js"></script>
 <script src="room.js"></script>
 <script src="icons.js"></script>
-<link rel="stylesheet" href="taijiang/taijiang.css">
+<link rel="stylesheet" href="taijiang/taijiang.css?v=2">
 </head>
 <body>
-<script src="taijiang/rules.js"></script>
-<script src="taijiang/views.js"></script>
+<script src="taijiang/grid.js?v=2"></script>
+<script src="taijiang/rules.js?v=2"></script>
+<script src="taijiang/views.js?v=2"></script>
 <script>
 ROOM.start({
  key:'taijiang',title:'台江十六寮',kick:'策略遊戲・全班連線',studentUrl:'taijiang.html',minPlayers:1,
- rules:TJ.rulesHtml,
+ rules:TJV.rulesHtml,
  startLabel:'分好寮，進入 1823 年',
  init:function(H){H.g={}},
- onStart:function(H){TJ.setup(H);H.ph='intro'},
+ onStart:function(H){var L=window._tjLoad;
+  if(L&&L.g&&L.g.P){H.g=L.g;Object.keys(H.seats).forEach(function(s){TJ.join(H,+s)});window._tjLoad=null}
+  else TJ.setup(H);
+  H.ph='game'},
+ onJoin:function(H,seat){if(H.ph!=='lobby')TJ.join(H,seat)},
  pub:function(H){return {g:TJ.pub(H)}},
  onMsg:function(H,d,seat){return TJ.onMsg(H,d,seat)},
+ tick:function(H){return H.ph==='game'&&TJ.tick(H)},
+ waiting:function(H){var g=H.g;if(H.ph!=='game'||!g||g.step!=='alloc')return null;
+  return {label:'人丁還沒安排好',doneText:'安排好了',seats:Object.keys(g.P).filter(function(s){return !TJ.isBot(s)&&!g.P[s].sent})}},
  act:{
-  plan:function(H){TJ.beginYear(H)},
-  settle:function(H){TJ.settle(H)},
-  next:function(H){TJ.nextYear(H)},
-  back:function(H){H.ph='plan'}
+  stake:function(H){if(H.g.step!=='intro')return false;TJ.startStake(H)},
+  skip:function(H){var g=H.g,now=Date.now();if(g.step==='stake'||g.step==='alloc')g.until=now;else if(g.step==='dispute')g.dis.forEach(function(D){if(D.st!=='done')D.until=now});else return false},
+  dispute:function(H){if(H.g.step!=='harvest')return false;TJ.startDisputes(H)},
+  save:function(H){TJV.download(H);return false}
  },
  bar:function(H){return TJV.bar(H)},
  hostView:function(H){return TJV.host(H)},
