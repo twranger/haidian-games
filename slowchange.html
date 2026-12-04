@@ -48,6 +48,7 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={f:{}};H.ph='ready'},
  pub:function(H){var g=H.g;return {g:{t0:g.t0,n:Object.keys(g.f||{}).length,f:H.ph==='reveal'?g.f:null}}},
+ waiting:function(H){var F=H.g.f||{};if(H.ph==='play')return {label:'還沒按「我發現了」',doneText:'按了',seats:Object.keys(H.seats).filter(function(s){return !F[s]||F[s].s==null})};if(H.ph==='answer')return {label:'還沒寫出哪裡變了',doneText:'寫好了',seats:Object.keys(H.seats).filter(function(s){return !F[s]||!F[s].w})};return null},
  onMsg:function(H,d,seat){var g=H.g;if(d.t==='found'&&H.ph==='play'&&!g.f[seat]){g.f[seat]={s:Math.round((Date.now()-g.t0)/100)/10,w:''};return true}
   if(d.t==='what'&&(H.ph==='play'||H.ph==='answer')){g.f[seat]=g.f[seat]||{s:null,w:''};g.f[seat].w=d.v;return true}},
  tick:function(H){window._H=H;if(H.ph==='play'&&Date.now()-H.g.t0>=DUR*1000){H.ph='answer';return true}},

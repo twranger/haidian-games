@@ -69,6 +69,7 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={ans:{}};H.ph='ready'},
  pub:function(H){var g=H.g;return {g:{t0:g.t0,n:Object.keys(g.ans||{}).length,ans:H.ph==='reveal'||H.ph==='replay'||H.ph==='sum'?g.ans:null}}},
+ waiting:function(H){if(H.ph!=='answer')return null;var A=H.g.ans||{};return {label:'還沒送出答案',seats:Object.keys(H.seats).filter(function(s){return !A[s]})}},
  onMsg:function(H,d,seat){if(d.t==='ans'&&(H.ph==='answer'||H.ph==='play')){H.g.ans[seat]={n:+d.n||0,what:Array.isArray(d.what)?d.what.slice(0,6):[]};return true}},
  tick:function(H){var g=H.g;window._H=H;if((H.ph==='play'||H.ph==='replay')&&Date.now()-g.t0>=DUR*1000){H.ph=H.ph==='play'?'answer':'sum';return true}},
  act:{

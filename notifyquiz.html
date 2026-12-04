@@ -70,7 +70,8 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={sc:{}};H.ph='ready'},
  pub:function(H){var g=H.g;return {g:{t0:g.t0,top:H.ph==='reveal'?rankList(g).slice(0,3):null}}},
- onMsg:function(H,d,seat){if(d.t==='sc'&&(H.ph==='play'||H.ph==='wait')){H.g.sc[seat]={s:Math.max(0,Math.min(2000,+d.s||0)),n:+d.n||0,q:+d.q||0,l:+d.l||0};return false}},
+ waiting:function(H){if(H.ph!=='wait'&&H.ph!=='reveal')return null;var S=H.g.sc||{};return {label:'成績還沒傳到',doneText:'傳到了',seats:Object.keys(H.seats).filter(function(s){return !S[s]})}},
+ onMsg:function(H,d,seat){if(d.t==='sc'&&(H.ph==='play'||H.ph==='wait')){H.g.sc[seat]={s:Math.max(0,Math.min(2000,+d.s||0)),n:+d.n||0,q:+d.q||0,l:+d.l||0};return H.ph!=='play'}},
  tick:function(H){var g=H.g;if(H.ph==='play'){if(Date.now()-g.t0>=DUR*1000){H.ph='wait';g.w=Date.now();}return true}
   if(H.ph==='wait'&&Date.now()-g.w>=2500){H.ph='reveal';return true}},
  act:{go:function(H){H.g.t0=Date.now();H.g.sc={};H.ph='play'},cmp:function(H){H.ph='cmp'}},
