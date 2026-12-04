@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1021" width="1000" height="1021">
+  <title>1830 年・改道後七年（台江十六寮底圖）</title>
+  <defs>
+    <clipPath id="canvas-clip">
+      <rect x="0" y="0" width="1000" height="1021"/>
+    </clipPath>
+    <pattern id="pat-land" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#F4EFE6"/>
+      <path d="M4,10 h9 M22,26 h8" stroke="#DFD7C8" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="28" cy="10" r="0.9" fill="#DDD4C4"/>
+      <circle cx="10" cy="27" r="0.9" fill="#DDD4C4"/>
+    </pattern>
+    <pattern id="pat-newland" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#DCEAE4"/>
+      <path d="M-4,20 L20,-4 M-4,0 L0,-4 M16,24 L24,16" stroke="#2A6F68" stroke-width="1.1" opacity="0.28"/>
+      <circle cx="6" cy="6" r="1.2" fill="#2A6F68" opacity="0.35"/>
+      <circle cx="15" cy="14" r="1.1" fill="#2A6F68" opacity="0.32"/>
+      <path d="M12,6 v-3 M14,6 l1,-3" stroke="#2A6F68" stroke-width="0.9" opacity="0.34" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="pat-tidal" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#D5E4EA"/>
+      <circle cx="3" cy="3" r="1.0" fill="#205E86" opacity="0.38"/>
+      <circle cx="9" cy="8" r="1.0" fill="#8C7A5B" opacity="0.45"/>
+      <path d="M1,9 h4" stroke="#205E86" stroke-width="0.8" opacity="0.25" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="pat-water-wave" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M4,8 q6,-3 12,0 t12,0" fill="none" stroke="#205E86" stroke-width="1.1" opacity="0.22" stroke-linecap="round"/>
+      <path d="M20,18 q6,-3 12,0 t12,0" fill="none" stroke="#205E86" stroke-width="1.0" opacity="0.18" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="pat-sea-wave" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M3,8 q5,-3 10,0 t10,0 t10,0" fill="none" stroke="#FAF7F2" stroke-width="1.1" opacity="0.28" stroke-linecap="round"/>
+      <path d="M12,17 q5,-3 10,0 t10,0" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.12" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans TC', 'Noto Sans CJK TC', 'Droid Sans Fallback', sans-serif; }
+    .liao-label {
+      font-size: 17px;
+      font-weight: 700;
+      fill: #1E242B;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+    .liao-label-ghost {
+      font-size: 16px;
+      font-weight: 500;
+      fill: #334E68;
+      opacity: 0.72;
+      paint-order: stroke;
+      stroke: #C8E0EE;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .anchor-label {
+      font-size: 16px;
+      font-weight: 500;
+      fill: #475569;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .port-label {
+      font-size: 16px;
+      font-weight: 700;
+      fill: #205E86;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .water-title {
+      font-size: 22px;
+      font-weight: 700;
+      fill: #205E86;
+      letter-spacing: 5px;
+      paint-order: stroke;
+      stroke: #EBF4F9;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .river-title {
+      font-size: 16px;
+      font-weight: 700;
+      fill: #205E86;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .newland-title {
+      font-size: 18px;
+      font-weight: 700;
+      fill: #2A6F68;
+      letter-spacing: 2px;
+      paint-order: stroke;
+      stroke: #F0F7F6;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .credit-text {
+      font-size: 11.5px;
+      font-weight: 400;
+      fill: #475569;
+    }
+      .port-label { font-size: 17px; font-weight: 700; fill: #205E86; paint-order: stroke; stroke: #FAF7F2; stroke-width: 4.5px; stroke-linejoin: round; }
+    .port-note { font-size: 14px; font-weight: 500; fill: #334E68; paint-order: stroke; stroke: #FAF7F2; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+  <g id="land">
+    <rect x="0" y="0" width="1000" height="1021" fill="url(#pat-land)"/>
+  </g>
+  <g id="sea" clip-path="url(#canvas-clip)">
+    <path id="sea-1830s" class="sea" data-name="台灣海峽" d="M38.0,-60.0 L-13.0,-60.0 L-18.5,-61.7 L-33.5,-64.4 L-53.4,-65.4 L-76.4,-63.0 L-98.5,-63.7 L-113.7,-62.8 L-134.6,-60.2 L-160.4,-54.0 L-166.7,-51.5 L-207.7,-26.4 L-212.5,-22.9 L-215.4,-19.6 L-218.7,-14.5 L-228.9,3.1 L-235.1,20.5 L-237.4,28.5 L-237.9,32.2 L-241.8,100.3 L-239.0,133.6 L-233.9,159.8 L-227.8,177.9 L-223.9,186.8 L-213.3,203.3 L-200.0,216.5 L-187.5,224.4 L-182.9,226.8 L-172.9,229.9 L-162.4,232.4 L-141.3,233.3 L-120.6,244.0 L-109.8,256.6 L-100.8,268.1 L-93.8,284.9 L-87.5,303.1 L-83.8,325.0 L-80.0,354.8 L-78.6,371.9 L-77.2,383.1 L-69.6,419.1 L-67.7,431.8 L-66.7,443.7 L-65.5,476.0 L-63.1,517.0 L-62.9,555.5 L-61.7,567.5 L-58.6,588.8 L-57.4,600.7 L-57.0,611.8 L-57.5,633.3 L-59.0,663.1 L-60.9,688.0 L-61.9,713.3 L-61.5,727.5 L-59.9,741.0 L-53.6,772.8 L-47.2,796.7 L-38.2,836.5 L-34.2,852.2 L-19.4,887.3 L-9.9,911.4 L0.4,930.1 L3.2,933.7 L6.6,939.7 L10.7,948.6 L16.2,963.3 L20.5,969.6 L32.4,979.8 L41.7,987.0 L54.3,998.6 L60.1,1003.2 L83.9,1011.7 L96.9,1019.7 L100.9,1020.7 L108.8,1025.2 L120.7,1030.3 L133.3,1034.7 L142.7,1037.2 L162.5,1040.8 L182.0,1040.3 L226.2,1040.4 L239.1,1040.9 L264.2,1043.8 L276.2,1043.8 L287.4,1042.5 L310.3,1036.6 L325.4,1034.3 L355.4,1031.1 L397.5,1028.3 L406.1,1025.8 L416.9,1021.1 L429.2,1012.9 L431.8,1009.7 L433.4,1005.2 L433.4,1003.0 L420.4,979.8 L415.8,972.6 L403.5,955.7 L393.6,937.4 L388.3,928.9 L376.1,914.6 L361.8,896.4 L354.2,888.9 L335.3,874.1 L316.6,856.5 L308.4,851.7 L296.3,848.4 L289.6,845.9 L285.9,843.9 L268.8,833.6 L260.8,828.2 L253.3,823.9 L244.3,817.7 L242.0,815.7 L238.1,811.7 L225.7,795.1 L209.7,776.4 L204.2,768.7 L197.0,757.6 L194.8,755.0 L188.2,747.9 L175.3,736.1 L168.5,728.3 L154.4,707.4 L150.7,699.8 L149.4,692.5 L149.4,686.7 L150.0,681.2 L154.6,667.6 L159.9,653.9 L167.5,629.5 L168.7,616.2 L170.7,578.8 L170.6,562.3 L168.1,536.5 L167.4,516.3 L166.1,507.6 L163.4,503.1 L162.9,501.5 L162.7,496.2 L163.5,482.9 L160.1,452.8 L158.4,443.3 L153.8,429.2 L147.9,417.8 L136.7,394.2 L130.7,385.5 L116.7,369.2 L110.0,359.4 L104.3,347.2 L93.6,326.0 L90.3,315.5 L88.7,306.4 L86.6,285.8 L85.6,271.8 L85.3,259.2 L86.0,242.3 L86.6,241.0 L87.5,240.3 L90.0,240.0 L87.2,231.7 L87.7,226.0 L86.0,225.7 L84.6,224.2 L78.0,205.1 L64.0,155.1 L52.0,95.1 L44.0,29.9 Z" fill="#8FBAD3" stroke="#205E86" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M38.0,-60.0 L-13.0,-60.0 L-18.5,-61.7 L-33.5,-64.4 L-53.4,-65.4 L-76.4,-63.0 L-98.5,-63.7 L-113.7,-62.8 L-134.6,-60.2 L-160.4,-54.0 L-166.7,-51.5 L-207.7,-26.4 L-212.5,-22.9 L-215.4,-19.6 L-218.7,-14.5 L-228.9,3.1 L-235.1,20.5 L-237.4,28.5 L-237.9,32.2 L-241.8,100.3 L-239.0,133.6 L-233.9,159.8 L-227.8,177.9 L-223.9,186.8 L-213.3,203.3 L-200.0,216.5 L-187.5,224.4 L-182.9,226.8 L-172.9,229.9 L-162.4,232.4 L-141.3,233.3 L-120.6,244.0 L-109.8,256.6 L-100.8,268.1 L-93.8,284.9 L-87.5,303.1 L-83.8,325.0 L-80.0,354.8 L-78.6,371.9 L-77.2,383.1 L-69.6,419.1 L-67.7,431.8 L-66.7,443.7 L-65.5,476.0 L-63.1,517.0 L-62.9,555.5 L-61.7,567.5 L-58.6,588.8 L-57.4,600.7 L-57.0,611.8 L-57.5,633.3 L-59.0,663.1 L-60.9,688.0 L-61.9,713.3 L-61.5,727.5 L-59.9,741.0 L-53.6,772.8 L-47.2,796.7 L-38.2,836.5 L-34.2,852.2 L-19.4,887.3 L-9.9,911.4 L0.4,930.1 L3.2,933.7 L6.6,939.7 L10.7,948.6 L16.2,963.3 L20.5,969.6 L32.4,979.8 L41.7,987.0 L54.3,998.6 L60.1,1003.2 L83.9,1011.7 L96.9,1019.7 L100.9,1020.7 L108.8,1025.2 L120.7,1030.3 L133.3,1034.7 L142.7,1037.2 L162.5,1040.8 L182.0,1040.3 L226.2,1040.4 L239.1,1040.9 L264.2,1043.8 L276.2,1043.8 L287.4,1042.5 L310.3,1036.6 L325.4,1034.3 L355.4,1031.1 L397.5,1028.3 L406.1,1025.8 L416.9,1021.1 L429.2,1012.9 L431.8,1009.7 L433.4,1005.2 L433.4,1003.0 L420.4,979.8 L415.8,972.6 L403.5,955.7 L393.6,937.4 L388.3,928.9 L376.1,914.6 L361.8,896.4 L354.2,888.9 L335.3,874.1 L316.6,856.5 L308.4,851.7 L296.3,848.4 L289.6,845.9 L285.9,843.9 L268.8,833.6 L260.8,828.2 L253.3,823.9 L244.3,817.7 L242.0,815.7 L238.1,811.7 L225.7,795.1 L209.7,776.4 L204.2,768.7 L197.0,757.6 L194.8,755.0 L188.2,747.9 L175.3,736.1 L168.5,728.3 L154.4,707.4 L150.7,699.8 L149.4,692.5 L149.4,686.7 L150.0,681.2 L154.6,667.6 L159.9,653.9 L167.5,629.5 L168.7,616.2 L170.7,578.8 L170.6,562.3 L168.1,536.5 L167.4,516.3 L166.1,507.6 L163.4,503.1 L162.9,501.5 L162.7,496.2 L163.5,482.9 L160.1,452.8 L158.4,443.3 L153.8,429.2 L147.9,417.8 L136.7,394.2 L130.7,385.5 L116.7,369.2 L110.0,359.4 L104.3,347.2 L93.6,326.0 L90.3,315.5 L88.7,306.4 L86.6,285.8 L85.6,271.8 L85.3,259.2 L86.0,242.3 L86.6,241.0 L87.5,240.3 L90.0,240.0 L87.2,231.7 L87.7,226.0 L86.0,225.7 L84.6,224.2 L78.0,205.1 L64.0,155.1 L52.0,95.1 L44.0,29.9 Z" fill="url(#pat-sea-wave)" stroke="none" pointer-events="none"/>
+  </g>
+  <g id="water" clip-path="url(#canvas-clip)">
+    <path id="water-1" class="water" data-name="台江殘存水域" d="M171.8,509.0 L169.0,509.3 L166.8,511.0 L167.4,516.3 L167.6,523.5 L169.6,536.6 L171.1,556.4 L172.3,565.9 L173.7,574.3 L177.5,587.1 L178.7,595.6 L179.3,605.1 L180.3,607.9 L181.0,608.5 L181.8,608.6 L190.0,605.4 L215.3,592.6 L224.0,590.0 L226.5,590.5 L228.5,592.0 L232.7,598.9 L236.1,606.7 L239.4,619.3 L242.3,637.8 L244.9,649.1 L258.2,686.0 L262.5,694.3 L267.3,701.9 L275.1,710.4 L279.8,716.2 L291.8,734.5 L303.9,751.4 L307.9,758.4 L311.0,764.6 L317.4,779.5 L317.4,781.5 L316.0,783.0 L314.1,783.3 L293.4,777.6 L285.9,774.4 L275.2,768.7 L263.2,761.0 L241.4,749.3 L223.1,736.9 L212.6,731.8 L194.3,726.2 L173.7,721.4 L171.5,721.7 L170.1,723.0 L169.7,724.9 L170.6,727.1 L177.1,734.5 L183.8,743.9 L190.7,750.4 L196.7,757.2 L204.7,769.5 L210.3,777.1 L225.7,795.1 L238.2,811.9 L244.0,817.5 L253.4,824.0 L260.9,828.2 L268.7,833.6 L286.5,844.3 L289.4,845.8 L296.9,848.6 L308.2,851.6 L314.1,855.0 L319.2,858.8 L334.4,873.3 L336.8,874.1 L347.3,883.3 L351.3,885.8 L357.2,888.4 L363.1,889.7 L369.0,889.9 L373.8,889.5 L379.7,888.3 L391.7,884.7 L397.6,882.2 L401.1,880.2 L404.6,876.8 L407.7,871.6 L408.8,867.4 L410.2,857.7 L412.2,852.7 L416.1,848.1 L422.1,844.9 L430.9,842.9 L453.1,841.2 L464.0,842.1 L466.5,843.1 L468.0,845.2 L468.1,847.8 L467.4,849.4 L464.1,853.9 L461.5,859.2 L449.5,909.1 L448.0,917.3 L446.9,928.0 L446.1,952.6 L447.5,965.9 L450.0,980.6 L451.9,996.6 L453.9,1008.4 L456.2,1017.8 L458.7,1021.9 L463.7,1043.2 L464.6,1044.9 L467.6,1048.4 L471.4,1051.1 L475.4,1053.3 L486.5,1057.6 L501.2,1061.2 L518.0,1062.7 L531.5,1062.5 L550.0,1061.1 L562.5,1058.9 L571.5,1055.9 L579.2,1051.8 L583.3,1048.9 L586.9,1045.7 L589.3,1042.1 L595.8,1022.2 L596.9,1020.9 L600.2,1018.6 L601.9,1014.0 L604.4,1006.2 L609.1,986.3 L618.6,951.3 L623.1,921.2 L626.0,910.3 L632.2,891.7 L642.6,854.3 L645.7,845.9 L656.7,820.5 L660.2,813.7 L666.9,804.4 L686.3,786.4 L704.2,766.4 L722.0,751.6 L738.8,736.2 L758.0,720.5 L763.3,714.9 L766.6,710.4 L777.9,689.2 L789.4,669.2 L802.6,642.2 L811.7,627.7 L816.7,618.6 L821.3,607.2 L827.4,589.8 L831.4,581.2 L850.9,546.6 L861.0,532.6 L867.9,523.7 L873.8,513.6 L882.2,492.9 L897.1,465.5 L916.6,423.2 L919.6,415.6 L921.6,408.6 L925.4,386.7 L928.0,376.7 L931.6,367.4 L938.3,354.2 L955.6,317.0 L960.2,304.5 L961.8,299.2 L965.0,272.7 L966.1,266.0 L967.5,261.5 L970.0,254.0 L976.9,236.9 L986.5,210.4 L994.3,191.9 L995.8,187.4 L998.3,186.3 L1001.5,173.9 L1004.2,153.4 L1005.9,145.0 L1007.5,139.2 L1025.2,88.5 L1030.9,75.1 L1035.6,62.2 L1038.0,52.9 L1043.6,26.4 L1054.9,-4.0 L1063.5,-32.0 L1070.7,-53.1 L1073.4,-64.3 L1077.0,-94.2 L1080.4,-108.4 L1086.1,-128.8 L1093.5,-173.9 L1094.3,-186.7 L1093.0,-195.2 L1091.9,-197.9 L1090.2,-200.4 L1086.7,-202.8 L1083.3,-203.4 L1077.7,-202.5 L1074.3,-201.2 L1070.7,-198.8 L1064.4,-192.8 L1059.5,-187.1 L1053.3,-177.8 L1048.0,-167.4 L1042.5,-152.2 L1037.4,-140.0 L1024.7,-116.8 L1016.0,-94.1 L1011.8,-84.0 L1009.2,-78.8 L1002.4,-68.4 L998.1,-62.8 L991.7,-55.8 L984.2,-49.3 L977.8,-44.6 L955.7,-32.3 L935.2,-16.3 L920.6,-7.2 L904.7,1.3 L903.0,1.4 L899.9,0.6 L898.2,0.7 L888.1,6.5 L872.6,14.3 L862.5,20.2 L844.2,34.8 L838.2,38.4 L829.3,42.8 L775.6,64.7 L772.1,66.3 L764.5,71.0 L745.9,86.5 L736.3,92.4 L723.3,99.3 L716.6,103.5 L702.2,113.8 L685.0,125.2 L678.6,130.0 L659.5,147.0 L647.0,155.2 L635.5,163.4 L627.4,171.2 L617.1,181.9 L613.0,185.6 L588.9,205.9 L580.4,211.7 L570.3,216.5 L549.6,224.1 L522.9,237.8 L504.9,244.8 L489.5,250.0 L483.1,251.7 L472.0,253.3 L449.6,254.2 L436.7,255.5 L409.0,261.6 L397.2,262.9 L379.0,263.6 L369.2,264.4 L334.5,269.4 L322.9,272.1 L311.2,275.9 L292.5,282.7 L277.0,285.6 L268.7,287.6 L259.6,291.4 L249.0,297.9 L244.6,301.6 L239.0,307.3 L233.8,314.3 L229.8,322.3 L227.8,328.5 L226.5,335.9 L225.7,343.6 L225.5,362.0 L226.8,371.3 L230.9,381.4 L244.0,400.6 L253.9,418.8 L257.7,424.8 L263.2,432.3 L268.1,440.8 L271.0,446.7 L274.3,460.0 L275.1,469.2 L274.9,480.7 L273.7,490.5 L272.5,495.3 L269.5,501.7 L263.9,508.2 L258.2,511.9 L254.9,513.3 L247.2,515.6 L241.8,516.2 L215.0,516.5 L198.2,515.3 L186.1,512.9 Z" fill="#C4DFEE" stroke="#205E86" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M171.8,509.0 L169.0,509.3 L166.8,511.0 L167.4,516.3 L167.6,523.5 L169.6,536.6 L171.1,556.4 L172.3,565.9 L173.7,574.3 L177.5,587.1 L178.7,595.6 L179.3,605.1 L180.3,607.9 L181.0,608.5 L181.8,608.6 L190.0,605.4 L215.3,592.6 L224.0,590.0 L226.5,590.5 L228.5,592.0 L232.7,598.9 L236.1,606.7 L239.4,619.3 L242.3,637.8 L244.9,649.1 L258.2,686.0 L262.5,694.3 L267.3,701.9 L275.1,710.4 L279.8,716.2 L291.8,734.5 L303.9,751.4 L307.9,758.4 L311.0,764.6 L317.4,779.5 L317.4,781.5 L316.0,783.0 L314.1,783.3 L293.4,777.6 L285.9,774.4 L275.2,768.7 L263.2,761.0 L241.4,749.3 L223.1,736.9 L212.6,731.8 L194.3,726.2 L173.7,721.4 L171.5,721.7 L170.1,723.0 L169.7,724.9 L170.6,727.1 L177.1,734.5 L183.8,743.9 L190.7,750.4 L196.7,757.2 L204.7,769.5 L210.3,777.1 L225.7,795.1 L238.2,811.9 L244.0,817.5 L253.4,824.0 L260.9,828.2 L268.7,833.6 L286.5,844.3 L289.4,845.8 L296.9,848.6 L308.2,851.6 L314.1,855.0 L319.2,858.8 L334.4,873.3 L336.8,874.1 L347.3,883.3 L351.3,885.8 L357.2,888.4 L363.1,889.7 L369.0,889.9 L373.8,889.5 L379.7,888.3 L391.7,884.7 L397.6,882.2 L401.1,880.2 L404.6,876.8 L407.7,871.6 L408.8,867.4 L410.2,857.7 L412.2,852.7 L416.1,848.1 L422.1,844.9 L430.9,842.9 L453.1,841.2 L464.0,842.1 L466.5,843.1 L468.0,845.2 L468.1,847.8 L467.4,849.4 L464.1,853.9 L461.5,859.2 L449.5,909.1 L448.0,917.3 L446.9,928.0 L446.1,952.6 L447.5,965.9 L450.0,980.6 L451.9,996.6 L453.9,1008.4 L456.2,1017.8 L458.7,1021.9 L463.7,1043.2 L464.6,1044.9 L467.6,1048.4 L471.4,1051.1 L475.4,1053.3 L486.5,1057.6 L501.2,1061.2 L518.0,1062.7 L531.5,1062.5 L550.0,1061.1 L562.5,1058.9 L571.5,1055.9 L579.2,1051.8 L583.3,1048.9 L586.9,1045.7 L589.3,1042.1 L595.8,1022.2 L596.9,1020.9 L600.2,1018.6 L601.9,1014.0 L604.4,1006.2 L609.1,986.3 L618.6,951.3 L623.1,921.2 L626.0,910.3 L632.2,891.7 L642.6,854.3 L645.7,845.9 L656.7,820.5 L660.2,813.7 L666.9,804.4 L686.3,786.4 L704.2,766.4 L722.0,751.6 L738.8,736.2 L758.0,720.5 L763.3,714.9 L766.6,710.4 L777.9,689.2 L789.4,669.2 L802.6,642.2 L811.7,627.7 L816.7,618.6 L821.3,607.2 L827.4,589.8 L831.4,581.2 L850.9,546.6 L861.0,532.6 L867.9,523.7 L873.8,513.6 L882.2,492.9 L897.1,465.5 L916.6,423.2 L919.6,415.6 L921.6,408.6 L925.4,386.7 L928.0,376.7 L931.6,367.4 L938.3,354.2 L955.6,317.0 L960.2,304.5 L961.8,299.2 L965.0,272.7 L966.1,266.0 L967.5,261.5 L970.0,254.0 L976.9,236.9 L986.5,210.4 L994.3,191.9 L995.8,187.4 L998.3,186.3 L1001.5,173.9 L1004.2,153.4 L1005.9,145.0 L1007.5,139.2 L1025.2,88.5 L1030.9,75.1 L1035.6,62.2 L1038.0,52.9 L1043.6,26.4 L1054.9,-4.0 L1063.5,-32.0 L1070.7,-53.1 L1073.4,-64.3 L1077.0,-94.2 L1080.4,-108.4 L1086.1,-128.8 L1093.5,-173.9 L1094.3,-186.7 L1093.0,-195.2 L1091.9,-197.9 L1090.2,-200.4 L1086.7,-202.8 L1083.3,-203.4 L1077.7,-202.5 L1074.3,-201.2 L1070.7,-198.8 L1064.4,-192.8 L1059.5,-187.1 L1053.3,-177.8 L1048.0,-167.4 L1042.5,-152.2 L1037.4,-140.0 L1024.7,-116.8 L1016.0,-94.1 L1011.8,-84.0 L1009.2,-78.8 L1002.4,-68.4 L998.1,-62.8 L991.7,-55.8 L984.2,-49.3 L977.8,-44.6 L955.7,-32.3 L935.2,-16.3 L920.6,-7.2 L904.7,1.3 L903.0,1.4 L899.9,0.6 L898.2,0.7 L888.1,6.5 L872.6,14.3 L862.5,20.2 L844.2,34.8 L838.2,38.4 L829.3,42.8 L775.6,64.7 L772.1,66.3 L764.5,71.0 L745.9,86.5 L736.3,92.4 L723.3,99.3 L716.6,103.5 L702.2,113.8 L685.0,125.2 L678.6,130.0 L659.5,147.0 L647.0,155.2 L635.5,163.4 L627.4,171.2 L617.1,181.9 L613.0,185.6 L588.9,205.9 L580.4,211.7 L570.3,216.5 L549.6,224.1 L522.9,237.8 L504.9,244.8 L489.5,250.0 L483.1,251.7 L472.0,253.3 L449.6,254.2 L436.7,255.5 L409.0,261.6 L397.2,262.9 L379.0,263.6 L369.2,264.4 L334.5,269.4 L322.9,272.1 L311.2,275.9 L292.5,282.7 L277.0,285.6 L268.7,287.6 L259.6,291.4 L249.0,297.9 L244.6,301.6 L239.0,307.3 L233.8,314.3 L229.8,322.3 L227.8,328.5 L226.5,335.9 L225.7,343.6 L225.5,362.0 L226.8,371.3 L230.9,381.4 L244.0,400.6 L253.9,418.8 L257.7,424.8 L263.2,432.3 L268.1,440.8 L271.0,446.7 L274.3,460.0 L275.1,469.2 L274.9,480.7 L273.7,490.5 L272.5,495.3 L269.5,501.7 L263.9,508.2 L258.2,511.9 L254.9,513.3 L247.2,515.6 L241.8,516.2 L215.0,516.5 L198.2,515.3 L186.1,512.9 Z" fill="url(#pat-water-wave)" stroke="none" fill-rule="evenodd" pointer-events="none"/>
+  </g>
+  <g id="tidal" clip-path="url(#canvas-clip)"><path id="tidal-luermen" class="tidal" data-name="鹿耳門（淤淺）" d="M141.6,565.9 L141.8,569.4 L143.6,575.7 L150.0,590.7 L152.1,593.5 L154.4,595.5 L157.1,597.0 L160.1,597.9 L166.1,598.3 L185.4,594.4 L189.0,592.3 L190.6,592.0 L192.2,592.6 L195.5,595.8 L199.6,598.9 L203.0,600.2 L213.6,594.4 L222.2,591.6 L224.9,591.3 L226.3,591.7 L227.2,592.4 L231.5,599.9 L233.4,604.3 L234.4,604.9 L243.3,604.1 L254.6,603.9 L259.7,602.5 L268.9,596.1 L278.0,591.3 L281.6,587.4 L289.0,570.7 L289.6,566.4 L289.2,562.1 L284.8,545.5 L283.0,541.3 L280.2,537.8 L276.2,534.9 L267.5,529.9 L259.1,523.2 L254.5,520.2 L249.2,518.5 L243.4,518.4 L232.0,519.3 L220.5,518.7 L215.2,520.0 L210.1,522.0 L205.3,523.3 L199.4,524.5 L194.3,526.8 L186.6,534.9 L185.6,535.4 L184.4,535.2 L180.9,532.8 L178.4,531.7 L175.0,530.8 L170.5,530.6 L168.4,531.8 L166.1,531.9 L163.3,533.4 L156.2,538.8 L150.9,542.2 L148.5,544.2 L146.8,546.6 L145.3,549.8 L142.7,559.4 Z" fill="url(#pat-tidal)" stroke="#205E86" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>
+    
+  </g>
+  <g id="newland" clip-path="url(#canvas-clip)">
+    <path id="newland-2" class="newland" data-name="菅仔埔（1823 年後浮覆）" d="M318.4,525.6 L319.5,532.7 L321.0,538.0 L324.3,547.2 L328.6,556.3 L330.9,560.0 L334.6,564.3 L338.8,567.4 L352.5,572.3 L365.5,575.3 L382.0,580.2 L399.3,587.7 L408.0,592.1 L415.6,596.9 L433.6,613.1 L442.1,619.9 L456.5,628.3 L464.4,632.0 L474.2,635.5 L478.9,636.6 L494.0,639.3 L510.4,641.0 L514.8,641.9 L519.0,643.8 L521.5,646.3 L523.6,650.0 L526.3,657.6 L530.9,673.5 L536.6,688.1 L546.7,707.4 L551.0,713.9 L552.6,715.3 L555.0,716.6 L557.7,717.3 L564.0,717.9 L575.7,716.5 L599.5,709.9 L622.5,704.3 L660.0,689.6 L670.0,683.8 L687.0,671.8 L709.9,659.8 L718.7,652.7 L724.7,646.2 L731.1,637.4 L746.0,619.8 L757.1,604.5 L762.2,598.5 L768.5,592.6 L783.9,581.1 L797.0,569.0 L802.8,564.7 L808.8,562.0 L814.4,560.6 L826.9,559.8 L831.1,559.0 L836.2,557.3 L842.6,553.6 L845.1,551.6 L849.9,546.6 L867.8,523.7 L873.6,513.4 L882.2,492.2 L896.3,466.3 L900.9,456.8 L907.7,441.1 L915.1,426.2 L919.5,415.7 L921.6,408.5 L925.9,385.5 L928.2,377.5 L932.5,366.4 L938.7,353.8 L956.9,313.1 L961.4,299.8 L966.3,267.0 L970.9,252.9 L976.9,238.4 L986.3,212.1 L995.3,190.0 L998.3,186.4 L1001.2,175.1 L1001.5,172.8 L1001.1,171.1 L1000.2,169.7 L998.8,168.7 L996.5,168.9 L992.4,167.0 L986.6,165.3 L975.4,163.7 L969.6,162.0 L965.5,159.2 L963.4,155.2 L963.0,149.4 L966.9,130.6 L970.6,106.0 L973.3,91.3 L975.1,77.4 L975.8,59.5 L974.7,48.5 L973.1,45.4 L969.4,42.5 L963.6,40.9 L958.0,40.1 L947.2,40.8 L932.8,43.0 L910.7,47.5 L894.6,52.2 L886.3,56.3 L866.5,68.6 L807.1,91.7 L795.4,97.1 L787.8,102.7 L771.4,116.2 L761.5,122.1 L748.2,129.1 L731.4,138.8 L713.5,148.2 L701.5,155.0 L696.3,158.9 L691.4,163.1 L681.1,175.8 L668.9,191.7 L663.2,200.5 L648.6,234.9 L645.0,246.2 L640.7,264.0 L636.8,275.6 L635.0,279.1 L631.8,283.9 L628.1,288.1 L612.9,303.2 L581.2,340.8 L572.1,352.9 L566.5,359.6 L564.2,361.8 L553.9,369.2 L535.2,379.7 L531.3,381.1 L521.9,383.0 L514.1,383.8 L505.0,383.9 L487.2,382.1 L470.2,381.5 L436.4,382.6 L419.5,382.5 L413.0,383.2 L410.3,384.0 L406.0,386.4 L400.1,392.2 L389.8,405.9 L380.2,415.9 L361.0,433.0 L343.8,446.4 L338.6,452.2 L334.6,459.8 L331.4,469.0 L327.6,484.3 L321.0,507.0 L318.7,517.8 Z" fill="url(#pat-newland)" stroke="#2A6F68" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path id="newland-3" class="newland" data-name="學甲寮一帶浮埔" d="M285.6,333.2 L283.1,339.7 L281.9,345.4 L281.5,352.8 L282.0,358.8 L285.1,371.6 L287.7,378.5 L291.3,386.2 L295.4,392.5 L297.4,394.8 L300.9,397.5 L306.8,400.2 L313.4,402.1 L317.8,402.6 L322.4,402.1 L325.9,400.5 L329.3,397.1 L333.6,390.1 L339.4,378.7 L342.6,373.5 L346.5,368.5 L351.1,364.8 L355.8,362.1 L361.5,359.7 L374.3,355.9 L387.9,352.4 L396.6,348.6 L412.2,341.2 L422.1,337.4 L443.1,330.4 L461.6,323.3 L481.1,317.0 L490.9,312.4 L494.2,310.5 L509.7,299.1 L534.8,285.2 L541.3,280.6 L546.6,275.9 L549.7,271.9 L551.3,268.4 L551.3,265.1 L550.1,263.1 L547.5,261.8 L543.8,261.6 L537.6,262.5 L523.2,266.0 L496.0,274.9 L488.3,276.6 L475.3,278.1 L457.5,279.3 L425.9,285.3 L411.5,287.0 L398.3,289.0 L372.4,295.0 L346.4,299.3 L331.3,304.7 L303.2,317.3 L294.8,322.1 L288.6,328.1 Z" fill="url(#pat-newland)" stroke="#2A6F68" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/>
+  </g>
+  <g id="river" clip-path="url(#canvas-clip)">
+    <path d="M909.1,6.6 C878.8,25.0 807.9,65.9 757.6,98.8 C707.3,131.7 690.3,137.0 657.6,171.2 C624.9,205.4 622.4,237.1 593.9,270.0 C565.4,302.9 549.1,318.8 515.2,335.9 C481.3,353.0 457.0,341.2 424.3,355.7 C391.6,370.2 375.7,390.0 351.5,408.4 C327.3,426.8 322.5,426.8 303.1,447.9 C283.7,469.0 274.0,487.4 254.6,513.7 C235.2,540.0 215.8,566.4 206.1,579.6" fill="none" stroke="#FAF7F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" pointer-events="none"/>
+    <path id="river-4" class="river" data-name="曾文溪主流（經學甲寮南側入鹿耳門溪）" d="M909.1,6.6 C878.8,25.0 807.9,65.9 757.6,98.8 C707.3,131.7 690.3,137.0 657.6,171.2 C624.9,205.4 622.4,237.1 593.9,270.0 C565.4,302.9 549.1,318.8 515.2,335.9 C481.3,353.0 457.0,341.2 424.3,355.7 C391.6,370.2 375.7,390.0 351.5,408.4 C327.3,426.8 322.5,426.8 303.1,447.9 C283.7,469.0 274.0,487.4 254.6,513.7 C235.2,540.0 215.8,566.4 206.1,579.6" fill="none" stroke="#205E86" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M909.1,6.6 C878.8,25.0 807.9,65.9 757.6,98.8 C707.3,131.7 690.3,137.0 657.6,171.2 C624.9,205.4 622.4,237.1 593.9,270.0 C565.4,302.9 549.1,318.8 515.2,335.9 C481.3,353.0 457.0,341.2 424.3,355.7 C391.6,370.2 375.7,390.0 351.5,408.4 C327.3,426.8 322.5,426.8 303.1,447.9 C283.7,469.0 274.0,487.4 254.6,513.7 C235.2,540.0 215.8,566.4 206.1,579.6" fill="none" stroke="#A6CEE3" stroke-width="1.3" stroke-dasharray="9 7" stroke-linecap="round" pointer-events="none"/>
+    <path d="M303.1,447.9 C299.1,472.5 286.2,513.4 284.9,559.8 C283.6,606.2 289.0,615.1 297.0,658.6 C305.0,702.1 311.9,719.7 321.2,757.4 C330.5,795.1 332.6,805.7 339.4,829.9 C346.2,854.1 349.3,859.1 352.1,867.4" fill="none" stroke="#FAF7F2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" pointer-events="none"/>
+    <path id="river-branch-south" class="river" data-name="曾文溪分流（斜南出安平大港，示意）" d="M303.1,447.9 C299.1,472.5 286.2,513.4 284.9,559.8 C283.6,606.2 289.0,615.1 297.0,658.6 C305.0,702.1 311.9,719.7 321.2,757.4 C330.5,795.1 332.6,805.7 339.4,829.9 C346.2,854.1 349.3,859.1 352.1,867.4" fill="none" stroke="#205E86" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="liao">
+    <g data-name="中洲寮" class="pending"><circle cx="763.6" cy="429.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="763.6" y="417.4" text-anchor="middle" class="liao-label-ghost">中洲寮</text></g>
+    <g data-name="五塊寮" class="pending"><circle cx="830.3" cy="452.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="840.3" y="458.5" text-anchor="start" class="liao-label-ghost">五塊寮</text></g>
+    <g data-name="公親寮" class="pending"><circle cx="668.5" cy="340.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="678.5" y="346.5" text-anchor="start" class="liao-label-ghost">公親寮</text></g>
+    <g data-name="和順寮"><circle cx="753.9" cy="552.6" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="753.9" cy="552.6" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="763.9" y="558.6" text-anchor="start" class="liao-label">和順寮</text></g>
+    <g data-name="南路寮" class="pending"><circle cx="732.1" cy="595.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="742.1" y="601.4" text-anchor="start" class="liao-label-ghost">南路寮</text></g>
+    <g data-name="陳卿寮" class="pending"><circle cx="700.6" cy="586.8" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="696.6" y="574.8" text-anchor="middle" class="liao-label-ghost">陳卿寮</text></g>
+    <g data-name="溪頂寮" class="pending"><circle cx="749.7" cy="642.8" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="759.7" y="648.8" text-anchor="start" class="liao-label-ghost">溪頂寮</text></g>
+    <g data-name="草湖寮" class="pending"><circle cx="651.5" cy="587.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="645.5" y="609.5" text-anchor="middle" class="liao-label-ghost">草湖寮</text></g>
+    <g data-name="布袋嘴寮" class="pending"><circle cx="708.5" cy="439.3" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="698.5" y="445.3" text-anchor="end" class="liao-label-ghost">布袋嘴寮</text></g>
+    <g data-name="新寮" class="pending"><circle cx="650.3" cy="402.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="640.3" y="408.4" text-anchor="end" class="liao-label-ghost">新寮</text></g>
+    <g data-name="總頭寮" class="pending"><circle cx="684.2" cy="497.3" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="694.2" y="503.3" text-anchor="start" class="liao-label-ghost">總頭寮</text></g>
+    <g data-name="學甲寮" class="pending"><circle cx="347.9" cy="345.1" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="357.9" y="351.1" text-anchor="start" class="liao-label-ghost">學甲寮</text></g>
+    <g data-name="溪南寮" class="pending"><circle cx="401.8" cy="382.7" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="411.8" y="388.7" text-anchor="start" class="liao-label-ghost">溪南寮</text></g>
+    <g data-name="溪心寮" class="pending"><circle cx="597.0" cy="477.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="587.0" y="483.5" text-anchor="end" class="liao-label-ghost">溪心寮</text></g>
+    <g data-name="本淵寮" class="pending"><circle cx="515.2" cy="516.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="505.2" y="522.4" text-anchor="end" class="liao-label-ghost">本淵寮</text></g>
+    <g data-name="海尾寮"><circle cx="569.7" cy="598.0" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="569.7" cy="598.0" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="559.7" y="604.0" text-anchor="end" class="liao-label">海尾寮</text></g>
+  </g>
+  <g id="label"><g data-port="國賽港" transform="translate(176,-146)"><path d="M128 302 L104 278 M104 278 L104 292 M104 278 L118 278" stroke="#205E86" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="134" y="312" class="port-label">往國賽港</text><text x="134" y="330" class="port-note">1823 年後新港口</text></g>
+    <g data-anchor="府城（接官亭）"><polygon points="640.6,871.5 645.1,876.0 640.6,880.5 636.1,876.0" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="650.6" y="882.0" text-anchor="start" class="anchor-label">府城（接官亭）</text></g>
+    <g data-anchor="柴頭港"><polygon points="747.9,729.2 752.4,733.7 747.9,738.2 743.4,733.7" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="757.9" y="739.7" text-anchor="start" class="anchor-label">柴頭港</text></g>
+    <g data-anchor="洲仔尾"><polygon points="837.6,587.6 842.1,592.1 837.6,596.6 833.1,592.1" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="847.6" y="598.1" text-anchor="start" class="anchor-label">洲仔尾</text></g>
+    <g data-anchor="三崁店"><polygon points="938.2,492.8 942.7,497.3 938.2,501.8 933.7,497.3" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="938.2" y="519.3" text-anchor="middle" class="anchor-label">三崁店</text></g>
+    <g data-anchor="菅寮"><polygon points="788.5,144.3 793.0,148.8 788.5,153.3 784.0,148.8" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="798.5" y="154.8" text-anchor="start" class="anchor-label">菅寮</text></g>
+    <g data-anchor="四草"><polygon points="273.4,720.7 277.9,725.2 273.4,729.7 268.9,725.2" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="263.4" y="731.2" text-anchor="end" class="anchor-label">四草</text></g>
+    <g data-anchor="安平（一鯤身）"><polygon points="427.9,841.9 432.4,846.4 427.9,850.9 423.4,846.4" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="437.9" y="852.4" text-anchor="start" class="anchor-label">安平（一鯤身）</text></g>
+    <g data-anchor="鹿耳門（土城）"><polygon points="222.5,413.1 227.0,417.6 222.5,422.1 218.0,417.6" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="212.5" y="423.6" text-anchor="end" class="anchor-label">古鹿耳門・土城說</text></g>
+    <text x="14" y="590" text-anchor="start" class="port-label">古鹿耳門・顯宮說（淤淺）</text><text x="14" y="608" text-anchor="start" class="port-note">1840 年：小船亦難出入</text>
+    <text x="328" y="906" text-anchor="end" class="port-label">四草湖口（大港）</text><text x="328" y="924" text-anchor="end" class="port-note">大商船停泊</text>
+    <text x="415" y="555" text-anchor="middle" class="newland-title">菅仔埔</text>
+    <text x="415" y="577" text-anchor="middle" font-size="14" font-weight="500" fill="#2A6F68" paint-order="stroke" stroke="#F0F7F6" stroke-width="3">（新浮草埔）</text>
+    <text x="468" y="765" text-anchor="middle" font-size="18" font-weight="700" fill="#205E86" letter-spacing="3" paint-order="stroke" stroke="#EBF4F9" stroke-width="3.5">台江殘存水域</text>
+    <text x="548" y="290" text-anchor="middle" class="river-title" transform="rotate(-34, 548, 290)">曾文溪主流</text>
+    <text x="315" y="688" text-anchor="start" font-size="15" font-weight="700" fill="#205E86" paint-order="stroke" stroke="#EBF4F9" stroke-width="3.5">曾文溪分流（示意）</text>
+    <text x="108" y="885" text-anchor="middle" font-size="18" font-weight="700" fill="#FAF7F2" letter-spacing="4" paint-order="stroke" stroke="#205E86" stroke-width="3.5">台灣海峽</text>
+    <g id="title-card">
+      <rect x="24" y="22" width="336" height="72" rx="12" fill="#FAF7F2" stroke="#E3DED7" stroke-width="2"/>
+      <text x="42" y="53" font-size="22" font-weight="900" fill="#1E242B">1830 年・改道後七年</text>
+      <text x="42" y="79" font-size="14" font-weight="500" fill="#475569">菅仔埔新浮地拓墾・實心點是最早有人住的寮</text>
+    </g>
+    <g id="scale" transform="translate(40,950)"><rect x="-10" y="-22" width="150" height="44" rx="8" fill="#FAF7F2" fill-opacity="0.92" stroke="#E3DED7"/><path d="M0 6 H119 M0 0 V12 M59.5 3 V9 M119 0 V12" stroke="#1E242B" stroke-width="2" fill="none"/><text x="0" y="-6" font-size="13" font-weight="500" fill="#1E242B">0</text><text x="119" y="-6" text-anchor="middle" font-size="13" font-weight="500" fill="#1E242B">2 公里</text></g>
+    <g id="legend">
+      <rect x="24" y="106" width="234" height="242" rx="12" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.8"/>
+      <g transform="translate(38, 132)"><rect x="0" y="1" width="22" height="15" rx="3" fill="#8FBAD3" stroke="#205E86" stroke-width="1.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">台灣海峽</text></g>
+      <g transform="translate(38, 156)"><rect x="0" y="1" width="22" height="15" rx="3" fill="#C4DFEE" stroke="#205E86" stroke-width="1.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">台江殘存水域</text></g>
+      <g transform="translate(38, 180)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-tidal)" stroke="#205E86" stroke-width="1.2" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">淤淺水道（鹿耳門）</text></g>
+      <g transform="translate(38, 204)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-newland)" stroke="#2A6F68" stroke-width="1.5"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">新浮地（菅仔埔）</text></g>
+      <g transform="translate(38, 228)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-land)" stroke="#B8AFA0" stroke-width="1.2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">老陸地／沙洲</text></g>
+      <g transform="translate(38, 252)"><line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" stroke-width="3.5" stroke-linecap="round"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">曾文溪主流</text></g>
+      <g transform="translate(38, 276)"><line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">曾文溪分流（示意）</text></g>
+      <g transform="translate(38, 300)"><circle cx="11" cy="9" r="5.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="1.5"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">最早有人住的寮</text></g><g transform="translate(38, 324)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">還沒出現在紀錄上的寮址</text></g>
+    </g>
+    <g id="north-arrow" transform="translate(952, 54)">
+      <circle cx="0" cy="0" r="22" fill="#FAF7F2" fill-opacity="0.92" stroke="#E3DED7" stroke-width="1.6"/>
+      <polygon points="0,-14 6,5 0,1" fill="#1E242B"/>
+      <polygon points="0,-14 -6,5 0,1" fill="#94A3B8"/>
+      <text x="0" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#1E242B">N</text>
+    </g>
+    <g id="attribution">
+      <rect x="490" y="968" width="490" height="42" rx="8" fill="#FAF7F2" fill-opacity="0.93" stroke="#E3DED7" stroke-width="1.2"/>
+      <text x="970" y="985" text-anchor="end" class="credit-text">地圖依中研院臺史所〈十九世紀臺灣西南部海岸線〉（CC BY-NC-SA 4.0）、</text>
+      <text x="970" y="1002" text-anchor="end" class="credit-text">1904 年《臺灣堡圖》（中研院臺灣百年歷史地圖）繪製；1823 年水域為依史料推定。</text>
+    </g>
+  </g>
+</svg>

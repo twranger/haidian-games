@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="fresh.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>台江十六寮・全班連線</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script src="live.js"></script>
+<script src="room.js"></script>
+<script src="icons.js"></script>
+<link rel="stylesheet" href="taijiang/taijiang.css">
+</head>
+<body>
+<script src="taijiang/rules.js"></script>
+<script src="taijiang/views.js"></script>
+<script>
+ROOM.start({
+ key:'taijiang',title:'台江十六寮',kick:'策略遊戲・全班連線',studentUrl:'taijiang.html',minPlayers:1,
+ rules:TJ.rulesHtml,
+ startLabel:'分好寮，進入 1823 年',
+ init:function(H){H.g={}},
+ onStart:function(H){TJ.setup(H);H.ph='intro'},
+ pub:function(H){return {g:TJ.pub(H)}},
+ onMsg:function(H,d,seat){return TJ.onMsg(H,d,seat)},
+ act:{
+  plan:function(H){TJ.beginYear(H)},
+  settle:function(H){TJ.settle(H)},
+  next:function(H){TJ.nextYear(H)},
+  back:function(H){H.ph='plan'}
+ },
+ bar:function(H){return TJV.bar(H)},
+ hostView:function(H){return TJV.host(H)},
+ studentView:function(ST,me,api){return TJV.student(ST,me,api)},
+ sact:TJV.sact
+});
+</script>
+</body>
+</html>
