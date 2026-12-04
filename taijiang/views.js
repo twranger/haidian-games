@@ -9,7 +9,7 @@ V.host=function(H){var g=H.g;if(!g.liao)return '';var ev=TJ.EVENTS[TJ.YEARS[g.r]
  // 地圖
  h+='<div class="tj-map"><img src="assets/taijiang/map/'+mapFile(H)+'" alt="台江地圖">';
  g.liao.forEach(function(l,i){var p=TJ.xy(l.name),st=H.ph==='plan'?(l.dec.lock?'已決定':'討論中'):'';
-  var fd=TJ.isFounded(l.name,TJ.YEARS[g.r]);if(!st&&!fd)st='草寮，'+TJ.foundYear(l.name)+' 年前後成庄';
+  var fd=TJ.isFounded(l.name,TJ.YEARS[g.r]);if(!st&&!fd)st=TJ.foundYear(l.name)===1895&&!TJ.FOUND[l.name]?'草寮，成庄年代不詳':'草寮，'+TJ.foundYear(l.name)+' 年前後成庄';
   h+='<div class="tj-pin" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+COL[i]+'"><b>'+l.name+'</b>'+(st?'<span class="'+(H.ph==='plan'&&l.dec.lock?'ok':'')+'">'+(H.ph==='plan'&&l.dec.lock?ICON('check')+' ':'')+st+'</span>':'')+'</div>'});
  if(g.flood&&H.ph!=='intro')h+='<div class="tj-flood">今年大水淹到：'+g.flood+'邊</div>';
  h+='</div><div class="tj-side">';
