@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1021" width="1000" height="1021">
+<title>1904 年（線稿）</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<path id="water-5" class="water" data-name="四草湖一帶殘存水域" d="M275.8,664.0 L342.3,650.7 L408.9,670.6 L475.5,704.0 L542.1,763.9 L575.4,803.9 L475.5,817.2 L408.9,817.2 L355.6,797.2 L315.7,750.6 Z" fill="none" stroke="#1E242B" stroke-width="2" fill-rule="evenodd"/>
+<path id="water-6" class="water" data-name="鯤鯓湖一帶" d="M372.3,870.5 L395.6,863.8 L402.2,930.4 L388.9,963.7 L375.6,963.7 Z" fill="none" stroke="#1E242B" stroke-width="2" fill-rule="evenodd"/>
+<path id="water-7" class="water" data-name="台灣海峽" d="M129.3,664.0 L182.5,737.2 L242.4,783.9 L289.1,823.8 L322.4,863.8 L342.3,877.1 L362.3,883.8 L372.3,963.7 L129.3,963.7 Z" fill="none" stroke="#1E242B" stroke-width="2" fill-rule="evenodd"/>
+<path id="river-8" class="river" data-name="曾文溪（1904）" d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9" fill="none" stroke="#1E242B" stroke-width="3" stroke-dasharray="10 6"/>
+<path id="river-9" class="river" data-name="鹿耳門溪（舊河道）" d="M309.0,244.6 L319.0,371.0 L295.7,470.9 L255.8,550.8 L222.5,630.7 L209.2,697.3" fill="none" stroke="#1E242B" stroke-width="3" stroke-dasharray="10 6"/>
+<g class="liao" data-name="中洲寮"><circle cx="763.6" cy="429.4" r="6" fill="#1E242B"/><text x="772.6" y="434.4" font-size="16" font-family="Noto Sans TC">中洲寮</text></g>
+<g class="liao" data-name="五塊寮"><circle cx="830.3" cy="452.5" r="6" fill="#1E242B"/><text x="839.3" y="457.5" font-size="16" font-family="Noto Sans TC">五塊寮</text></g>
+<g class="liao" data-name="公親寮"><circle cx="668.5" cy="340.5" r="6" fill="#1E242B"/><text x="677.5" y="345.5" font-size="16" font-family="Noto Sans TC">公親寮</text></g>
+<g class="liao" data-name="和順寮"><circle cx="753.9" cy="552.6" r="6" fill="#1E242B"/><text x="762.9" y="557.6" font-size="16" font-family="Noto Sans TC">和順寮</text></g>
+<g class="liao" data-name="南路寮"><circle cx="732.1" cy="595.4" r="6" fill="#1E242B"/><text x="741.1" y="600.4" font-size="16" font-family="Noto Sans TC">南路寮</text></g>
+<g class="liao" data-name="陳卿寮"><circle cx="700.6" cy="586.9" r="6" fill="#1E242B"/><text x="709.6" y="591.9" font-size="16" font-family="Noto Sans TC">陳卿寮</text></g>
+<g class="liao" data-name="溪頂寮"><circle cx="749.7" cy="642.8" r="6" fill="#1E242B"/><text x="758.7" y="647.8" font-size="16" font-family="Noto Sans TC">溪頂寮</text></g>
+<g class="liao" data-name="草湖寮"><circle cx="651.5" cy="587.5" r="6" fill="#1E242B"/><text x="660.5" y="592.5" font-size="16" font-family="Noto Sans TC">草湖寮</text></g>
+<g class="liao" data-name="布袋嘴寮"><circle cx="708.5" cy="439.3" r="6" fill="#1E242B"/><text x="717.5" y="444.3" font-size="16" font-family="Noto Sans TC">布袋嘴寮</text></g>
+<g class="liao" data-name="新寮"><circle cx="650.3" cy="402.4" r="6" fill="#1E242B"/><text x="659.3" y="407.4" font-size="16" font-family="Noto Sans TC">新寮</text></g>
+<g class="liao" data-name="總頭寮"><circle cx="684.2" cy="497.3" r="6" fill="#1E242B"/><text x="693.2" y="502.3" font-size="16" font-family="Noto Sans TC">總頭寮</text></g>
+<g class="liao" data-name="學甲寮"><circle cx="347.9" cy="345.1" r="6" fill="#1E242B"/><text x="356.9" y="350.1" font-size="16" font-family="Noto Sans TC">學甲寮</text></g>
+<g class="liao" data-name="溪南寮"><circle cx="401.8" cy="382.7" r="6" fill="#1E242B"/><text x="410.8" y="387.7" font-size="16" font-family="Noto Sans TC">溪南寮</text></g>
+<g class="liao" data-name="溪心寮"><circle cx="597.0" cy="477.5" r="6" fill="#1E242B"/><text x="606.0" y="482.5" font-size="16" font-family="Noto Sans TC">溪心寮</text></g>
+<g class="liao" data-name="本淵寮"><circle cx="515.2" cy="516.4" r="6" fill="#1E242B"/><text x="524.2" y="521.4" font-size="16" font-family="Noto Sans TC">本淵寮</text></g>
+<g class="liao" data-name="海尾寮"><circle cx="569.7" cy="598.0" r="6" fill="#1E242B"/><text x="578.7" y="603.0" font-size="16" font-family="Noto Sans TC">海尾寮</text></g>
+</svg>
