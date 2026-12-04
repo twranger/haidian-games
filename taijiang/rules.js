@@ -1,5 +1,5 @@
 /* 台江十六寮：遊戲規則與結算（老師端和學生端共用）
-   一回合＝一個年代。第一版三回合：1825、1835、1845。
+   一回合＝一個年代。三回合：1830、1866、1895，對應考證的拓墾時序（見 assets/taijiang/map/SOURCES.md）。
    數字都是為了好玩好懂，不是史實產量。 */
 (function(){
 var TJ=window.TJ={};
@@ -9,7 +9,12 @@ TJ.LIAO=LIAO;
 // 各組依序分到的寮（分散在地圖各方位，水災才分得出輸贏）
 var ORDER=['學甲寮','公親寮','中洲寮','海尾寮','五塊寮','本淵寮','溪頂寮','總頭寮'];
 var ROLES=['頭人','漁夫','商人','書記'];TJ.ROLES=ROLES;
-TJ.YEARS=[1825,1835,1845];
+TJ.YEARS=[1830,1866,1895];
+// 各寮成庄的回合年份（考證見 SOURCES.md「十六寮成庄年代」）：
+// 海尾寮 1823 浮覆之初已有漁戶、和順寮道光初成村；五塊寮、溪頂寮到 1895 年地圖才出現；其餘歸在「1866 年至少十二寮成庄」
+TJ.FOUND={'海尾寮':1830,'和順寮':1830,'五塊寮':1895,'溪頂寮':1895};
+TJ.foundYear=function(name){return TJ.FOUND[name]||1866};
+TJ.isFounded=function(name,year){return year>=TJ.foundYear(name)};
 TJ.PRICE={fish:3,salt:2};
 TJ.LAB=[['sweet','番薯田','sweet'],['pond','魚塭','pond'],['salt','鹽田','salt'],['clear','開墾新魚塭',null]];
 // 地圖投影：和 assets/taijiang/map 的 SVG 一樣（viewBox 1000×1021）
@@ -17,11 +22,11 @@ TJ.xy=function(name){var p=LIAO[name],X0=120.09,X1=120.255,Y1=23.13,c=Math.cos(2
  return [(p[0]-X0)*c*k/10,(Y1-p[1])*k/10.21]};  // 百分比
 TJ.zone=function(name){var p=LIAO[name],z=[];if(p[1]>23.062)z.push('北');if(p[1]<23.046)z.push('南');if(p[0]>120.205)z.push('東');if(p[0]<120.18)z.push('西');return z};
 TJ.EVENTS={
- 1825:{title:'1825 年：菅仔埔浮出來了',text:'兩年前曾文溪改道，泥沙把台江填出一大片新地。大家搶著來搭草寮、開墾。內海還剩一大片水，魚很多，是大家共用的。',card:'機會成本：每個人只能做一件事。派去捕魚，就不能種番薯。'},
- 1835:{title:'1835 年：雨季又到了',text:'曾文溪沒有堤防，平均七、八年就淹一次大水。今年會淹到哪一邊？誰也不知道。',card:'雞蛋分籃：田、魚塭、鹽田都有的寮，淹到一種還有別的。蓋好堤防的寮不怕淹。'},
- 1845:{title:'1845 年：颱風把堤防沖壞了一半',text:'已經花錢蓋堤防的寮，堤防被沖壞了一半。要再花錢修，還是不修了？',card:'沉沒成本：已經花掉的錢拿不回來。要不要再花，只看「以後會不會淹、修了有沒有用」。'}
+ 1830:{title:'1830 年：菅仔埔浮出來了',text:'七年前曾文溪改道，泥沙把台江填出一大片新地，官府也開放招墾。大家搶著來搭草寮。現在只有海尾寮、和順寮成了村庄，其他地方還只是幾間草寮。內海還剩一大片水，魚很多，是大家共用的。',card:'機會成本：每個人只能做一件事。派去捕魚，就不能種番薯。'},
+ 1866:{title:'1866 年：雨季又到了',text:'三十多年過去，至少十二個寮已經成庄。曾文溪沒有堤防，常常淹大水。今年會淹到哪一邊？誰也不知道。',card:'雞蛋分籃：田、魚塭、鹽田都有的寮，淹到一種還有別的。蓋好堤防的寮不怕淹。'},
+ 1895:{title:'1895 年：颱風把堤防沖壞了一半',text:'十六寮都成庄了，內海大多變成魚塭和田，只剩四草湖一帶的水。已經花錢蓋堤防的寮，堤防被沖壞了一半。要再花錢修，還是不修了？',card:'沉沒成本：已經花掉的錢拿不回來。要不要再花，只看「以後會不會淹、修了有沒有用」。'}
 };
-TJ.rulesHtml='<h2>玩法</h2><p>全班分成幾個寮，每個寮 3～4 人，每人一個角色：<b>頭人</b>分配人力、<b>漁夫</b>決定派幾艘船到共用的內海、<b>商人</b>決定魚要賣掉還是留著吃、<b>書記</b>幫大家算糧食夠不夠。</p><p>一回合是一個年代。每一年，寮裡的人都要吃飯：糧食不夠，民心會下降、有人離開。內海的魚是大家共用的，捕太多，明年就變少。</p><p>最後比三樣：<b>財富</b>、<b>民心</b>，還有全班共用的<b>內海魚群</b>。</p>';
+TJ.rulesHtml='<h2>玩法</h2><p>全班分成幾個寮，每個寮 3～4 人，每人一個角色：<b>頭人</b>分配人力、<b>漁夫</b>決定派幾艘船到共用的內海、<b>商人</b>決定魚要賣掉還是留著吃、<b>書記</b>幫大家算糧食夠不夠。</p><p>一回合是一個年代：1830、1866、1895。一開始大家只是來搭草寮的墾戶，寮會一個一個成庄。每一年，寮裡的人都要吃飯：糧食不夠，民心會下降、有人離開。內海的魚是大家共用的，捕太多，明年就變少。</p><p>最後比三樣：<b>財富</b>、<b>民心</b>，還有全班共用的<b>內海魚群</b>。</p>';
 
 function newLiao(name){return {name:name,mem:[],ppl:8,food:12,silver:10,heart:60,plots:{sweet:2,pond:1,salt:1},dike:0,dec:blankDec(),log:[]}}
 function blankDec(){return {lab:{sweet:0,pond:0,salt:0,clear:0},boats:0,sell:'half',dike:'no',lock:false,who:{}}}
@@ -66,10 +71,10 @@ TJ.beginYear=function(H){var g=H.g;g.liao.forEach(function(l){var o=l.dec,d=blan
   ['clear','salt','pond','sweet'].forEach(function(k){var over=TJ.used(d)-l.ppl;if(over>0){var cut=Math.min(over,d.lab[k]);d.lab[k]-=cut}});
   l.dec=d});g.flood=null;H.ph='plan'};
 TJ.settle=function(H){var g=H.g,year=TJ.YEARS[g.r];
- var flood=null;if(year===1835)flood=['北','南','東','西'][Math.floor(Math.random()*4)];
- if(year===1845&&Math.random()<0.5)flood=['北','南','東','西'][Math.floor(Math.random()*4)];
+ var flood=null;if(g.r===1)flood=['北','南','東','西'][Math.floor(Math.random()*4)];
+ if(g.r===2&&Math.random()<0.5)flood=['北','南','東','西'][Math.floor(Math.random()*4)];
  g.flood=flood;
- if(year===1845)g.liao.forEach(function(l){if(l.dike>=2)l.dike=1});
+ if(g.r===2)g.liao.forEach(function(l){if(l.dike>=2)l.dike=1});
  var boatsAll=0;g.liao.forEach(function(l){boatsAll+=TJ.project(l,g.fish).boats});
  var per=TJ.catchPerBoat(g.fish),share=boatsAll?Math.min(1,g.fish/(boatsAll*per)):1,taken=0;
  g.liao.forEach(function(l){var d=l.dec,pr=TJ.project(l,g.fish,boatsAll),hit=flood&&TJ.zone(l.name).indexOf(flood)>=0,safe=l.dike>=2;
@@ -86,6 +91,7 @@ TJ.settle=function(H){var g=H.g,year=TJ.YEARS[g.r];
   else if(l.food>=l.ppl){l.heart=Math.min(100,l.heart+5)}
   if(dmg){l.heart=Math.max(0,l.heart-10);note.push('淹大水')}
   if(hit&&safe)note.push('堤防擋住大水');
+  if(TJ.isFounded(l.name,year)&&(g.r===0||!TJ.isFounded(l.name,TJ.YEARS[g.r-1]))){l.heart=Math.min(100,l.heart+8);note.push('成庄了')}
   if(l.heart>=60)l.ppl+=1;
   if(newPond)note.push('開出 '+newPond+' 塊新魚塭');
   l.log.push({year:year,sweet:sweet,salt:salt,pond:pond,sea:sea,earn:earn,food:food,eat:eat,flood:!!dmg,note:note.join('、')});

@@ -3,13 +3,14 @@
 var V=window.TJV={},TJ=window.TJ;
 var COL=['#205E86','#D95D39','#2A6F68','#8A5A12','#6B4E9B','#B0413E','#3C7A3A','#475569'];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function mapFile(H){var g=H.g;return (g.r===0&&H.ph==='intro')?'map_1823.svg':'map_1830s.svg'}
+function mapFile(H){var g=H.g;return (g.r===0&&H.ph==='intro')?'map_1823.svg':['map_1830.svg','map_1866.svg','map_1904.svg'][g.r]}
 function fishBar(f){return '<div class="tj-fish"><span>內海魚群</span><div class="tj-meter" role="img" aria-label="內海魚群 '+f+' / 100"><i style="width:'+f+'%"></i></div><b>'+f+'</b></div>'}
 V.host=function(H){var g=H.g;if(!g.liao)return '';var ev=TJ.EVENTS[TJ.YEARS[g.r]],h='<div class="tj-host">';
  // 地圖
  h+='<div class="tj-map"><img src="assets/taijiang/map/'+mapFile(H)+'" alt="台江地圖">';
  g.liao.forEach(function(l,i){var p=TJ.xy(l.name),st=H.ph==='plan'?(l.dec.lock?'已決定':'討論中'):'';
-  h+='<div class="tj-pin" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+COL[i]+'"><b>'+l.name+'</b>'+(st?'<span class="'+(l.dec.lock?'ok':'')+'">'+(l.dec.lock?ICON('check')+' ':'')+st+'</span>':'')+'</div>'});
+  var fd=TJ.isFounded(l.name,TJ.YEARS[g.r]);if(!st&&!fd)st='草寮，'+TJ.foundYear(l.name)+' 年前後成庄';
+  h+='<div class="tj-pin" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+COL[i]+'"><b>'+l.name+'</b>'+(st?'<span class="'+(H.ph==='plan'&&l.dec.lock?'ok':'')+'">'+(H.ph==='plan'&&l.dec.lock?ICON('check')+' ':'')+st+'</span>':'')+'</div>'});
  if(g.flood&&H.ph!=='intro')h+='<div class="tj-flood">今年大水淹到：'+g.flood+'邊</div>';
  h+='</div><div class="tj-side">';
  if(H.ph==='intro'){h+='<div class="card dark"><p class="kick" style="color:var(--or)">'+TJ.YEARS[g.r]+' 年</p><h2>'+ev.title+'</h2><p class="lead" style="color:#D9DED9">'+ev.text+'</p></div><div class="card warm"><p>'+ev.card+'</p></div>'+fishBar(g.fish)+groups(g)}
@@ -36,7 +37,7 @@ V.bar=function(H){var g=H.g;if(!g.liao)return '';
 function step(act,k,v,max,label,sub){return '<div class="tj-step"><div><b>'+label+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><button class="btn gh sm" data-act="'+act+'" data-arg="'+k+':'+(v-1)+'" '+(v<=0?'disabled':'')+' aria-label="'+label+'減一">−1</button><b class="tj-num">'+v+'</b><button class="btn gh sm" data-act="'+act+'" data-arg="'+k+':'+(v+1)+'" '+(v>=max?'disabled':'')+' aria-label="'+label+'加一">+1</button></div>'}
 V.student=function(ST,me,api){var g=ST.g||{};if(!g.liao)return '<h2>等老師分寮</h2>';
  var i=TJ.myLiao(g,me);if(i<0)return '<h2>你這次沒有分到寮</h2><p class="lead">請舉手告訴老師。</p>';
- var l=g.liao[i],roles=TJ.rolesOf(l,me),d=l.dec,yr=g.year,h='<div class="tj-me" style="--c:'+COL[i]+'"><h1>'+l.name+'</h1><p class="lead">你是：<b>'+roles.join('、')+'</b>　｜　'+yr+' 年</p></div>';
+ var l=g.liao[i],roles=TJ.rolesOf(l,me),d=l.dec,yr=g.year,h='<div class="tj-me" style="--c:'+COL[i]+'"><h1>'+l.name+'</h1><p class="lead">你是：<b>'+roles.join('、')+'</b>　｜　'+yr+' 年　｜　'+(TJ.isFounded(l.name,yr)?'已成庄':'還是草寮')+'</p></div>';
  h+='<div class="tj-stats"><span>人力 <b>'+l.ppl+'</b></span><span>糧食 <b>'+Math.round(l.food)+'</b></span><span>銀兩 <b>'+l.silver+'</b></span><span>民心 <b>'+l.heart+'</b></span></div>';
  if(ST.ph==='intro'){var ev=TJ.EVENTS[yr];return h+'<div class="card"><h2>'+ev.title+'</h2><p>'+ev.text+'</p></div><p class="lead">看大螢幕，等老師開始討論。</p>'}
  if(ST.ph==='result'||ST.ph==='end'){var lg=l.log[l.log.length-1];return h+(lg?'<div class="card"><h2>'+lg.year+' 年結果</h2><p>種出番薯 '+lg.sweet+'、魚塭 '+lg.pond+' 份、內海捕魚 '+lg.sea+' 份、鹽 '+lg.salt+'。</p><p>賣掉換得 '+lg.earn+' 銀；吃掉糧食 '+lg.eat+'。</p>'+(lg.note?'<p><b>'+lg.note+'</b></p>':'')+'</div>':'')+'<p class="lead">看大螢幕。</p>'}
@@ -45,7 +46,7 @@ V.student=function(ST,me,api){var g=ST.g||{};if(!g.liao)return '<h2>等老師分
  h+='<p class="tj-left">還沒派工作的人力：<b>'+(l.ppl-used)+'</b> / '+l.ppl+(used>l.ppl?'　<span class="tj-warn">派太多了！多出來的船不會出海</span>':'')+'</p>';
  var dis=d.lock?' tj-off':'';
  if(roles.indexOf('頭人')>=0){h+='<div class="card'+dis+'"><h2>頭人：分配人力</h2>'+TJ.LAB.map(function(x){var cap=TJ.capOf(l,x[0]);return step('lab',x[0],d.lab[x[0]],x[0]==='clear'?l.ppl:cap,x[1],x[0]==='clear'?'每 3 人開出 1 塊新魚塭':'有 '+l.plots[x[2]]+' 塊，最多 '+cap+' 人')}).join('');
-  if(yr!==1825||l.dike)h+='<p><b>堤防</b>（花 4 銀，蓋兩次才完成；現在'+(l.dike>=2?'已完成':l.dike?'蓋了一半':'還沒蓋')+'）</p><div class="tj-two"><button class="btn '+(d.dike==='go'?'te on':'gh')+'" data-act="dike" data-arg="go" aria-pressed="'+(d.dike==='go')+'">今年蓋／修</button><button class="btn '+(d.dike!=='go'?'te on':'gh')+'" data-act="dike" data-arg="no" aria-pressed="'+(d.dike!=='go')+'">今年不蓋</button></div>';
+  if(g.r!==0||l.dike)h+='<p><b>堤防</b>（花 4 銀，蓋兩次才完成；現在'+(l.dike>=2?'已完成':l.dike?'蓋了一半':'還沒蓋')+'）</p><div class="tj-two"><button class="btn '+(d.dike==='go'?'te on':'gh')+'" data-act="dike" data-arg="go" aria-pressed="'+(d.dike==='go')+'">今年蓋／修</button><button class="btn '+(d.dike!=='go'?'te on':'gh')+'" data-act="dike" data-arg="no" aria-pressed="'+(d.dike!=='go')+'">今年不蓋</button></div>';
   else h+='<p><b>堤防</b>（花 4 銀，蓋兩次才完成）</p><div class="tj-two"><button class="btn '+(d.dike==='go'?'te on':'gh')+'" data-act="dike" data-arg="go">今年開始蓋</button><button class="btn '+(d.dike!=='go'?'te on':'gh')+'" data-act="dike" data-arg="no">今年不蓋</button></div>';
   h+='</div>'}
  if(roles.indexOf('漁夫')>=0)h+='<div class="card'+dis+'"><h2>漁夫：派船到內海</h2><p>內海魚群現在是 <b>'+g.fish+'</b> / 100（只有漁夫看得到）。每艘船大約捕 '+TJ.catchPerBoat(g.fish)+' 份，每艘要 1 個人力。</p>'+step('boats','b',d.boats,4,'船','最多 4 艘')+'</div>';

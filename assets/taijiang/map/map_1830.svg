@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1021" width="1000" height="1021">
+  <title>1830 年・改道後七年（台江十六寮底圖）</title>
+  <defs>
+    <!-- 老陸地：柔和地形短紋（與新浮地區分） -->
+    <pattern id="pat-land" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#F4EFE6"/>
+      <path d="M4,10 h9 M22,26 h8" stroke="#DFD7C8" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="28" cy="10" r="0.9" fill="#DDD4C4"/>
+      <circle cx="10" cy="27" r="0.9" fill="#DDD4C4"/>
+    </pattern>
+
+    <!-- 1904 陸地：參考臺灣堡圖之魚塭、農田與鹽田幾何紋理 -->
+    <pattern id="pat-land-1904" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#F4EFE6"/>
+      <!-- 田塊與塭岸格線 -->
+      <path d="M0,20 H64 M0,44 H64 M24,0 V44 M46,20 V64 M10,44 V64" fill="none" stroke="#D5CCC0" stroke-width="1.05"/>
+      <!-- 魚塭／鹽田淡青水面感 -->
+      <rect x="25" y="21" width="20" height="22" fill="#DAE8E5" opacity="0.78"/>
+      <rect x="11" y="45" width="34" height="18" fill="#E0ECE8" opacity="0.68"/>
+      <path d="M29,31 h12 M17,54 h14" stroke="#A6C4BE" stroke-width="1" stroke-linecap="round"/>
+      <!-- 旱田細斜紋 -->
+      <path d="M4,6 l6,6 M12,6 l6,6 M50,6 h10 M50,12 h10" stroke="#D5CCBE" stroke-width="0.95" stroke-linecap="round"/>
+    </pattern>
+
+    <!-- 新浮地（菅仔埔）：斜線＋草點紋理（色弱友善，與老陸地明顯區隔） -->
+    <pattern id="pat-newland" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#DCEAE4"/>
+      <path d="M-4,20 L20,-4 M-4,0 L0,-4 M16,24 L24,16" stroke="#2A6F68" stroke-width="1.1" opacity="0.28"/>
+      <circle cx="6" cy="6" r="1.2" fill="#2A6F68" opacity="0.35"/>
+      <circle cx="15" cy="14" r="1.1" fill="#2A6F68" opacity="0.32"/>
+      <path d="M12,6 v-3 M14,6 l1,-3" stroke="#2A6F68" stroke-width="0.9" opacity="0.34" stroke-linecap="round"/>
+    </pattern>
+
+    <!-- 內海／殘存水域水波紋疊層 -->
+    <pattern id="pat-water-wave" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M4,8 q6,-3 12,0 t12,0" fill="none" stroke="#205E86" stroke-width="1.1" opacity="0.22" stroke-linecap="round"/>
+      <path d="M20,18 q6,-3 12,0 t12,0" fill="none" stroke="#205E86" stroke-width="1.0" opacity="0.18" stroke-linecap="round"/>
+    </pattern>
+
+    <!-- 外海（台灣海峽）較深波紋疊層 -->
+    <pattern id="pat-sea-wave" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M3,8 q5,-3 10,0 t10,0 t10,0" fill="none" stroke="#FAF7F2" stroke-width="1.1" opacity="0.28" stroke-linecap="round"/>
+      <path d="M12,17 q5,-3 10,0 t10,0" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.12" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans TC', 'Noto Sans CJK TC', 'Droid Sans Fallback', sans-serif; }
+    .liao-label {
+      font-size: 17px;
+      font-weight: 700;
+      fill: #1E242B;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+    .liao-label-ghost {
+      font-size: 16px;
+      font-weight: 500;
+      fill: #334E68;
+      opacity: 0.72;
+      paint-order: stroke;
+      stroke: #C8E0EE;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .anchor-label {
+      font-size: 16px;
+      font-weight: 500;
+      fill: #475569;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .water-title {
+      font-size: 22px;
+      font-weight: 700;
+      fill: #205E86;
+      letter-spacing: 5px;
+      paint-order: stroke;
+      stroke: #EBF4F9;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .river-title {
+      font-size: 16px;
+      font-weight: 700;
+      fill: #205E86;
+      paint-order: stroke;
+      stroke: #FAF7F2;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .newland-title {
+      font-size: 18px;
+      font-weight: 700;
+      fill: #2A6F68;
+      letter-spacing: 2px;
+      paint-order: stroke;
+      stroke: #F0F7F6;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .credit-text {
+      font-size: 11.5px;
+      font-weight: 400;
+      fill: #475569;
+    }
+    .port-label { font-size: 17px; font-weight: 700; fill: #205E86; paint-order: stroke; stroke: #FAF7F2; stroke-width: 4.5px; stroke-linejoin: round; }
+    .port-note { font-size: 14px; font-weight: 500; fill: #334E68; paint-order: stroke; stroke: #FAF7F2; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <g id="land">
+    <rect x="0" y="0" width="1000" height="1021" fill="url(#pat-land)"/>
+  </g>
+  <g id="sea">
+    <path id="sea-1830s" class="sea" data-name="台灣海峽" d="M-60.6,229.9 L86.7,229.9 L85.5,304.3 L103.0,349.1 L133.3,386.6 L154.5,440.0 L161.8,479.5 L156.4,503.9 L167.3,510.4 L174.5,627.0 L167.9,638.9 L146.7,688.9 L163.6,724.5 L242.4,824.0 L295.2,851.0 L312.7,852.9 L366.7,902.3 L412.1,955.0 L454.5,1040.7 L-60.6,1040.7 Z" fill="#8FBAD3" stroke="#205E86" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M-60.6,229.9 L86.7,229.9 L85.5,304.3 L103.0,349.1 L133.3,386.6 L154.5,440.0 L161.8,479.5 L156.4,503.9 L167.3,510.4 L174.5,627.0 L167.9,638.9 L146.7,688.9 L163.6,724.5 L242.4,824.0 L295.2,851.0 L312.7,852.9 L366.7,902.3 L412.1,955.0 L454.5,1040.7 L-60.6,1040.7 Z" fill="url(#pat-sea-wave)" stroke="none" pointer-events="none"/>
+  </g>
+  <g id="water">
+    <path id="water-1" class="water" data-name="台江殘存水域" d="M340.1,859.6 L343.8,851.1 L312.7,852.9 L324.2,844.4 L328.5,818.7 L324.2,787.1 L298.8,741.0 L270.9,704.7 L253.9,671.2 L241.8,640.9 L228.5,594.1 L223.0,590.1 L167.3,510.4 L192.7,517.0 L251.5,517.0 L270.9,498.6 L275.2,453.8 L236.4,393.2 L225.5,365.5 L232.1,329.3 L247.3,303.6 L289.7,278.6 L485.5,248.3 L586.7,212.1 L687.9,124.5 L780.6,63.2 L897.0,6.6 L988.5,-52.0 L1016.4,-91.6 L1059.4,-204.2 L1110.9,-201.5 L1017.6,110.7 L1000.6,183.1 L905.5,451.2 L865.5,523.0 L821.8,593.4 L780.6,688.9 L739.4,734.4 L628.5,802.2 L563.6,836.5 L550.9,855.6 L524.8,867.4 L498.2,852.3 L456.4,841.1 L406.1,845.0 L391.5,848.3 L375.6,849.3 L364.4,874.5 L362.6,877.0 L351.8,888.8 L330.9,869.6 Z M703.0,154.1 L682.4,169.3 L652.1,226.6 L639.4,261.5 L626.1,289.8 L589.7,333.9 L542.4,380.0 L521.8,384.6 L489.7,386.0 L418.8,379.4 L398.8,386.0 L368.5,421.5 L333.3,451.2 L313.9,513.1 L315.8,538.1 L333.3,563.8 L347.3,571.0 L383.6,580.3 L413.9,596.1 L449.7,623.1 L462.4,629.0 L481.8,634.9 L515.2,640.9 L524.8,649.4 L548.5,711.3 L558.2,718.6 L578.8,721.2 L593.9,718.6 L653.3,696.2 L694.5,667.9 L734.5,636.9 L807.3,541.4 L824.8,521.6 L838.8,503.2 L847.9,482.8 L847.9,462.4 L841.8,451.2 L837.0,437.3 L869.7,407.0 L893.9,353.7 L917.0,274.0 L947.9,208.1 L966.1,121.8 L975.2,65.2 L975.2,38.9 L927.9,42.2 L897.0,52.0 L826.1,85.6 L826.1,85.0 L781.8,108.7 Z M288.5,329.3 L281.8,349.7 L284.8,368.8 L295.8,389.3 L303.6,397.8 L318.8,404.4 L330.9,401.1 L343.6,375.4 L357.0,364.9 L473.3,322.7 L521.2,295.1 L544.2,276.6 L550.9,267.4 L546.7,261.5 L456.4,276.0 L329.7,304.3 L302.4,315.5 Z" fill="#C4DFEE" stroke="#205E86" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M340.1,859.6 L343.8,851.1 L312.7,852.9 L324.2,844.4 L328.5,818.7 L324.2,787.1 L298.8,741.0 L270.9,704.7 L253.9,671.2 L241.8,640.9 L228.5,594.1 L223.0,590.1 L167.3,510.4 L192.7,517.0 L251.5,517.0 L270.9,498.6 L275.2,453.8 L236.4,393.2 L225.5,365.5 L232.1,329.3 L247.3,303.6 L289.7,278.6 L485.5,248.3 L586.7,212.1 L687.9,124.5 L780.6,63.2 L897.0,6.6 L988.5,-52.0 L1016.4,-91.6 L1059.4,-204.2 L1110.9,-201.5 L1017.6,110.7 L1000.6,183.1 L905.5,451.2 L865.5,523.0 L821.8,593.4 L780.6,688.9 L739.4,734.4 L628.5,802.2 L563.6,836.5 L550.9,855.6 L524.8,867.4 L498.2,852.3 L456.4,841.1 L406.1,845.0 L391.5,848.3 L375.6,849.3 L364.4,874.5 L362.6,877.0 L351.8,888.8 L330.9,869.6 Z M703.0,154.1 L682.4,169.3 L652.1,226.6 L639.4,261.5 L626.1,289.8 L589.7,333.9 L542.4,380.0 L521.8,384.6 L489.7,386.0 L418.8,379.4 L398.8,386.0 L368.5,421.5 L333.3,451.2 L313.9,513.1 L315.8,538.1 L333.3,563.8 L347.3,571.0 L383.6,580.3 L413.9,596.1 L449.7,623.1 L462.4,629.0 L481.8,634.9 L515.2,640.9 L524.8,649.4 L548.5,711.3 L558.2,718.6 L578.8,721.2 L593.9,718.6 L653.3,696.2 L694.5,667.9 L734.5,636.9 L807.3,541.4 L824.8,521.6 L838.8,503.2 L847.9,482.8 L847.9,462.4 L841.8,451.2 L837.0,437.3 L869.7,407.0 L893.9,353.7 L917.0,274.0 L947.9,208.1 L966.1,121.8 L975.2,65.2 L975.2,38.9 L927.9,42.2 L897.0,52.0 L826.1,85.6 L826.1,85.0 L781.8,108.7 Z M288.5,329.3 L281.8,349.7 L284.8,368.8 L295.8,389.3 L303.6,397.8 L318.8,404.4 L330.9,401.1 L343.6,375.4 L357.0,364.9 L473.3,322.7 L521.2,295.1 L544.2,276.6 L550.9,267.4 L546.7,261.5 L456.4,276.0 L329.7,304.3 L302.4,315.5 Z" fill="url(#pat-water-wave)" stroke="none" fill-rule="evenodd" pointer-events="none"/>
+  </g>
+  <g id="tidal"><path class="tidal" data-name="鹿耳門（淤淺）" d="M209.5,617.7 L174.1,619.9 L173.3,606.9 L208.0,604.8 L229.8,598.6 L233.3,611.1 Z" fill="#E4EEF2" stroke="#205E86" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/></g>
+  <g id="newland">
+    <path id="newland-2" class="newland" data-name="菅仔埔（1823 年後浮覆）" d="M826.1,85.0 L826.1,85.6 L897.0,52.0 L927.9,42.2 L975.2,38.9 L975.2,65.2 L966.1,121.8 L947.9,208.1 L917.0,274.0 L893.9,353.7 L869.7,407.0 L837.0,437.3 L841.8,451.2 L847.9,462.4 L847.9,482.8 L838.8,503.2 L824.8,521.6 L807.3,541.4 L734.5,636.9 L694.5,667.9 L653.3,696.2 L593.9,718.6 L578.8,721.2 L558.2,718.6 L548.5,711.3 L524.8,649.4 L515.2,640.9 L481.8,634.9 L462.4,629.0 L449.7,623.1 L413.9,596.1 L383.6,580.3 L347.3,571.0 L333.3,563.8 L315.8,538.1 L313.9,513.1 L333.3,451.2 L368.5,421.5 L398.8,386.0 L418.8,379.4 L489.7,386.0 L521.8,384.6 L542.4,380.0 L589.7,333.9 L626.1,289.8 L639.4,261.5 L652.1,226.6 L682.4,169.3 L703.0,154.1 L781.8,108.7 Z" fill="url(#pat-newland)" stroke="#2A6F68" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path id="newland-3" class="newland" data-name="學甲寮一帶浮埔" d="M302.4,315.5 L329.7,304.3 L456.4,276.0 L546.7,261.5 L550.9,267.4 L544.2,276.6 L521.2,295.1 L473.3,322.7 L357.0,364.9 L343.6,375.4 L330.9,401.1 L318.8,404.4 L303.6,397.8 L295.8,389.3 L284.8,368.8 L281.8,349.7 L288.5,329.3 Z" fill="url(#pat-newland)" stroke="#2A6F68" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/>
+  </g>
+  <g id="river">
+    <path d="M909.1,6.6 L757.6,98.8 L657.6,171.2 L593.9,270.0 L515.2,335.9 L424.2,355.7 L351.5,408.4 L303.0,447.9 L254.5,513.7 L206.1,579.6" fill="none" stroke="#FAF7F2" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" pointer-events="none"/>
+    <path id="river-4" class="river" data-name="曾文溪主流（經學甲寮南側入鹿耳門溪）" d="M909.1,6.6 L757.6,98.8 L657.6,171.2 L593.9,270.0 L515.2,335.9 L424.2,355.7 L351.5,408.4 L303.0,447.9 L254.5,513.7 L206.1,579.6" fill="none" stroke="#205E86" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M909.1,6.6 L757.6,98.8 L657.6,171.2 L593.9,270.0 L515.2,335.9 L424.2,355.7 L351.5,408.4 L303.0,447.9 L254.5,513.7 L206.1,579.6" fill="none" stroke="#A6CEE3" stroke-width="1.3" stroke-dasharray="9 7" stroke-linecap="round" pointer-events="none"/>
+  </g>
+  <g id="liao">
+    <g data-name="中洲寮" class="pending"><circle cx="763.6" cy="429.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="763.6" y="417.4" text-anchor="middle" class="liao-label-ghost">中洲寮</text></g>
+    <g data-name="五塊寮" class="pending"><circle cx="830.3" cy="452.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="840.3" y="458.5" text-anchor="start" class="liao-label-ghost">五塊寮</text></g>
+    <g data-name="公親寮" class="pending"><circle cx="668.5" cy="340.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="678.5" y="346.5" text-anchor="start" class="liao-label-ghost">公親寮</text></g>
+    <g data-name="和順寮"><circle cx="753.9" cy="552.6" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="753.9" cy="552.6" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="763.9" y="558.6" text-anchor="start" class="liao-label">和順寮</text></g>
+    <g data-name="南路寮" class="pending"><circle cx="732.1" cy="595.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="742.1" y="601.4" text-anchor="start" class="liao-label-ghost">南路寮</text></g>
+    <g data-name="陳卿寮" class="pending"><circle cx="700.6" cy="586.9" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="696.6" y="574.9" text-anchor="middle" class="liao-label-ghost">陳卿寮</text></g>
+    <g data-name="溪頂寮" class="pending"><circle cx="749.7" cy="642.8" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="759.7" y="648.8" text-anchor="start" class="liao-label-ghost">溪頂寮</text></g>
+    <g data-name="草湖寮" class="pending"><circle cx="651.5" cy="587.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="645.5" y="609.5" text-anchor="middle" class="liao-label-ghost">草湖寮</text></g>
+    <g data-name="布袋嘴寮" class="pending"><circle cx="708.5" cy="439.3" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="698.5" y="445.3" text-anchor="end" class="liao-label-ghost">布袋嘴寮</text></g>
+    <g data-name="新寮" class="pending"><circle cx="650.3" cy="402.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="640.3" y="408.4" text-anchor="end" class="liao-label-ghost">新寮</text></g>
+    <g data-name="總頭寮" class="pending"><circle cx="684.2" cy="497.3" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="694.2" y="503.3" text-anchor="start" class="liao-label-ghost">總頭寮</text></g>
+    <g data-name="學甲寮" class="pending"><circle cx="347.9" cy="345.1" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="357.9" y="351.1" text-anchor="start" class="liao-label-ghost">學甲寮</text></g>
+    <g data-name="溪南寮" class="pending"><circle cx="401.8" cy="382.7" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="411.8" y="388.7" text-anchor="start" class="liao-label-ghost">溪南寮</text></g>
+    <g data-name="溪心寮" class="pending"><circle cx="597.0" cy="477.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="587.0" y="483.5" text-anchor="end" class="liao-label-ghost">溪心寮</text></g>
+    <g data-name="本淵寮" class="pending"><circle cx="515.2" cy="516.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="505.2" y="522.4" text-anchor="end" class="liao-label-ghost">本淵寮</text></g>
+    <g data-name="海尾寮"><circle cx="569.7" cy="598.0" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="569.7" cy="598.0" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="559.7" y="604.0" text-anchor="end" class="liao-label">海尾寮</text></g>
+  </g>
+  <g id="label"><text x="195.1" y="637.2" text-anchor="end" class="port-note">1840 年：小船亦難出入</text><text x="334.1" y="871.4" text-anchor="end" class="port-label">四草湖口（大港）</text><text x="334.1" y="889.4" text-anchor="end" class="port-note">大商船停泊</text><g data-port="國賽港" transform="translate(176,-146)"><path d="M128 302 L104 278 M104 278 L104 292 M104 278 L118 278" stroke="#205E86" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="134" y="312" class="port-label">往國賽港</text><text x="134" y="330" class="port-note">1823 年後新港口</text></g>
+    <g data-anchor="府城（接官亭）"><polygon points="640.6,871.5 645.1,876.0 640.6,880.5 636.1,876.0" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="650.6" y="882.0" text-anchor="start" class="anchor-label">府城（接官亭）</text></g>
+    <g data-anchor="柴頭港"><polygon points="747.9,729.2 752.4,733.7 747.9,738.2 743.4,733.7" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="757.9" y="739.7" text-anchor="start" class="anchor-label">柴頭港</text></g>
+    <g data-anchor="洲仔尾"><polygon points="837.6,587.6 842.1,592.1 837.6,596.6 833.1,592.1" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="847.6" y="598.1" text-anchor="start" class="anchor-label">洲仔尾</text></g>
+    <g data-anchor="三崁店"><polygon points="938.2,492.8 942.7,497.3 938.2,501.8 933.7,497.3" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="938.2" y="519.3" text-anchor="middle" class="anchor-label">三崁店</text></g>
+    <g data-anchor="菅寮"><polygon points="788.5,144.3 793.0,148.8 788.5,153.3 784.0,148.8" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="798.5" y="154.8" text-anchor="start" class="anchor-label">菅寮</text></g>
+    <g data-anchor="四草"><polygon points="273.4,720.7 277.9,725.2 273.4,729.7 268.9,725.2" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="263.4" y="731.2" text-anchor="end" class="anchor-label">四草</text></g>
+    <g data-anchor="安平（一鯤身）"><polygon points="427.9,841.9 432.4,846.4 427.9,850.9 423.4,846.4" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="437.9" y="872.4" text-anchor="start" class="anchor-label">安平（一鯤身）</text></g>
+    <g data-anchor="鹿耳門（顯宮）"><polygon points="209.1,606.7 213.6,611.2 209.1,615.7 204.6,611.2" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="199.1" y="617.2" text-anchor="end" class="anchor-label">鹿耳門（顯宮）</text></g>
+    <g data-anchor="鹿耳門（土城）"><polygon points="222.5,413.1 227.0,417.6 222.5,422.1 218.0,417.6" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="212.5" y="423.6" text-anchor="end" class="anchor-label">鹿耳門（土城）</text></g>
+    <text x="415" y="555" text-anchor="middle" class="newland-title">菅仔埔</text>
+    <text x="415" y="577" text-anchor="middle" font-size="14" font-weight="500" fill="#2A6F68" paint-order="stroke" stroke="#F0F7F6" stroke-width="3">（新浮草埔）</text>
+    <text x="462" y="765" text-anchor="middle" font-size="18" font-weight="700" fill="#205E86" letter-spacing="3" paint-order="stroke" stroke="#EBF4F9" stroke-width="3.5">台江殘存水域</text>
+    <text x="548" y="290" text-anchor="middle" class="river-title" transform="rotate(-34, 548, 290)">曾文溪主流</text>
+    <!-- 年代標題卡 -->
+    <g id="title-card">
+      <rect x="24" y="22" width="336" height="72" rx="12" fill="#FAF7F2" stroke="#E3DED7" stroke-width="2"/>
+      <text x="40" y="53" font-size="22" font-weight="900" fill="#1E242B">1830 年・改道後七年</text>
+      <text x="40" y="79" font-size="14" font-weight="500" fill="#475569">菅仔埔新浮地拓墾・實心點是已成庄的寮</text>
+    </g>
+
+    <!-- 圖例（固定左上角，寬度一致，切換年代不跳動） -->
+    <g id="legend">
+      <rect x="24" y="106" width="234" height="194" rx="12" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.8"/>
+      <g transform="translate(38, 132)"><rect x="0" y="1" width="22" height="15" rx="3" fill="#C4DFEE" stroke="#205E86" stroke-width="1.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">台江殘存水域</text></g>
+      <g transform="translate(38, 156)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-newland)" stroke="#2A6F68" stroke-width="1.5"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">新浮地（菅仔埔）</text></g>
+      <g transform="translate(38, 180)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-land)" stroke="#B8AFA0" stroke-width="1.2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">老陸地／沙洲</text></g>
+      <g transform="translate(38, 204)"><line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" stroke-width="3.5" stroke-linecap="round"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">曾文溪主流</text></g>
+      <g transform="translate(38, 228)"><circle cx="11" cy="9" r="5.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="1.5"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">已成庄的寮</text></g><g transform="translate(38, 276)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">草寮（還沒成庄）</text></g>
+    <g transform="translate(38, 252)"><rect x="0" y="1" width="22" height="15" rx="3" fill="#E4EEF2" stroke="#205E86" stroke-width="1.4" stroke-dasharray="4 3"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">淤淺水道</text></g>
+    </g>
+
+    <!-- 指北針 -->
+    <g id="north-arrow" transform="translate(952, 54)">
+      <circle cx="0" cy="0" r="22" fill="#FAF7F2" fill-opacity="0.92" stroke="#E3DED7" stroke-width="1.6"/>
+      <polygon points="0,-14 6,5 0,1" fill="#1E242B"/>
+      <polygon points="0,-14 -6,5 0,1" fill="#94A3B8"/>
+      <text x="0" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#1E242B">N</text>
+    </g>
+
+    <!-- 右下角資料來源 -->
+    <g id="attribution">
+      <rect x="490" y="968" width="490" height="42" rx="8" fill="#FAF7F2" fill-opacity="0.93" stroke="#E3DED7" stroke-width="1.2"/>
+      <text x="970" y="985" text-anchor="end" class="credit-text">地圖依中研院臺史所〈十九世紀臺灣西南部海岸線〉（CC BY-NC-SA 4.0）、</text>
+      <text x="970" y="1002" text-anchor="end" class="credit-text">1904 年《臺灣堡圖》（中研院臺灣百年歷史地圖）繪製；1823 年水域為依史料推定。</text>
+    </g>
+  </g>
+</svg>
