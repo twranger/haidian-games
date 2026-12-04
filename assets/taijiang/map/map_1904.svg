@@ -107,6 +107,8 @@
       font-weight: 400;
       fill: #475569;
     }
+    .port-label { font-size: 17px; font-weight: 700; fill: #205E86; paint-order: stroke; stroke: #FAF7F2; stroke-width: 4.5px; stroke-linejoin: round; }
+    .port-note { font-size: 14px; font-weight: 500; fill: #334E68; paint-order: stroke; stroke: #FAF7F2; stroke-width: 4px; stroke-linejoin: round; }
   </style>
   <g id="land">
     <rect x="0" y="0" width="1000" height="1021" fill="url(#pat-land-1904)"/>
@@ -116,19 +118,19 @@
     <path d="M-60.6,526.9 L1.8,519.7 L20.0,580.3 L42.4,629.0 L56.4,679.7 L75.2,728.5 L84.8,734.4 L129.1,731.1 L145.5,735.7 L184.8,756.8 L231.5,781.8 L273.3,810.1 L300.0,841.1 L334.5,876.0 L356.4,903.0 L375.2,935.9 L398.8,972.8 L416.4,1005.1 L439.4,1048.6 L454.5,1040.7 L-60.6,1040.7 Z" fill="url(#pat-sea-wave)" stroke="none" pointer-events="none"/>
   </g>
   <g id="water">
-    <path id="water-5" class="water" data-name="四草湖一帶殘存水域" d="M275.8,664.0 L342.3,650.7 L408.9,670.6 L475.5,704.0 L542.1,763.9 L575.4,803.9 L475.5,817.2 L408.9,817.2 L355.6,797.2 L315.7,750.6 Z" fill="#C4DFEE" stroke="#205E86" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/>
-    <path d="M275.8,664.0 L342.3,650.7 L408.9,670.6 L475.5,704.0 L542.1,763.9 L575.4,803.9 L475.5,817.2 L408.9,817.2 L355.6,797.2 L315.7,750.6 Z" fill="url(#pat-water-wave)" stroke="none" fill-rule="evenodd" pointer-events="none"/>
+    <path id="water-5" class="water" data-name="四草湖一帶殘存水域" d="M360.8,871.2 L358.1,874.8 L343.3,886.8 L334.5,876.0 L331.0,872.4 L344.4,861.5 L356.7,833.6 L368.5,802.0 L355.6,797.2 L315.7,750.6 L275.8,664.0 L342.3,650.7 L408.9,670.6 L475.5,704.0 L542.1,763.9 L575.4,803.9 L475.5,817.2 L408.9,817.2 L386.2,808.7 L374.3,840.5 Z" fill="#C4DFEE" stroke="#205E86" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M360.8,871.2 L358.1,874.8 L343.3,886.8 L334.5,876.0 L331.0,872.4 L344.4,861.5 L356.7,833.6 L368.5,802.0 L355.6,797.2 L315.7,750.6 L275.8,664.0 L342.3,650.7 L408.9,670.6 L475.5,704.0 L542.1,763.9 L575.4,803.9 L475.5,817.2 L408.9,817.2 L386.2,808.7 L374.3,840.5 Z" fill="url(#pat-water-wave)" stroke="none" fill-rule="evenodd" pointer-events="none"/>
     <path id="water-6" class="water" data-name="鯤鯓湖一帶" d="M372.3,870.5 L395.6,863.8 L402.2,930.4 L388.9,963.7 L375.6,963.7 Z" fill="#C4DFEE" stroke="#205E86" stroke-width="2.2" stroke-linejoin="round" fill-rule="evenodd"/>
     <path d="M372.3,870.5 L395.6,863.8 L402.2,930.4 L388.9,963.7 L375.6,963.7 Z" fill="url(#pat-water-wave)" stroke="none" fill-rule="evenodd" pointer-events="none"/>
   </g>
   <g id="tidal"></g>
   <g id="newland"></g>
   <g id="river">
-    <path d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9" fill="none" stroke="#FAF7F2" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" pointer-events="none"/>
-    <path id="river-8" class="river" data-name="曾文溪（1904）" d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9" fill="none" stroke="#205E86" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9" fill="none" stroke="#A6CEE3" stroke-width="1.3" stroke-dasharray="10 7" stroke-linecap="round" pointer-events="none"/>
-    <path d="M309.0,244.6 L319.0,371.0 L295.7,470.9 L255.8,550.8 L222.5,630.7 L209.2,697.3" fill="none" stroke="#FAF7F2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" pointer-events="none"/>
-    <path id="river-9" class="river" data-name="鹿耳門溪（舊河道）" d="M309.0,244.6 L319.0,371.0 L295.7,470.9 L255.8,550.8 L222.5,630.7 L209.2,697.3" fill="none" stroke="#205E86" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9 L90.9,207.5 L-60.6,177.8" fill="none" stroke="#FAF7F2" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" pointer-events="none"/>
+    <path id="river-8" class="river" data-name="曾文溪（1904）" d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9 L90.9,207.5 L-60.6,177.8" fill="none" stroke="#205E86" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M741.8,164.7 L706.5,209.3 L661.9,253.2 L626.7,289.1 L546.7,311.1 L502.1,297.8 L430.9,279.9 L342.3,253.2 L262.4,239.9 L209.2,227.9 L90.9,207.5 L-60.6,177.8" fill="none" stroke="#A6CEE3" stroke-width="1.3" stroke-dasharray="10 7" stroke-linecap="round" pointer-events="none"/>
+    <path d="M309.0,244.6 L319.0,371.0 L295.7,470.9 L255.8,550.8 L222.5,630.7 L209.2,697.3 L95.8,694.2 L62.5,709.4" fill="none" stroke="#FAF7F2" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" pointer-events="none"/>
+    <path id="river-9" class="river" data-name="鹿耳門溪（舊河道）" d="M309.0,244.6 L319.0,371.0 L295.7,470.9 L255.8,550.8 L222.5,630.7 L209.2,697.3 L95.8,694.2 L62.5,709.4" fill="none" stroke="#205E86" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g id="liao">
     <g data-name="中洲寮"><circle cx="763.6" cy="429.4" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="763.6" cy="429.4" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="763.6" y="417.4" text-anchor="middle" class="liao-label">中洲寮</text></g>
@@ -148,7 +150,7 @@
     <g data-name="本淵寮"><circle cx="515.2" cy="516.4" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="515.2" cy="516.4" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="505.2" y="522.4" text-anchor="end" class="liao-label">本淵寮</text></g>
     <g data-name="海尾寮"><circle cx="569.7" cy="598.0" r="6.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="2.2"/><circle cx="569.7" cy="598.0" r="7.5" fill="none" stroke="#1E242B" stroke-width="0.9" opacity="0.45"/><text x="559.7" y="604.0" text-anchor="end" class="liao-label">海尾寮</text></g>
   </g>
-  <g id="label">
+  <g id="label"><text x="334.1" y="871.4" text-anchor="end" class="port-label">安平港（四草湖口）</text><text x="334.1" y="889.4" text-anchor="end" class="port-note">仍可行小船</text><g data-port="國賽港"><path d="M128 302 L104 278 M104 278 L104 292 M104 278 L118 278" stroke="#205E86" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="134" y="312" class="port-label">往國賽港</text><text x="134" y="330" class="port-note">曾文溪北支出海</text></g>
     <g data-anchor="府城（接官亭）"><polygon points="640.6,871.5 645.1,876.0 640.6,880.5 636.1,876.0" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="650.6" y="882.0" text-anchor="start" class="anchor-label">府城（接官亭）</text></g>
     <g data-anchor="柴頭港"><polygon points="747.9,729.2 752.4,733.7 747.9,738.2 743.4,733.7" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="757.9" y="739.7" text-anchor="start" class="anchor-label">柴頭港</text></g>
     <g data-anchor="洲仔尾"><polygon points="837.6,587.6 842.1,592.1 837.6,596.6 833.1,592.1" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="847.6" y="598.1" text-anchor="start" class="anchor-label">洲仔尾</text></g>
@@ -157,7 +159,7 @@
     <g data-anchor="鹿耳門"><polygon points="209.1,606.7 213.6,611.2 209.1,615.7 204.6,611.2" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="199.1" y="616.2" text-anchor="end" class="anchor-label">鹿耳門</text></g>
     <text x="422" y="748" text-anchor="middle" font-size="18" font-weight="700" fill="#205E86" letter-spacing="3" paint-order="stroke" stroke="#EBF4F9" stroke-width="3.5">四草湖</text>
     <text x="414" y="924" text-anchor="start" font-size="16" font-weight="700" fill="#205E86" paint-order="stroke" stroke="#FAF7F2" stroke-width="3.5">鯤鯓湖</text>
-    <text x="208" y="902" text-anchor="middle" font-size="18" font-weight="700" fill="#FAF7F2" letter-spacing="4" paint-order="stroke" stroke="#205E86" stroke-width="3.5">台灣海峽</text>
+    <text x="150" y="960" text-anchor="middle" font-size="18" font-weight="700" fill="#FAF7F2" letter-spacing="4" paint-order="stroke" stroke="#205E86" stroke-width="3.5">台灣海峽</text>
     <text x="488" y="278" text-anchor="middle" class="river-title" transform="rotate(14, 488, 278)">曾文溪</text>
     <text x="262" y="510" text-anchor="end" class="river-title">鹿耳門溪</text>
     <!-- 年代標題卡 -->
