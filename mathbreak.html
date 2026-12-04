@@ -42,6 +42,7 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={ans:{},order:Object.keys(H.seats).map(Number).sort(function(a,b){return a-b})};H.ph='ready'},
  pub:function(H){var g=H.g;return {g:{t0:g.t0,order:g.order,n:Object.keys(g.ans||{}).length,ans:H.ph==='reveal'?g.ans:null}}},
+ waiting:function(H){if(H.ph!=='play'&&H.ph!=='answer')return null;var A=H.g.ans||{};return {label:'還沒送出答案',seats:Object.keys(H.seats).filter(function(s){return !(s in A)})}},
  onMsg:function(H,d,seat){if(d.t==='ans'&&(H.ph==='play'||H.ph==='answer')){H.g.ans[seat]=+d.v;return true}},
  tick:function(H){if(H.ph==='play'&&Date.now()-H.g.t0>=TL.end*1000){H.ph='answer';return true}},
  tickText:function(H){var e=(Date.now()-H.g.t0)/1000,k=stepAt(e);return k==='gap'?'中間停一下……':k<0?'準備……':'第 '+(k+1)+' / '+STEPS.length+' 步'},

@@ -38,6 +38,7 @@ ROOM.start({
  init:function(H){H.g={}},
  onStart:function(H){H.g={runs:[],try:0};H.ph='ready'},
  pub:function(H){var g=H.g;return {g:{t0:g.t0,hp:g.hp,max:g.max,team:g.team,sig:H.ph==='play'?g.sig:-1,end:g.end,try:g.try,res:H.ph==='end'||H.ph==='sum'?g.res:null,need:need(players(H))}}},
+ waiting:function(H){var g=H.g;if(H.ph!=='play'||!(g.sig>=0))return null;return {label:'這次求救還沒按',doneText:'按了',seats:Object.keys(H.seats).filter(function(s){return !g.pressed[s]})}},
  onMsg:function(H,d,seat){var g=H.g;if(H.ph!=='play')return false;
   if(d.t==='hit'){var n=Math.max(0,Math.min(15,+d.n||0));g.hits[seat]=(g.hits[seat]||0)+n;g.hp=Math.max(0,g.hp-n);return false}
   if(d.t==='sos'&&g.sig>=0&&+d.k===g.sig){g.pressed[seat]=1;return false}return false},

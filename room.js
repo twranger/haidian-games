@@ -12,7 +12,8 @@
      bar:function(H){return html 或 ''},                   // 固定在下方的老師控制列（按鈕用 data-act）
      act:{名稱:function(H,arg){...}},                      // 老師按鈕：data-act="名稱" data-arg="..."
      studentView:function(ST,me,api){return html},         // api.send(obj)、api.local（學生自己的暫存）
-     sact:{名稱:function(ST,me,api,arg){...}}              // 學生按鈕
+     sact:{名稱:function(ST,me,api,arg){...}},             // 學生按鈕
+     waiting:function(H){return {label:'還沒送出',seats:[3,7]} 或 null}  // 選用：老師端顯示還沒送出的座號
    }) */
 (function(){
 var R=window.ROOM={},L=window.LIVE,esc=L.esc,ls=L.ls,K=L.key;
@@ -33,6 +34,8 @@ var CSS=':root{--bg:#FAF7F2;--ink:#1E242B;--co:#D95D39;--te:#2A6F68;--mu:#475569
 '.crowd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.av{width:88px;display:flex;flex-direction:column;align-items:center;gap:2px}.av svg{width:66px;height:84px}.av .tag{font-weight:900;font-size:17px;border-radius:999px;padding:0 10px;min-height:26px}'+
 '.big{font-size:clamp(56px,12vw,110px);font-weight:900;line-height:1;text-align:center}.stat{font-size:30px;font-weight:900}'+
 '.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:12px;background:rgba(30,36,43,.94)}'+
+'.waitbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:2px solid var(--ln);border-radius:16px;padding:10px 16px;font-size:20px}.waitbox.done{border-color:var(--te);color:var(--te)}'+
+'.wseats{display:flex;flex-wrap:wrap;gap:6px}.wseats i{font-style:normal;font-weight:900;font-size:20px;min-width:40px;text-align:center;border:2px solid var(--co);color:var(--co);border-radius:10px;padding:0 6px}'+
 'table{border-collapse:collapse;width:100%;font-size:22px}th,td{border-bottom:2px solid var(--ln);padding:8px 12px;text-align:left}th{background:#F3EEE7}';
 R.person=function(fill,num,mark){return '<svg viewBox="0 0 58 74" aria-hidden="true"><circle cx="29" cy="18" r="13" fill="'+fill+'"/><path d="M6 72 Q6 36 29 36 Q52 36 52 72 Z" fill="'+fill+'"/><text x="29" y="64" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="Noto Sans TC,sans-serif">'+num+'</text>'+(mark||'')+'</svg>'};
 R.avatar=function(seat,fill,tag,act){return '<div class="av"'+(act?' data-act="'+act+'" data-arg="'+seat+'" style="cursor:pointer"':'')+'><span class="tag" style="'+(tag?'background:'+fill+';color:#fff':'')+'">'+(tag||'')+'</span>'+R.person(fill,seat)+'</div>'};
@@ -71,6 +74,12 @@ R.start=function(cfg){
    if(ACT[a])ACT[a](arg);else if(cfg.act&&cfg.act[a]){if(cfg.act[a](H,arg)!==false)save()}}
   document.addEventListener('pointerdown',onAct);
   document.addEventListener('keydown',function(e){if(cfg.keys&&cfg.keys[(e.key||'').toLowerCase()]){var a=cfg.keys[e.key.toLowerCase()];if(cfg.act[a](H)!==false)save()}});
+  // 「還沒送出」名單：遊戲提供 waiting(H) 回傳 {label, seats} 或 null
+  function waitBox(){if(!cfg.waiting)return '';var w=cfg.waiting(H);if(!w)return '';
+   var all=Object.keys(H.seats).map(Number),s=(w.seats||[]).filter(function(x){return all.indexOf(+x)>=0}).map(Number).sort(function(a,b){return a-b});
+   if(!all.length)return '';
+   if(!s.length)return '<div class="waitbox done" role="status"><b>全部 '+all.length+' 人都'+(w.doneText||'送出了')+'</b></div>';
+   return '<div class="waitbox" role="status"><b>'+(w.label||'還沒送出')+'：'+s.length+' / '+all.length+' 人</b><span class="wseats">'+s.map(function(x){return '<i>'+x+'</i>'}).join('')+'</span></div>'}
   function draw(){var n=Object.keys(H.seats).length,h='<div class="wrap host"><div class="top"><div><p class="kick">'+cfg.kick+'</p><h1>'+cfg.title+'</h1>'+
    '<p class="lead">'+(K?'學生用簡報上的「全班連線版」連結進來，按自己的座號就能進場。':'學生網址：games.twranger.com/'+cfg.studentUrl+'　輸入房號 →')+'</p></div>'+
    '<div style="text-align:right">'+(K?'<p class="lead">免房號</p>':'<p class="lead">房號</p><p class="roomcode">'+H.room+'</p>')+net(conn.ok())+
@@ -78,7 +87,7 @@ R.start=function(cfg){
    if(H.ph==='lobby'){h+='<div class="card"><h2>已經進場：'+n+' 人</h2><div class="crowd">'+(Object.keys(H.seats).map(Number).sort(function(a,b){return a-b}).map(function(s){return R.avatar(s,'#94A3B8','','release')}).join('')||'<p class="lead">還沒有人進場。</p>')+
     '</div><p class="net">選錯座號的同學：點他的小人，就能把座號空出來。</p></div>'+(cfg.rules?'<div class="card">'+cfg.rules+'</div>':'')+
     '<button class="btn te" '+(n>=(cfg.minPlayers||1)?'':'disabled')+' data-act="startGame">'+(cfg.startLabel||'大家都進場了，開始')+'</button>'}
-   else h+=cfg.hostView(H);
+   else h+=waitBox()+cfg.hostView(H);
    app.innerHTML=h+'</div>';drawBar()}
   draw();
  } else {
