@@ -44,7 +44,7 @@ def legend(s,rows):
     return s[:m.start(1)]+body+s[m.end(1):]
 # 1823 圖例與寮符號已在 2026-12-05 直接改進 map_1823.svg
 # ---- 1830、1866（由底圖產生）----
-for yr,title,sub,src in [(1830,'1830 年・改道後七年','菅仔埔新浮地拓墾・實心點要到 1860 年代才見於官方庄名單','map_1830s.svg'),(1866,'1866 年・官方庄名單上的寮','實心點是同治《臺灣府輿圖纂要》武定里有名的庄（地形示意）','map_1866_base.svg')]:
+for yr,title,sub,src in [(1830,'1830 年・改道後七年','菅仔埔新浮地初墾・本年只見早期拓墾與漁業紀錄','map_1830s.svg'),(1866,'1866 年・官方庄名單上的寮','實心點：同治《臺灣府輿圖纂要》武定里有名的庄・地形示意','map_1866_base.svg')]:
     s=open(R+src).read()
     s=restyle(s,yr)
     s=s.replace('>1820–40 年代・改道後<','>%s<'%title).replace('<title>改道後 1820–40 年代（台江十六寮底圖）</title>','<title>%s（台江十六寮底圖）</title>'%title)
@@ -58,7 +58,7 @@ for yr,title,sub,src in [(1830,'1830 年・改道後七年','菅仔埔新浮地�
         s=s.replace('>往國賽港<','>往國賽港（今七股三股一帶）<').replace('>1823 年後新港口<','>道光年間漸成泊地<')
         s=s.replace('<g id="label">','<g id="label"><text x="990" y="628" text-anchor="end" class="port-note">舊新港溪上游</text><text x="990" y="644" text-anchor="end" class="port-note">經三崁店前合柴頭港溪</text>',1)
         # 1830 圖上有柴頭港溪，主圖例虛線同時代表曾文溪分流與柴頭港溪；用文字定位，不靠列的 y
-        s=s.replace('>曾文溪分流（示意）</text>','>分流、溪流（示意）</text>')
+        s=s.replace('<text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">曾文溪分流（示意）</text>','<text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">分流、溪流（示意）</text>')
     else:
         s=s.replace('>古鹿耳門・顯宮說（1841 年填塞）<','>古鹿耳門・顯宮說<')
         s=s.replace('>1840 年廢口，次年填石封港<','>1840 年小船也難進出，河水仍出海<')
@@ -91,3 +91,9 @@ def inset(s,yr):
     i=s.index('<g id="legend">');return s[:i]+g+s[i:]
 for yr,fn in ((1823,'map_1823.svg'),(1830,'map_1830.svg'),(1866,'map_1866.svg')):
     s=open(R+fn).read();open(R+fn,'w').write(inset(s,yr))
+
+# ---- neon 審圖（2026-12-05）版面修正 ----
+import os,importlib.util as _iu
+_sp=_iu.spec_from_file_location('neon_fix',os.path.join(os.path.dirname(os.path.abspath(__file__)),'neon_fix_20261205.py'));_nf=_iu.module_from_spec(_sp);_sp.loader.exec_module(_nf)
+for yr,fn in ((1823,'map_1823.svg'),(1830,'map_1830.svg'),(1866,'map_1866.svg'),(1904,'map_1904.svg')):
+    s=open(R+fn).read();open(R+fn,'w').write(_nf.post(s,yr))

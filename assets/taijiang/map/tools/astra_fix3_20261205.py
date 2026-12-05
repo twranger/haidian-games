@@ -31,10 +31,30 @@ from shapely import polygonize,get_parts,boundary
 from shapely.prepared import prep
 # 原料：第一次跑時從 SVG 換算、之後從 GeoJSON 讀回（水面加回沙線＝沙線出水前的水面範圍）
 SB0={e:set_precision(toLL(wkt.loads(LG[kk]['inner'])),GRID) for e,kk in KEY.items()}
+SBFULL=dict(SB0)
+# 2026-12-05 neon 審圖：曾文溪主流改道後從鹿耳門出海，口內出水沙線讓出河道（河線兩側各 5 像素）
+import re as _re
+from shapely.geometry import LineString as _LS
+def _river_px(fn,rid='river-4'):
+    d=_re.search(r'<path id="%s"[^>]*\sd="([^"]*)"'%rid,open(M+fn).read()).group(1)
+    tok=_re.findall(r'[MLC]|-?[\d.]+,-?[\d.]+',d);pts=[];cur=None;i=0
+    while i<len(tok):
+        t=tok[i]
+        if t in 'ML':cur=tuple(map(float,tok[i+1].split(',')));pts.append(cur);i+=2
+        elif t=='C':
+            c1,c2,p3=[tuple(map(float,tok[i+j].split(','))) for j in (1,2,3)]
+            for n in range(1,13):
+                u=n/12;pts.append(tuple((1-u)**3*cur[q]+3*(1-u)**2*u*c1[q]+3*(1-u)*u*u*c2[q]+u**3*p3[q] for q in (0,1)))
+            cur=p3;i+=4
+        else:i+=1
+    return _LS(pts)
+for e,fn in (('1830s','map_1830s.svg'),('1866','map_1866_base.svg')):
+    rb=_river_px(fn).buffer(5)
+    SB0[e]=set_precision(toLL(clean(wkt.loads(LG[KEY[e]]['inner']).difference(rb),0)),GRID)
 RAW={'W23':union_all([geo('1823','water'),SB0['1823']]),'SB23':SB0['1823']}
 NLF={}
 for e in ('1830s','1866'):
-    RAW['W'+e]=union_all([geo(e,'water'),SB0[e]]);RAW['SB'+e]=SB0[e]
+    RAW['W'+e]=union_all([geo(e,'water'),SBFULL[e]]);RAW['SB'+e]=SB0[e]
     for f in feats(e,'newland'):NLF[(e,f['properties']['name'])]=set_precision(shape(f['geometry']),GRID)
 # 所有邊界放在同一個格點上打結、圍成小面，再依小面屬於誰分類：相鄰的兩種東西必定共用同一串頂點
 lines=[boundary(g) for g in list(RAW.values())+list(NLF.values())]
@@ -48,7 +68,8 @@ def U(fs):return union_all(fs) if fs else Polygon()
 w23=[f for f in faces if inn(PR['W23'],f) and not inn(PR['SB23'],f)];W['1823']=U(w23);SB['1823']=U([f for f in faces if inn(PR['SB23'],f)])
 for e in ('1830s','1866'):
     ks=[kk for kk in NLF if kk[0]==e]
-    for kk in ks:NL[kk]=U([f for f in faces if inn(PN[kk],f)])
+    # 新浮地只能出現在 1823 年的內海範圍裡（neon 審圖：菅寮一帶原本就是陸地）
+    for kk in ks:NL[kk]=U([f for f in faces if inn(PN[kk],f) and inn(PR['W23'],f)])
     innl=lambda f:any(inn(PN[kk],f) for kk in ks)
     SB[e]=U([f for f in faces if inn(PR['SB'+e],f) and not innl(f)])
     W[e]=U([f for f in faces if inn(PR['W'+e],f) and inn(PR['W23'],f) and not inn(PR['SB23'],f) and not innl(f) and not inn(PR['SB'+e],f)])
@@ -90,13 +111,14 @@ for e,fn,wid in (('1823','map_1823.svg','water-0'),('1830s','map_1830s.svg','wat
     open(M+fn,'w').write(s)
 # ---- 1904：海面只填色，海岸線另描（停在堡圖描線南端 22.9786） ----
 s=open(M+'map_1904.svg').read()
-s=s.replace('class="sea" data-name="台灣海峽" d=','class="sea" data-name="台灣海峽" stroke="none" d=',1) if 'data-name="台灣海峽" stroke="none"' not in s else s
-import re
-s=re.sub(r'(<path id="sea-1904"[^>]*?) fill="#8FBAD3" stroke="#205E86" stroke-width="2" stroke-linejoin="round"/>',r'\1 fill="#8FBAD3"/>',s)
-s=s.replace(' stroke="none" d=',' d=',1)
-coast=[f for f in D['features'] if f['properties']['kind']=='coastline'][0]['geometry']['coordinates']
-cl='<path id="coast-1904" class="coastline" data-name="1904 堡圖海岸線（描到北緯 22.9786 為止）" d="M'+' L'.join('%.1f,%.1f'%P(*q) for q in coast)+'" fill="none" stroke="#205E86" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
-s=re.sub(r'<path id="coast-1904"[^>]*/>','',s)
-i=s.index('id="sea-1904"');j=s.index('/>',i)+2;s=s[:j]+cl+s[j:]
+if 'shore-1904' not in s:
+    s=s.replace('class="sea" data-name="台灣海峽" d=','class="sea" data-name="台灣海峽" stroke="none" d=',1) if 'data-name="台灣海峽" stroke="none"' not in s else s
+    import re
+    s=re.sub(r'(<path id="sea-1904"[^>]*?) fill="#8FBAD3" stroke="#205E86" stroke-width="2" stroke-linejoin="round"/>',r'\1 fill="#8FBAD3"/>',s)
+    s=s.replace(' stroke="none" d=',' d=',1)
+    coast=[f for f in D['features'] if f['properties']['kind']=='coastline'][0]['geometry']['coordinates']
+    cl='<path id="coast-1904" class="coastline" data-name="1904 堡圖海岸線（描到北緯 22.9786 為止）" d="M'+' L'.join('%.1f,%.1f'%P(*q) for q in coast)+'" fill="none" stroke="#205E86" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+    s=re.sub(r'<path id="coast-1904"[^>]*/>','',s)
+    i=s.index('id="sea-1904"');j=s.index('/>',i)+2;s=s[:j]+cl+s[j:]
 open(M+'map_1904.svg','w').write(s)
 print('done')
