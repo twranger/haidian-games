@@ -27,3 +27,6 @@
 .tj-left{font-size:20px}
 .tj-warn{color:#B0413E;font-weight:900}
 .tj-off{opacity:.5;pointer-events:none}
+
+/* 1895 回合借用 1904 圖的說明（Astra 審圖 #24） */
+.tj-mapnote{margin:0 0 10px;padding:8px 12px;background:#FAF7F2;border:2px solid var(--ln);border-radius:12px;font-size:15px;color:var(--ink)}

@@ -123,24 +123,24 @@
   <g id="newland"></g>
   <g id="river"></g>
   <g id="liao">
-    <g data-name="中洲寮"><circle cx="763.6" cy="429.4" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="763.6" y="417.4" text-anchor="middle" class="liao-label-ghost">中洲寮</text></g>
-    <g data-name="五塊寮"><circle cx="830.3" cy="452.5" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="840.3" y="458.5" text-anchor="start" class="liao-label-ghost">五塊寮</text></g>
-    <g data-name="公親寮"><circle cx="668.5" cy="340.5" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="678.5" y="346.5" text-anchor="start" class="liao-label-ghost">公親寮</text></g>
-    <g data-name="和順寮"><circle cx="753.9" cy="552.6" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="763.9" y="558.6" text-anchor="start" class="liao-label-ghost">和順寮</text></g>
-    <g data-name="南路寮"><circle cx="732.1" cy="595.4" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="742.1" y="601.4" text-anchor="start" class="liao-label-ghost">南路寮</text></g>
-    <g data-name="陳卿寮"><circle cx="700.6" cy="586.8" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="696.6" y="574.8" text-anchor="middle" class="liao-label-ghost">陳卿寮</text></g>
-    <g data-name="溪頂寮"><circle cx="749.7" cy="642.8" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="759.7" y="648.8" text-anchor="start" class="liao-label-ghost">溪頂寮</text></g>
-    <g data-name="草湖寮"><circle cx="651.5" cy="587.5" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="645.5" y="609.5" text-anchor="middle" class="liao-label-ghost">草湖寮</text></g>
-    <g data-name="布袋嘴寮"><circle cx="708.5" cy="439.3" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="698.5" y="445.3" text-anchor="end" class="liao-label-ghost">布袋嘴寮</text></g>
-    <g data-name="新寮"><circle cx="650.3" cy="402.4" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="640.3" y="408.4" text-anchor="end" class="liao-label-ghost">新寮</text></g>
-    <g data-name="總頭寮"><circle cx="684.2" cy="497.3" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="694.2" y="503.3" text-anchor="start" class="liao-label-ghost">總頭寮</text></g>
-    <g data-name="學甲寮"><circle cx="347.9" cy="345.1" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="357.9" y="351.1" text-anchor="start" class="liao-label-ghost">學甲寮</text></g>
-    <g data-name="溪南寮"><circle cx="401.8" cy="382.7" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="411.8" y="388.7" text-anchor="start" class="liao-label-ghost">溪南寮</text></g>
-    <g data-name="溪心寮"><circle cx="597.0" cy="477.5" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="587.0" y="483.5" text-anchor="end" class="liao-label-ghost">溪心寮</text></g>
-    <g data-name="本淵寮"><circle cx="515.2" cy="516.4" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="505.2" y="522.4" text-anchor="end" class="liao-label-ghost">本淵寮</text></g>
-    <g data-name="海尾寮"><circle cx="569.7" cy="598.0" r="6" fill="#FAF7F2" fill-opacity="0.35" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="559.7" y="604.0" text-anchor="end" class="liao-label-ghost">海尾寮</text></g>
+    <g data-name="中洲寮" class="pending"><circle cx="763.6" cy="429.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="763.6" y="417.4" text-anchor="middle" class="liao-label-ghost">中洲寮</text></g>
+    <g data-name="五塊寮" class="pending"><circle cx="830.3" cy="452.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="840.3" y="458.5" text-anchor="start" class="liao-label-ghost">五塊寮</text></g>
+    <g data-name="公親寮" class="record"><circle cx="668.5" cy="340.5" r="6" fill="#FAF7F2" stroke="#D95D39" stroke-width="2.6"/><text x="678.5" y="346.5" text-anchor="start" class="liao-label">公親寮</text><text x="678.5" y="361.5" text-anchor="start" class="port-note">嘉慶年間已請墾</text></g>
+    <g data-name="和順寮" class="pending"><circle cx="753.9" cy="552.6" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="763.9" y="558.6" text-anchor="start" class="liao-label-ghost">和順寮</text></g>
+    <g data-name="南路寮" class="pending"><circle cx="732.1" cy="595.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="742.1" y="601.4" text-anchor="start" class="liao-label-ghost">南路寮</text></g>
+    <g data-name="陳卿寮" class="pending"><circle cx="700.6" cy="586.8" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="696.6" y="574.8" text-anchor="middle" class="liao-label-ghost">陳卿寮</text></g>
+    <g data-name="溪頂寮" class="pending"><circle cx="749.7" cy="642.8" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="759.7" y="648.8" text-anchor="start" class="liao-label-ghost">溪頂寮</text></g>
+    <g data-name="草湖寮" class="pending"><circle cx="651.5" cy="587.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="645.5" y="609.5" text-anchor="middle" class="liao-label-ghost">草湖寮</text></g>
+    <g data-name="布袋嘴寮" class="pending"><circle cx="708.5" cy="439.3" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="698.5" y="445.3" text-anchor="end" class="liao-label-ghost">布袋嘴寮</text></g>
+    <g data-name="新寮" class="pending"><circle cx="650.3" cy="402.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="640.3" y="408.4" text-anchor="end" class="liao-label-ghost">新寮</text></g>
+    <g data-name="總頭寮" class="pending"><circle cx="684.2" cy="497.3" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="694.2" y="503.3" text-anchor="start" class="liao-label-ghost">總頭寮</text></g>
+    <g data-name="學甲寮" class="pending"><circle cx="347.9" cy="345.1" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="357.9" y="351.1" text-anchor="start" class="liao-label-ghost">學甲寮</text></g>
+    <g data-name="溪南寮" class="pending"><circle cx="401.8" cy="382.7" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="411.8" y="388.7" text-anchor="start" class="liao-label-ghost">溪南寮</text></g>
+    <g data-name="溪心寮" class="pending"><circle cx="597.0" cy="477.5" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="587.0" y="483.5" text-anchor="end" class="liao-label-ghost">溪心寮</text></g>
+    <g data-name="本淵寮" class="pending"><circle cx="515.2" cy="516.4" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="505.2" y="522.4" text-anchor="end" class="liao-label-ghost">本淵寮</text></g>
+    <g data-name="海尾寮" class="pending"><circle cx="569.7" cy="598.0" r="6" fill="#FAF7F2" fill-opacity="0.6" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2.5"/><text x="559.7" y="604.0" text-anchor="end" class="liao-label-ghost">海尾寮</text></g>
   </g>
-  <g id="label"><text data-note="nw-flat" x="232" y="300" text-anchor="middle" class="port-note">沙洲・潮埔（位置示意）</text>
+  <g id="label"><text data-note="nw-flat" x="232" y="318" text-anchor="middle" class="port-note">沙洲・潮埔（位置示意）</text>
     <g data-anchor="府城（接官亭）"><polygon points="640.6,871.5 645.1,876.0 640.6,880.5 636.1,876.0" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="650.6" y="882.0" text-anchor="start" class="anchor-label">府城（接官亭）</text></g>
     <g data-anchor="柴頭港"><polygon points="747.9,729.2 752.4,733.7 747.9,738.2 743.4,733.7" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="757.9" y="739.7" text-anchor="start" class="anchor-label">柴頭港</text></g>
     <g data-anchor="洲仔尾"><polygon points="837.6,587.6 842.1,592.1 837.6,596.6 833.1,592.1" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="847.6" y="598.1" text-anchor="start" class="anchor-label">洲仔尾</text></g>
@@ -149,8 +149,8 @@
     <g data-anchor="四草"><polygon points="273.4,720.7 277.9,725.2 273.4,729.7 268.9,725.2" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="263.4" y="731.2" text-anchor="end" class="anchor-label">四草</text></g>
     <g data-anchor="安平（一鯤身）"><polygon points="427.9,841.9 432.4,846.4 427.9,850.9 423.4,846.4" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="437.9" y="852.4" text-anchor="start" class="anchor-label">安平（一鯤身）</text></g>
     <g data-anchor="鹿耳門（土城）"><polygon points="222.5,413.1 227.0,417.6 222.5,422.1 218.0,417.6" fill="#FAF7F2" stroke="#475569" stroke-width="1.6"/><text x="212.5" y="423.6" text-anchor="end" class="anchor-label">古鹿耳門・土城說</text></g>
-    <text x="14" y="590" text-anchor="start" class="port-label">古鹿耳門・顯宮說</text><text x="14" y="608" text-anchor="start" class="port-note">港路窄狹，僅容兩艘</text>
-    <text x="330" y="902" text-anchor="end" class="port-label">大港</text><text x="330" y="920" text-anchor="end" class="port-note">巨舟不得入，小貿易船仍走</text>
+    <text x="14" y="590" text-anchor="start" class="port-label">古鹿耳門・顯宮說</text><text x="14" y="608" text-anchor="start" class="port-note">港路窄、循標候潮</text>
+    <text x="330" y="902" text-anchor="end" class="port-label">大港</text><text x="330" y="920" text-anchor="end" class="port-note">小船可進，巨舟不入</text>
     <text x="455" y="705" text-anchor="middle" class="water-title">台 江 內 海</text>
     <text x="192" y="726" text-anchor="middle" font-size="16" font-weight="500" fill="#64748B" letter-spacing="2">北線尾</text>
     <text x="108" y="885" text-anchor="middle" font-size="18" font-weight="700" fill="#FAF7F2" letter-spacing="4" paint-order="stroke" stroke="#205E86" stroke-width="3.5">台灣海峽</text>
@@ -161,12 +161,12 @@
     </g>
     <g id="scale" transform="translate(40,950)"><rect x="-10" y="-22" width="150" height="44" rx="8" fill="#FAF7F2" fill-opacity="0.92" stroke="#E3DED7"/><path d="M0 6 H119 M0 0 V12 M59.5 3 V9 M119 0 V12" stroke="#1E242B" stroke-width="2" fill="none"/><text x="0" y="-6" font-size="13" font-weight="500" fill="#1E242B">0</text><text x="119" y="-6" text-anchor="middle" font-size="13" font-weight="500" fill="#1E242B">2 公里</text></g>
     <g id="legend">
-      <rect x="24" y="106" width="234" height="146" rx="12" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.8"/>
+      <rect x="24" y="106" width="234" height="180" rx="12" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.8"/>
       <g transform="translate(38, 132)"><rect x="0" y="1" width="22" height="15" rx="3" fill="#8FBAD3" stroke="#205E86" stroke-width="1.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">台灣海峽</text></g>
       <g transform="translate(38, 156)"><rect x="0" y="1" width="22" height="15" rx="3" fill="#C4DFEE" stroke="#205E86" stroke-width="1.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">台江內海與口門</text></g>
       <g transform="translate(38, 180)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-land)" stroke="#B8AFA0" stroke-width="1.2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">老陸地／沙洲</text></g>
-      <g transform="translate(38, 204)"><circle cx="11" cy="9" r="5.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">十六寮預定地</text></g>
-    <g transform="translate(38, 228)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-tidal)" stroke="#205E86" stroke-width="1.2" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">水底沙線（淺）</text></g></g>
+      <g transform="translate(38, 204)"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-tidal)" stroke="#205E86" stroke-width="1.2" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">水底沙線（淺）</text></g>
+      <g transform="translate(38, 228)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#D95D39" stroke-width="2.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">區內有拓墾紀錄</text></g><g transform="translate(38, 252)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">後來的聚落位置</text></g></g>
     <g id="north-arrow" transform="translate(952, 54)">
       <circle cx="0" cy="0" r="22" fill="#FAF7F2" fill-opacity="0.92" stroke="#E3DED7" stroke-width="1.6"/>
       <polygon points="0,-14 6,5 0,1" fill="#1E242B"/>
