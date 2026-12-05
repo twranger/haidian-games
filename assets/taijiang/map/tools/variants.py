@@ -57,8 +57,8 @@ for yr,title,sub,src in [(1830,'1830 年・改道後七年','菅仔埔新浮地�
         s=s.replace('>四草湖口（大港）<','>大港（安平側）<').replace('>大商船停泊<','>小船可進出<')
         s=s.replace('>往國賽港<','>往國賽港（今七股三股一帶）<').replace('>1823 年後新港口<','>道光年間漸成泊地<')
         s=s.replace('<g id="label">','<g id="label"><text x="990" y="628" text-anchor="end" class="port-note">舊新港溪上游</text><text x="990" y="644" text-anchor="end" class="port-note">經三崁店前合柴頭港溪</text>',1)
-        s=s.replace('<g transform="translate(38, 276)"><line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">曾文溪分流（示意）</text></g>',
-                    '<g transform="translate(38, 276)"><line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">分流、溪流（示意）</text></g>')
+        # 1830 圖上有柴頭港溪，主圖例虛線同時代表曾文溪分流與柴頭港溪；用文字定位，不靠列的 y
+        s=s.replace('>曾文溪分流（示意）</text>','>分流、溪流（示意）</text>')
     else:
         s=s.replace('>古鹿耳門・顯宮說（1841 年填塞）<','>古鹿耳門・顯宮說<')
         s=s.replace('>1840 年廢口，次年填石封港<','>1840 年小船也難進出，河水仍出海<')
@@ -79,14 +79,14 @@ open(R+'map_1904.svg','w').write(s)
 # ---- 鹿耳門一帶小圖例（Astra 第二輪：口外水底沙線、口內出水沙線、港道分三種符號）----
 def inset(s,yr):
     s=re.sub(r'<g id="luermen-key">.*?</g><!--/luermen-key-->','',s,flags=re.S)
-    ln={1823:('stroke-width="2.2"','港道（線位示意）'),1830:('stroke-width="1.6" stroke-dasharray="3 4"','淤淺港道（線位示意）'),1866:('stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="2 5"','舊港道方向')}[yr]
+    ln={1823:('stroke-width="2.2"','港道（線位示意）'),1830:('stroke-width="1.6" stroke-dasharray="3 4"','淤淺港道（示意）'),1866:('stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="2 5"','舊港道方向')}[yr]
     T='<text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">%s</text>'
     rows=['<rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-tidal)" stroke="#205E86" stroke-width="1.2" stroke-dasharray="3 2"/>'+T%'口外水底沙線',
           '<rect x="0" y="1" width="22" height="15" rx="3" fill="#E8D7A8" stroke="#9C7A2E" stroke-width="1.2"/>'+T%'口內出水沙線',
           '<line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" %s stroke-linecap="round"/>'%ln[0]+T%ln[1]]
-    if yr==1823:rows.append('<line x1="6" y1="17" x2="6" y2="1" stroke="#5C4318" stroke-width="1.6"/><path d="M6 1 l7 2.5 l-7 2.5 z" fill="#1E242B" stroke="#1E242B" stroke-width="0.8"/><line x1="16" y1="17" x2="16" y2="3" stroke="#5C4318" stroke-width="1.6"/><path d="M16 3 l7 2.5 l-7 2.5 z" fill="#FAF7F2" stroke="#1E242B" stroke-width="0.8"/>'+T%'竹標一對：北黑南白')
+    if yr==1823:rows.append('<line x1="6" y1="17" x2="6" y2="1" stroke="#5C4318" stroke-width="1.6"/><path d="M6 1 l7 2.5 l-7 2.5 z" fill="#1E242B" stroke="#1E242B" stroke-width="0.8"/><line x1="16" y1="17" x2="16" y2="3" stroke="#5C4318" stroke-width="1.6"/><path d="M16 3 l7 2.5 l-7 2.5 z" fill="#FAF7F2" stroke="#1E242B" stroke-width="0.8"/>'+T%'竹標：北黑南白')
     h=34+22*len(rows)
-    g='<g id="luermen-key"><rect x="14" y="740" width="196" height="%d" rx="10" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.4"/><text x="26" y="762" font-size="14" font-weight="700" fill="#1E242B">鹿耳門一帶</text>'%h
+    g='<g id="luermen-key"><rect x="14" y="740" width="164" height="%d" rx="10" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.4"/><text x="26" y="762" font-size="14" font-weight="700" fill="#1E242B">鹿耳門一帶</text>'%h
     g+=''.join('<g transform="translate(26, %d)">%s</g>'%(772+22*i,r) for i,r in enumerate(rows))+'</g><!--/luermen-key-->'
     i=s.index('<g id="legend">');return s[:i]+g+s[i:]
 for yr,fn in ((1823,'map_1823.svg'),(1830,'map_1830.svg'),(1866,'map_1866.svg')):

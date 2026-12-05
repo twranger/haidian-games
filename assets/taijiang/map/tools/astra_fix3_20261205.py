@@ -61,7 +61,7 @@ for e in KEY:
 # ---- GeoJSON ----
 OLD=json.load(open('/tmp/geo_0566080.json'))
 oldsrc={(f['properties']['era'],f['properties']['name']):f['properties'].get('source','') for f in OLD['features'] if f['properties']['kind']=='newland'}
-SRC30=oldsrc[('1830s','菅仔埔（1823 年後浮覆）')]
+SRC30=oldsrc[('1830s','菅仔埔（1823 年後浮覆）')].replace('不再為寮址外推（寮依成庄年代分回合出現，見 SOURCES.md）；','')
 NOTE='2026-12-05 依 Astra 核實：幾何換算到 0.00001 度格點，和同期水面、出水沙線共用同一串頂點。'
 for f in D['features']:
     p=f['properties'];e,kd=p['era'],p['kind']
