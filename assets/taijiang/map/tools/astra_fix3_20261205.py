@@ -76,6 +76,24 @@ for e in ('1830s','1866'):
     innl=lambda f:any(inn(PN[kk],f) for kk in ks)
     SB[e]=U([f for f in faces if inn(PR['SB'+e],f) and not innl(f)])
     W[e]=U([f for f in faces if inn(PR['W'+e],f) and inn(PR['W23'],f) and not inn(PR['SB23'],f) and not inn(PR['L23'],f) and not innl(f) and not inn(PR['SB'+e],f)])
+    # 1830、1866：內海範圍裡沒被分類的小面（來源圖層的縫）和很小的殘水，併進相鄰最長的那塊新浮地
+    if ks:
+        wfs=[f for f in faces if inn(PR['W'+e],f) and inn(PR['W23'],f) and not inn(PR['SB23'],f) and not inn(PR['L23'],f) and not innl(f) and not inn(PR['SB'+e],f)]
+        wU=U(wfs);small=set()
+        for g in getattr(wU,'geoms',[wU]):
+            if g.area<2e-6:small.add(g.representative_point().wkt)
+        for f in faces:
+            if not inn(PR['W23'],f):continue
+            inW=f in wfs;inN=innl(f);inS=inn(PR['SB'+e],f) or inn(PR['SB23'],f)
+            if inS or inN:continue
+            if inW:
+                host=[g for g in getattr(wU,'geoms',[wU]) if g.contains(f.representative_point())]
+                if not host or host[0].area>=2e-6:continue
+            best=max(ks,key=lambda kk:f.exterior.intersection(NL[kk].boundary).length if not NL[kk].is_empty else 0)
+            if NL[best].is_empty or f.exterior.intersection(NL[best].boundary).length==0:continue
+            NL[best]=union_all([NL[best],f])
+            if inW:wfs.remove(f)
+        W[e]=U(wfs)
     NL[e]=union_all([NL[kk] for kk in ks])
 W={kk:clean(v) for kk,v in W.items()}
 for e in KEY:
