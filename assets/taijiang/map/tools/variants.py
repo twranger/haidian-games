@@ -30,7 +30,7 @@ def restyle(s,yr):
         return sym(name,cc.group(1),cc.group(2),t.group(1),ST[yr].get(name,'later'),NOTE.get(yr,{}).get(name))
     return re.sub(r'<g data-name="([^"]+寮)"( class="[a-z]+")?>(.*?)</g>(?=\s*(?:<g data-name|</g>))',f,s,flags=re.S)
 LEG='<g transform="translate(38, %d)"><circle cx="11" cy="9" r="5.5" fill="#D95D39" stroke="#FAF7F2" stroke-width="1.5"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">本圖採用的同治里冊可核名</text></g>'
-LEG2='<g transform="translate(38, %d)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#D95D39" stroke-width="2.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">區內有拓墾紀錄</text></g>'
+LEG2='<g transform="translate(38, %d)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#D95D39" stroke-width="2.4"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">區內有早期生產或拓墾紀錄</text></g>'
 LEG3='<g transform="translate(38, %d)"><circle cx="11" cy="9" r="5.5" fill="#FAF7F2" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">今址參照，本年庄況待考</text></g>'
 def legend(s,rows):
     m=re.search(r'<g id="legend">(.*?)\n\s*</g>\s*(?=\n\s*<g id=|\n\s*<!--|$)',s,re.S)
@@ -75,3 +75,19 @@ s=open(R+'map_1904.svg').read()
 s=re.sub(r'<g data-port="國賽港" transform="translate\(176,-146\)">.*?</g>','<g data-port="國賽港"><path d="M262 292 L236 262 M236 262 L238 275 M236 262 L249 263" stroke="#205E86" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="272" y="262" class="port-label">北支經三股往國賽港</text><text x="272" y="279" class="port-note">往西北出圖</text></g>',s,flags=re.S)
 s=s.replace('>台江十六寮（堡圖上有名）</text>','>十六寮位置參照</text>')
 open(R+'map_1904.svg','w').write(s)
+
+# ---- 鹿耳門一帶小圖例（Astra 第二輪：口外水底沙線、口內出水沙線、港道分三種符號）----
+def inset(s,yr):
+    s=re.sub(r'<g id="luermen-key">.*?</g><!--/luermen-key-->','',s,flags=re.S)
+    ln={1823:('stroke-width="2.2"','港道（線位示意）'),1830:('stroke-width="1.6" stroke-dasharray="3 4"','淤淺港道（線位示意）'),1866:('stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="2 5"','舊港道方向')}[yr]
+    T='<text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">%s</text>'
+    rows=['<rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-tidal)" stroke="#205E86" stroke-width="1.2" stroke-dasharray="3 2"/>'+T%'口外水底沙線',
+          '<rect x="0" y="1" width="22" height="15" rx="3" fill="#E8D7A8" stroke="#9C7A2E" stroke-width="1.2"/>'+T%'口內出水沙線',
+          '<line x1="0" y1="9" x2="22" y2="9" stroke="#205E86" %s stroke-linecap="round"/>'%ln[0]+T%ln[1]]
+    if yr==1823:rows.append('<line x1="6" y1="17" x2="6" y2="1" stroke="#5C4318" stroke-width="1.6"/><path d="M6 1 l7 2.5 l-7 2.5 z" fill="#1E242B" stroke="#1E242B" stroke-width="0.8"/><line x1="16" y1="17" x2="16" y2="3" stroke="#5C4318" stroke-width="1.6"/><path d="M16 3 l7 2.5 l-7 2.5 z" fill="#FAF7F2" stroke="#1E242B" stroke-width="0.8"/>'+T%'竹標一對：北黑南白')
+    h=34+22*len(rows)
+    g='<g id="luermen-key"><rect x="14" y="740" width="196" height="%d" rx="10" fill="#FAF7F2" fill-opacity="0.94" stroke="#E3DED7" stroke-width="1.4"/><text x="26" y="762" font-size="14" font-weight="700" fill="#1E242B">鹿耳門一帶</text>'%h
+    g+=''.join('<g transform="translate(26, %d)">%s</g>'%(772+22*i,r) for i,r in enumerate(rows))+'</g><!--/luermen-key-->'
+    i=s.index('<g id="legend">');return s[:i]+g+s[i:]
+for yr,fn in ((1823,'map_1823.svg'),(1830,'map_1830.svg'),(1866,'map_1866.svg')):
+    s=open(R+fn).read();open(R+fn,'w').write(inset(s,yr))
