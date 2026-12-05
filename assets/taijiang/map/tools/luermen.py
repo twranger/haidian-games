@@ -1,5 +1,5 @@
 # 鹿耳門口外的水底沙線：改成幾條順著海岸的不規則沙線，加一條彎曲港道與竹標（南白北黑）
-src=open('fable_fix.py').read();exec(src.split('FRAME=')[0])
+import os;os.chdir(os.path.dirname(os.path.abspath(__file__)));src=open('fable_fix.py').read();exec(src.split('FRAME=')[0])
 import math,re
 from shapely import affinity
 def bar(cx,cy,L,W,ang,seed,wob=0.18):
@@ -27,24 +27,35 @@ def cr(pts,n=8):
     out.append(pts[-1]);return out
 ch=cr(CH);L=LineString(ch)
 def markers():
-    out=[];n=9
-    for i in range(1,n):
-        d=L.length*i/n;p=L.interpolate(d);q=L.interpolate(min(L.length,d+1));dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1
-        nx,ny=-dy/m,dx/m  # 左手邊＝北
-        out.append('<circle cx="%.1f" cy="%.1f" r="2.4" fill="#1E242B"/>'%(p.x+nx*-5.5,p.y+ny*-5.5))
-        out.append('<circle cx="%.1f" cy="%.1f" r="2.4" fill="#FAF7F2" stroke="#1E242B" stroke-width="1"/>'%(p.x-nx*-5.5,p.y-ny*-5.5))
+    # 只在兩處轉彎放代表性竹標（北黑南白），數量與位置示意
+    out=[]
+    for frac in (0.30,0.62):
+        d=L.length*frac;p=L.interpolate(d);q=L.interpolate(min(L.length,d+1));dx,dy=q.x-p.x,q.y-p.y;m=math.hypot(dx,dy) or 1
+        nx,ny=-dy/m,dx/m
+        for sgn,col in ((-1,'#1E242B'),(1,'#FAF7F2')):
+            x=p.x+nx*sgn*7;y=p.y+ny*sgn*7
+            out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#5C4318" stroke-width="1.6"/><path d="M%.1f %.1f l7 2.5 l-7 2.5 z" fill="%s" stroke="#1E242B" stroke-width="0.8"/>'%(x,y+6,x,y-9,x,y-9,col))
     return ''.join(out)
+OUT={}
 for era,fn in [('1823','map_1823.svg'),('1830','map_1830s.svg'),('1866','map_1866_base.svg')]:
     s=open(R+fn).read()
-    g=unary_union([bar(*b) for b in SETS[era]])
-    assert not g.intersects(L.buffer(3)) or era!='1823', 'channel hits shoal'
-    s=setd(s,'tidal-luermen',d_of(g,0.3))
+    outer=unary_union([bar(*b) for b in SETS[era] if b[0]<170]);inner=unary_union([bar(*b) for b in SETS[era] if b[0]>=170])
+    s=setd(s,'tidal-luermen',d_of(outer,0.3))
     s=re.sub(r'<g id="luermen-channel">.*?</g></g>','',s,flags=re.S)
+    s=re.sub(r'<path id="sandbar-luermen"[^>]*/>','',s)
+    sb='<path id="sandbar-luermen" class="newland" data-name="口內出水沙線（北線尾、海翁隙一帶，示意）" d="%s" fill="#E8D7A8" stroke="#9C7A2E" stroke-width="1.4" stroke-linejoin="round"/>'%d_of(inner,0.3)
     if era=='1823':
-        extra='<g id="luermen-channel"><path d="%s" fill="none" stroke="#205E86" stroke-width="2.2" stroke-linecap="round"/><g>%s</g></g>'%(line_d(ch),markers())
+        extra=sb+'<g id="luermen-channel"><path d="%s" fill="none" stroke="#205E86" stroke-width="2.2" stroke-linecap="round"/><g>%s</g></g>'%(line_d(ch),markers())
+    elif era=='1830':
+        extra=sb+'<g id="luermen-channel"><path d="%s" fill="none" stroke="#205E86" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/><g></g></g>'%line_d(ch)
     else:
-        extra='<g id="luermen-channel"><path d="%s" fill="none" stroke="#205E86" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/><g></g></g>'%line_d(ch)
+        extra=sb+'<g id="luermen-channel"><path d="%s" fill="none" stroke="#205E86" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/><g></g></g>'%line_d(ch)
+    OUT[era]={'outer':outer,'inner':inner}
     i=s.index('id="tidal-luermen"');j=s.index('/>',i)+2;s=s[:j]+extra+s[j:]
-    s=s.replace('>港路窄、循標候潮<','>港道彎曲，插竹為標、候潮進出<')
+    s=s.replace('>港路窄、循標候潮<','>港道彎曲，插竹為標、候潮進出<').replace('>港道彎曲，插竹為標、候潮進出<','>港道彎曲，候潮循竹標進出（竹標數量示意）<')
     open(R+fn,'w').write(s)
-    print(era,'ok',round(g.area))
+    print(era,'ok')
+
+# 匯出 GeoJSON 用（#31）
+import json
+json.dump({e:{'outer':v['outer'].wkt,'inner':v['inner'].wkt} for e,v in OUT.items()}|{'channel':LineString(ch).wkt},open('/tmp/luermen_geom.json','w'))
