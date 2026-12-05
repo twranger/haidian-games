@@ -51,7 +51,10 @@ def _river_px(fn,rid='river-4'):
 for e,fn in (('1830s','map_1830s.svg'),('1866','map_1866_base.svg')):
     rb=_river_px(fn).buffer(5)
     SB0[e]=set_precision(toLL(clean(wkt.loads(LG[KEY[e]]['inner']).difference(rb),0)),GRID)
-RAW={'W23':union_all([geo('1823','water'),SB0['1823']]),'SB23':SB0['1823']}
+# 1823 的海埔、海坪（haipu_1823.py）算在當年內海範圍裡：後來的新浮地可以長在上面，但不是 1823 的水面
+L23=[shape(f['geometry']) for f in D['features'] if f['properties']['era']=='1823' and f['properties']['kind'] in ('newland','haiping')]
+L23=set_precision(union_all(L23),GRID) if L23 else Polygon()
+RAW={'W23':union_all([geo('1823','water'),SB0['1823'],L23]),'SB23':SB0['1823'],'L23':L23}
 NLF={}
 for e in ('1830s','1866'):
     RAW['W'+e]=union_all([geo(e,'water'),SBFULL[e]]);RAW['SB'+e]=SB0[e]
@@ -65,14 +68,14 @@ PR={kk:prep(v) for kk,v in RAW.items()};PN={kk:prep(v) for kk,v in NLF.items()}
 inn=lambda pr,f:pr.contains(f.representative_point())
 W={};SB={};NL={}
 def U(fs):return union_all(fs) if fs else Polygon()
-w23=[f for f in faces if inn(PR['W23'],f) and not inn(PR['SB23'],f)];W['1823']=U(w23);SB['1823']=U([f for f in faces if inn(PR['SB23'],f)])
+w23=[f for f in faces if inn(PR['W23'],f) and not inn(PR['SB23'],f) and not inn(PR['L23'],f)];W['1823']=U(w23);SB['1823']=U([f for f in faces if inn(PR['SB23'],f)])
 for e in ('1830s','1866'):
     ks=[kk for kk in NLF if kk[0]==e]
     # 新浮地只能出現在 1823 年的內海範圍裡（neon 審圖：菅寮一帶原本就是陸地）
     for kk in ks:NL[kk]=U([f for f in faces if inn(PN[kk],f) and inn(PR['W23'],f)])
     innl=lambda f:any(inn(PN[kk],f) for kk in ks)
     SB[e]=U([f for f in faces if inn(PR['SB'+e],f) and not innl(f)])
-    W[e]=U([f for f in faces if inn(PR['W'+e],f) and inn(PR['W23'],f) and not inn(PR['SB23'],f) and not innl(f) and not inn(PR['SB'+e],f)])
+    W[e]=U([f for f in faces if inn(PR['W'+e],f) and inn(PR['W23'],f) and not inn(PR['SB23'],f) and not inn(PR['L23'],f) and not innl(f) and not inn(PR['SB'+e],f)])
     NL[e]=union_all([NL[kk] for kk in ks])
 W={kk:clean(v) for kk,v in W.items()}
 for e in KEY:
@@ -89,7 +92,7 @@ for f in D['features']:
     if kd=='water' and e in W:
         f['geometry']=gj(W[e]);p['source']=p.get('source','').split(' 2026-12-05')[0]+' 2026-12-05：扣掉同期口內出水沙線（kind sandbar）；口外水底沙線仍算水面。'
     if kd=='sandbar' and e in SB:f['geometry']=gj(SB[e])
-    if kd=='newland':
+    if kd=='newland' and e!='1823':
         f['geometry']=gj(NL[(e,p['name'])])
         if e=='1830s':p['source']=SRC30+'。'+NOTE
         elif '菅仔埔' in p['name']:p['source']=oldsrc.get(('1866','菅仔埔（1866，示意）'),'')+'；底圖同 1830 年代（中研院臺史所〈十九世紀臺灣西南部海岸線〉，depositar rf04，CC BY-NC-SA 4.0，TWD67 近似換算），1866 範圍為示意推定。'+NOTE
