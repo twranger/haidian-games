@@ -7,12 +7,13 @@ function mapFile(H){var g=H.g;return (g.r===0&&H.ph==='intro')?'map_1823.svg':['
 function fishBar(f){return '<div class="tj-fish"><span>內海魚群</span><div class="tj-meter" role="img" aria-label="內海魚群 '+f+' / 100"><i style="width:'+f+'%"></i></div><b>'+f+'</b></div>'}
 V.host=function(H){var g=H.g;if(!g.liao)return '';var ev=TJ.EVENTS[TJ.YEARS[g.r]],h='<div class="tj-host">';
  // 地圖
- h+='<div class="tj-map"><img src="assets/taijiang/map/'+mapFile(H)+'" alt="台江地圖">';
+ h+='<div class="tj-map"><img src="assets/taijiang/map/'+mapFile(H)+'?v=20261205c" alt="台江地圖">';
  g.liao.forEach(function(l,i){var p=TJ.xy(l.name),st=H.ph==='plan'?(l.dec.lock?'已決定':'討論中'):'';
   var fd=TJ.isFounded(l.name,TJ.YEARS[g.r]);if(!st&&!fd)st=TJ.foundYear(l.name)===1895&&!TJ.FOUND[l.name]?'草寮，成庄年代不詳':'草寮，'+TJ.foundYear(l.name)+' 年前後成庄';
   h+='<div class="tj-pin" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+COL[i]+'"><b>'+l.name+'</b>'+(st?'<span class="'+(H.ph==='plan'&&l.dec.lock?'ok':'')+'">'+(H.ph==='plan'&&l.dec.lock?ICON('check')+' ':'')+st+'</span>':'')+'</div>'});
  if(g.flood&&H.ph!=='intro')h+='<div class="tj-flood">今年大水淹到：'+g.flood+'邊</div>';
  h+='</div><div class="tj-side">';
+ if(g.r===2)h+='<p class="tj-mapnote">這一回合暫用 1904 年堡圖。1904 年曾文溪又改道一次，1895 年的河道和這張圖不同。</p>';
  if(H.ph==='intro'){h+='<div class="card dark"><p class="kick" style="color:var(--or)">'+TJ.YEARS[g.r]+' 年</p><h2>'+ev.title+'</h2><p class="lead" style="color:#D9DED9">'+ev.text+'</p></div><div class="card warm"><p>'+ev.card+'</p></div>'+fishBar(g.fish)+groups(g)}
  else if(H.ph==='plan'){var n=g.liao.filter(function(l){return l.dec.lock}).length;h+='<div class="card"><h2>'+TJ.YEARS[g.r]+' 年：各寮討論中</h2><p class="lead">已經決定：'+n+' / '+g.liao.length+' 個寮</p></div>'+fishBar(g.fish)+table(g,false)}
  else if(H.ph==='result'){var last=g.hist[g.hist.length-1];h+='<div class="card"><h2>'+last.year+' 年結算</h2><p class="lead">全班從內海捕了 '+last.taken+' 份魚；魚群剩 '+last.fishAfter+'。'+(last.flood?'大水淹到'+last.flood+'邊。':'今年沒有淹大水。')+'</p></div>'+fishBar(g.fish)+table(g,true)}
@@ -37,7 +38,7 @@ V.bar=function(H){var g=H.g;if(!g.liao)return '';
 function step(act,k,v,max,label,sub){return '<div class="tj-step"><div><b>'+label+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><button class="btn gh sm" data-act="'+act+'" data-arg="'+k+':'+(v-1)+'" '+(v<=0?'disabled':'')+' aria-label="'+label+'減一">−1</button><b class="tj-num">'+v+'</b><button class="btn gh sm" data-act="'+act+'" data-arg="'+k+':'+(v+1)+'" '+(v>=max?'disabled':'')+' aria-label="'+label+'加一">+1</button></div>'}
 V.student=function(ST,me,api){var g=ST.g||{};if(!g.liao)return '<h2>等老師分寮</h2>';
  var i=TJ.myLiao(g,me);if(i<0)return '<h2>你這次沒有分到寮</h2><p class="lead">請舉手告訴老師。</p>';
- var l=g.liao[i],roles=TJ.rolesOf(l,me),d=l.dec,yr=g.year,h='<div class="tj-me" style="--c:'+COL[i]+'"><h1>'+l.name+'</h1><p class="lead">你是：<b>'+roles.join('、')+'</b>　｜　'+yr+' 年　｜　'+(TJ.isFounded(l.name,yr)?'已成庄':'還是草寮')+'</p></div>';
+ var l=g.liao[i],roles=TJ.rolesOf(l,me),d=l.dec,yr=g.year,h='<div class="tj-me" style="--c:'+COL[i]+'"><h1>'+l.name+'</h1><p class="lead">你是：<b>'+roles.join('、')+'</b>　｜　'+yr+' 年　｜　'+(TJ.isFounded(l.name,yr)?(TJ.foundYear(l.name)<=1830?'已有人定居（成庄年代待考）':'已成庄'):'還是草寮')+'</p></div>';
  h+='<div class="tj-stats"><span>人力 <b>'+l.ppl+'</b></span><span>糧食 <b>'+Math.round(l.food)+'</b></span><span>銀兩 <b>'+l.silver+'</b></span><span>民心 <b>'+l.heart+'</b></span></div>';
  if(ST.ph==='intro'){var ev=TJ.EVENTS[yr];return h+'<div class="card"><h2>'+ev.title+'</h2><p>'+ev.text+'</p></div><p class="lead">看大螢幕，等老師開始討論。</p>'}
  if(ST.ph==='result'||ST.ph==='end'){var lg=l.log[l.log.length-1];return h+(lg?'<div class="card"><h2>'+lg.year+' 年結果</h2><p>種出番薯 '+lg.sweet+'、魚塭 '+lg.pond+' 份、內海捕魚 '+lg.sea+' 份、鹽 '+lg.salt+'。</p><p>賣掉換得 '+lg.earn+' 銀；吃掉糧食 '+lg.eat+'。</p>'+(lg.note?'<p><b>'+lg.note+'</b></p>':'')+'</div>':'')+'<p class="lead">看大螢幕。</p>'}
