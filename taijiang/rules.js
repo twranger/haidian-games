@@ -25,7 +25,7 @@ TJ.xy=function(name){var p=LIAO[name],X0=120.09,X1=120.255,Y1=23.13,c=Math.cos(2
 TJ.zone=function(name){var p=LIAO[name],z=[];if(p[1]>23.062)z.push('北');if(p[1]<23.046)z.push('南');if(p[0]>120.205)z.push('東');if(p[0]<120.18)z.push('西');return z};
 TJ.EVENTS={
  1830:{title:'1830 年：菅仔埔浮出來了',text:'七年前曾文溪改道，泥沙把台江填出一大片新地，官府也開放招墾。大家搶著來搭草寮。現在只有海尾寮、和順寮一帶比較多人住，其他地方還只是幾間草寮。內海還剩一大片水，魚很多，是大家共用的。',card:'機會成本：每個人只能做一件事。派去捕魚，就不能種番薯。'},
- 1866:{title:'1866 年：雨季又到了',text:'三十多年過去，官府的庄名單上已經有十二個寮。曾文溪沒有堤防，常常淹大水。今年會淹到哪一邊？誰也不知道。',card:'雞蛋分籃：田、魚塭、鹽田都有的寮，淹到一種還有別的。蓋好堤防的寮不怕淹。'},
+ 1866:{title:'1866 年：雨季又到了',text:'三十多年過去，依後人考證，這時至少有十二個寮已經成庄；地圖上的實心點，是官府里冊裡查得到名字的七個。曾文溪沒有堤防，常常淹大水。今年會淹到哪一邊？誰也不知道。',card:'雞蛋分籃：田、魚塭、鹽田都有的寮，淹到一種還有別的。蓋好堤防的寮不怕淹。'},
  1895:{title:'1895 年：颱風把堤防沖壞了一半',text:'十六寮都成庄了，內海大多變成魚塭和田，只剩四草湖一帶的水。已經花錢蓋堤防的寮，堤防被沖壞了一半。要再花錢修，還是不修了？',card:'沉沒成本：已經花掉的錢拿不回來。要不要再花，只看「以後會不會淹、修了有沒有用」。'}
 };
 TJ.rulesHtml='<h2>玩法</h2><p>全班分成幾個寮，每個寮 3～4 人，每人一個角色：<b>頭人</b>分配人力、<b>漁夫</b>決定派幾艘船到共用的內海、<b>商人</b>決定魚要賣掉還是留著吃、<b>書記</b>幫大家算糧食夠不夠。</p><p>一回合是一個年代：1830、1866、1895。一開始大家只是來搭草寮的墾戶，寮會一個一個成庄。每一年，寮裡的人都要吃飯：糧食不夠，民心會下降、有人離開。內海的魚是大家共用的，捕太多，明年就變少。</p><p>最後比三樣：<b>財富</b>、<b>民心</b>，還有全班共用的<b>內海魚群</b>。</p>';
@@ -93,7 +93,7 @@ TJ.settle=function(H){var g=H.g,year=TJ.YEARS[g.r];
   else if(l.food>=l.ppl){l.heart=Math.min(100,l.heart+5)}
   if(dmg){l.heart=Math.max(0,l.heart-10);note.push('淹大水')}
   if(hit&&safe)note.push('堤防擋住大水');
-  if(TJ.isFounded(l.name,year)&&(g.r===0||!TJ.isFounded(l.name,TJ.YEARS[g.r-1]))){l.heart=Math.min(100,l.heart+8);note.push('成庄了')}
+  if(TJ.isFounded(l.name,year)&&(g.r===0||!TJ.isFounded(l.name,TJ.YEARS[g.r-1]))){l.heart=Math.min(100,l.heart+8);note.push(TJ.foundYear(l.name)<=1830?'有人定居了':'成庄了')}
   if(l.heart>=60)l.ppl+=1;
   if(newPond)note.push('開出 '+newPond+' 塊新魚塭');
   l.log.push({year:year,sweet:sweet,salt:salt,pond:pond,sea:sea,earn:earn,food:food,eat:eat,flood:!!dmg,note:note.join('、')});
