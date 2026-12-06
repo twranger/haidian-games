@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="fresh.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>突發事件：郊商船靠岸・烏魚子大拍賣</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script src="icons.js"></script>
+<script src="live.js"></script>
+<script src="room.js"></script>
+<style>
+/* 突發事件「徵召」試作：課堂版「瘋狂魚苗拍賣會」（第 3 課，沉沒成本／一元拍賣）換成台江情境。
+   畫面先用簡單向量圖，之後交給 agy（Neon）重新打磨。 */
+.edict{background:#F6EBD3;border:3px solid #8A5A2B;border-radius:18px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:12px}
+.edict h2{color:#6B3E16}
+.edict .seal{align-self:flex-end;font-weight:900;color:#fff;background:#B23A2B;border-radius:10px;padding:4px 12px;font-size:20px}
+.cd{font-size:clamp(48px,9vw,96px);font-weight:900;line-height:1;color:var(--co);text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.choice{font:inherit;text-align:left;border:4px solid var(--ln);background:#fff;border-radius:18px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.choice b{font-size:clamp(22px,3vw,28px)}
+.choice span{font-size:19px;color:var(--mu)}
+.choice.on{border-color:var(--te);background:var(--tel)}
+.choice.go.on{border-color:var(--co);background:var(--col)}
+.choice:focus-visible{outline:4px solid var(--te);outline-offset:3px}
+.purse{font-weight:900;font-size:22px}
+.purse b{color:var(--te)}
+.board{display:grid;grid-template-columns:minmax(260px,1fr) 1.2fr;gap:16px;align-items:start}
+@media (max-width:900px){.board{grid-template-columns:1fr}}
+.podium{background:#1E242B;color:#FAF7F2;border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.podium .pr{font-size:clamp(64px,10vw,120px);font-weight:900;line-height:1;color:#F2A65A}
+.podium .sub{font-size:22px}
+.roe{width:min(220px,60vw);height:auto}
+.log p{font-size:22px;border-bottom:2px solid var(--ln);padding:4px 0}
+.paddle{font-size:clamp(28px,6vw,40px)!important;padding:22px 18px!important;width:100%}
+.warnline{color:var(--co);font-weight:900}
+.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:28px;font-weight:900}
+.tally .g{color:var(--co)}.tally .s{color:var(--te)}
+.hop{animation:hop .5s ease-out}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.hop{animation:none}}
+.note{font-size:18px;color:var(--mu)}
+</style>
+</head>
+<body>
+<script>
+var VALUE=100,STEP=5,START=150,STAY=20,GUESS=10,CALL=20,QUIET=12;
+function now(){return Date.now()}
+function secs(t){return Math.max(0,Math.ceil((t-now())/1000))}
+function roeSvg(){return '<svg class="roe" viewBox="0 0 220 150" aria-hidden="true">'+
+ '<ellipse cx="110" cy="128" rx="96" ry="14" fill="#E3DED7"/>'+
+ '<path d="M30 60 Q110 40 190 60 L176 128 Q110 142 44 128 Z" fill="#C8A26B" stroke="#6B3E16" stroke-width="4"/>'+
+ '<path d="M40 80 Q110 66 180 80 M44 102 Q110 90 176 102" stroke="#8A5A2B" stroke-width="3" fill="none"/>'+
+ '<ellipse cx="80" cy="56" rx="34" ry="13" fill="#D9792B" stroke="#7A3A12" stroke-width="3"/>'+
+ '<ellipse cx="140" cy="54" rx="34" ry="13" fill="#E08A35" stroke="#7A3A12" stroke-width="3"/>'+
+ '<ellipse cx="110" cy="44" rx="34" ry="13" fill="#CF6A22" stroke="#7A3A12" stroke-width="3"/></svg>'}
+function mon(n){return n+' 錢'}
+function seatsOf(H){return Object.keys(H.seats).map(Number).sort(function(a,b){return a-b})}
+function recruits(H){return seatsOf(H).filter(function(s){return H.g.pick[s]==='go'})}
+function second(g){var b=null;Object.keys(g.bids).forEach(function(s){if(+s===g.lead)return;if(b==null||g.bids[s]>g.bids[b])b=s});return b==null?null:+b}
+function endAt(g){return g.hard?Math.min(g.deadline,g.hard):g.deadline}
+
+function newEvent(H){var g=H.g;g.ph2='call';g.callEnd=now()+CALL*1000;g.pick={};g.guess={};g.bids={};g.lead=null;g.price=0;g.deadline=0;g.hard=0;g.log=[];g.res=null;g.n=(g.n||0)+1;H.ph='call'}
+function closeCall(H){var g=H.g;seatsOf(H).forEach(function(s){if(!g.pick[s])g.pick[s]='stay'});
+ var r=recruits(H);if(r.length<2){H.ph='cancel';g.res={cancel:true,n:r.length};return}
+ H.ph='live';g.price=0;g.lead=null;g.bids={};g.deadline=0;g.hard=0;g.log=[]}
+function hammer(H){var g=H.g;if(H.ph!=='live')return;var s=second(g),res={price:g.price,lead:g.lead,sec:s,secAmt:s!=null?g.bids[s]:0,over:g.price>VALUE,delta:{}};
+ seatsOf(H).forEach(function(x){var d=0;
+  if(g.pick[x]==='stay'){d+=STAY;var gs=g.guess[x];if(gs&&(gs==='over')===res.over)d+=GUESS}
+  else if(x===g.lead)d+=VALUE-g.price;
+  else if(x===s)d-=res.secAmt;
+  g.purse[x]=(g.purse[x]==null?START:g.purse[x])+d;res.delta[x]=d});
+ g.res=res;g.hist.push({n:g.n,price:res.price,secAmt:res.secAmt,go:recruits(H).length});H.ph='end'}
+
+ROOM.start({
+ key:'roelevy',title:'郊商船靠岸',kick:'突發事件・徵召（試作）',studentUrl:'roelevy.html',minPlayers:2,
+ rules:'<p>主遊戲進行到一半，大螢幕跳出<b>徵召令</b>。學生自己決定要不要應徵，有幾個人應徵，就開幾個人的拍賣場。</p>'+
+  '<p>每個人先有 <b>'+START+' 錢</b>。一簍烏魚子值 <b>'+VALUE+' 錢</b>，每次舉牌加 '+STEP+' 錢，'+QUIET+' 秒沒人再喊就成交。'+
+  '喊最高的人付錢拿走烏魚子；<b>喊第二高的人也要照付自己喊的錢，卻什麼也拿不到</b>。留在寮裡的人穩拿 '+STAY+' 錢，還可以猜成交價會不會超過 '+VALUE+' 錢（猜對再加 '+GUESS+' 錢）。</p>'+
+  '<p class="note">這是課堂上玩過的「瘋狂魚苗拍賣會」（第 3 課）換成台江情境，精神不變。</p>',
+ startLabel:'發出徵召令',
+ init:function(H){H.g={purse:{},pick:{},guess:{},bids:{},lead:null,price:0,deadline:0,hard:0,log:[],res:null,hist:[],n:0}},
+ onJoin:function(H,s){if(H.g.purse[s]==null)H.g.purse[s]=START},
+ onStart:function(H){seatsOf(H).forEach(function(s){if(H.g.purse[s]==null)H.g.purse[s]=START});newEvent(H)},
+ pub:function(H){var g=H.g,o={purse:g.purse,pick:g.pick,guess:g.guess,bids:g.bids,lead:g.lead,price:g.price,res:g.res,n:g.n};
+  if(H.ph==='call')o.left=secs(g.callEnd);
+  if(H.ph==='live'){o.left=g.lead==null?-1:secs(endAt(g));o.hard=g.hard?1:0;o.sec=second(g)}
+  return o},
+ onMsg:function(H,d,seat){var g=H.g;
+  if(d.t==='pick'&&H.ph==='call'&&(d.v==='go'||d.v==='stay')){g.pick[seat]=d.v;return true}
+  if(d.t==='guess'&&H.ph==='live'&&g.pick[seat]==='stay'&&(d.v==='over'||d.v==='under')){g.guess[seat]=d.v;return true}
+  if(d.t==='bid'&&H.ph==='live'&&g.pick[seat]==='go'&&g.lead!==seat){
+   if(g.hard&&now()>=g.hard)return false;
+   var next=g.price+STEP,purse=g.purse[seat]==null?START:g.purse[seat];if(next>purse)return false;
+   g.price=next;g.lead=seat;g.bids[seat]=next;if(!g.hard)g.deadline=now()+QUIET*1000;
+   g.log.unshift(seat+' 號喊 '+next+' 錢');g.log=g.log.slice(0,7);return true}
+  return false},
+ tick:function(H){var g=H.g;
+  if(H.ph==='call'&&now()>=g.callEnd){closeCall(H);return true}
+  if(H.ph==='live'&&g.lead!=null&&now()>=endAt(g)){hammer(H);return true}
+  if(H.ph==='live'&&g.lead!=null){var l=secs(endAt(g));if(l!==g._l){g._l=l;return true}}
+  if(H.ph==='call'){var c=secs(g.callEnd);if(c!==g._c){g._c=c;return true}}
+  return false},
+ keys:{f:'final',h:'hammer'},
+ act:{
+  closeCall:function(H){if(H.ph!=='call')return false;closeCall(H)},
+  final:function(H){var g=H.g;if(H.ph!=='live'||g.hard)return false;g.hard=now()+15000;if(!g.deadline)g.deadline=g.hard;g.log.unshift('最後倒數 15 秒！');g.log=g.log.slice(0,7)},
+  hammer:function(H){if(H.ph!=='live')return false;hammer(H)},
+  back:function(H){H.ph='back'},
+  again:function(H){newEvent(H)}
+ },
+ bar:function(H){
+  if(H.ph==='call')return '<button class="btn" data-act="closeCall">截止徵召，開拍</button>';
+  if(H.ph==='live')return '<button class="btn" data-act="final">最後倒數 15 秒（F）</button><button class="btn gh" data-act="hammer">直接落槌（H）</button>';
+  if(H.ph==='end'||H.ph==='cancel')return '<button class="btn te" data-act="back">回到菅仔埔</button>';
+  if(H.ph==='back')return '<button class="btn gh" data-act="again">再來一次突發事件</button>';
+  return ''},
+ waiting:function(H){if(H.ph!=='call')return null;return {label:'還沒決定（時間到就算留在寮裡）',seats:seatsOf(H).filter(function(s){return !H.g.pick[s]}),doneText:'決定好了'}},
+ hostView:function(H){var g=H.g,h='',all=seatsOf(H);
+  if(H.ph==='call'){var go=all.filter(function(s){return g.pick[s]==='go'}),st=all.filter(function(s){return g.pick[s]==='stay'});
+   return '<div class="edict"><h2>徵召令：府城郊商的船靠岸了</h2>'+
+    '<p style="font-size:24px">郊商帶來一簍上等烏魚子，要當場拍賣。寮裡缺人手，願意去港口喊價的，在平板上按「接受徵召」。</p>'+
+    '<p class="cd">'+secs(g.callEnd)+'</p><p style="text-align:center" class="lead">秒後截止</p><span class="seal">菅仔埔　頭人</span></div>'+
+    '<div class="card"><div class="tally"><span class="g">接受徵召：'+go.length+' 人</span><span class="s">留在寮裡：'+st.length+' 人</span></div>'+
+    '<div class="crowd">'+all.map(function(s){var p=g.pick[s];return ROOM.avatar(s,p==='go'?'#D95D39':p==='stay'?'#2A6F68':'#94A3B8',p==='go'?'去港口':p==='stay'?'留寮':'')}).join('')+'</div></div>'}
+  if(H.ph==='cancel')return '<div class="card warm"><h2>只有 '+g.res.n+' 個人應徵</h2><p style="font-size:24px">沒人跟著喊，郊商覺得沒賺頭，把烏魚子搬回船上，開走了。</p></div>';
+  if(H.ph==='live'||H.ph==='end'){var s=second(g),end=H.ph==='end',r=recruits(H);
+   h+='<div class="board"><div class="podium">'+roeSvg()+'<p class="sub">一簍烏魚子　值 '+VALUE+' 錢</p><p class="pr">'+g.price+'</p><p class="sub">'+
+    (g.lead!=null?g.lead+' 號'+(end?'得標':'目前最高'):'等第一個人舉牌')+'</p>'+(s!=null?'<p class="sub">第二高：'+s+' 號（'+g.bids[s]+' 錢）</p>':'')+
+    (end?'':'<p class="sub" id="hdtick">'+(g.lead==null?'':g.hard?'最後倒數 '+secs(endAt(g))+' 秒':'還剩 '+secs(endAt(g))+' 秒')+'</p>')+'</div>'+
+    '<div class="card"><h2>港口喊價（'+r.length+' 人應徵）</h2><div class="log">'+(g.log.map(function(x){return '<p>'+LIVE.esc(x)+'</p>'}).join('')||'<p>還沒有人舉牌</p>')+'</div>'+
+    '<div class="crowd">'+r.map(function(x){return ROOM.avatar(x,x===g.lead?'#D95D39':x===s?'#2A6F68':'#94A3B8',g.bids[x]?g.bids[x]+' 錢':'')}).join('')+'</div></div></div>';
+   if(end){var x=g.res;h+='<div class="card dark"><h2>落槌！算一算</h2><p style="font-size:24px">'+
+    (x.lead!=null?x.lead+' 號付 '+x.price+' 錢買到值 '+VALUE+' 錢的烏魚子：'+(x.price<=VALUE?'賺 '+(VALUE-x.price)+' 錢':'<b style="color:#F2A65A">賠 '+(x.price-VALUE)+' 錢</b>')+'。':'沒有人喊價。')+
+    (x.sec!=null?'<br>'+x.sec+' 號付了 '+x.secAmt+' 錢，<b style="color:#F2A65A">什麼也沒拿到</b>。':'')+
+    '<br>郊商一共收到 <b style="color:#F2A65A">'+(x.price+x.secAmt)+' 錢</b>'+(x.price+x.secAmt>VALUE?'，比烏魚子本身還值錢！':'。')+'</p></div>'}
+   return h}
+  if(H.ph==='back'){h+='<div class="card"><h2>回到菅仔埔：大家的錢袋</h2><table><tr><th>座號</th><th>這次</th><th>錢袋</th></tr>'+
+    all.map(function(s){var d=g.res&&g.res.delta?g.res.delta[s]||0:0;return '<tr><td>'+s+' 號（'+(g.pick[s]==='go'?'去港口':'留寮')+'）</td><td>'+(d>0?'+':'')+d+'</td><td><b>'+mon(g.purse[s]==null?START:g.purse[s])+'</b></td></tr>'}).join('')+'</table></div>';
+   if(g.hist.length)h+='<div class="card"><h2>每次突發事件</h2><table><tr><th>第幾次</th><th>應徵人數</th><th>成交價</th><th>第二高白付</th></tr>'+
+    g.hist.map(function(x){return '<tr><td>第 '+x.n+' 次</td><td>'+x.go+' 人</td><td>'+mon(x.price)+'</td><td>'+mon(x.secAmt)+'</td></tr>'}).join('')+'</table></div>';
+   h+='<div class="card cool"><p style="font-size:22px">給老師：這就是第 3 課「瘋狂魚苗拍賣會」的沉沒成本。可以問：喊到第二高的人，為什麼停不下來？如果先替自己畫一條「最多喊到多少」的線，會不會不一樣？</p></div>';
+   return h}
+  return ''},
+ tickText:function(H){var g=H.g;return H.ph==='live'&&g.lead!=null?(g.hard?'最後倒數 ':'還剩 ')+secs(endAt(g))+' 秒':''},
+ studentView:function(ST,me,api){var p=ST.pick[me],purse=ST.purse[me]==null?START:ST.purse[me],h='<p class="purse">我的錢袋：<b>'+mon(purse)+'</b></p>';
+  if(ST.ph==='call'){h+='<div class="edict"><h2>徵召令：郊商的船靠岸了</h2><p>郊商要當場拍賣一簍烏魚子（值 '+VALUE+' 錢）。寮裡缺人手，你要去港口喊價嗎？</p>'+
+    '<p class="warnline">規矩：喊第二高的人，也要照付自己喊的錢，卻拿不到烏魚子。</p><p class="lead">還有 <b>'+ST.left+'</b> 秒決定</p></div>'+
+    '<div class="two"><button class="choice go'+(p==='go'?' on':'')+'" data-act="choose" data-arg="go"><b>接受徵召，去港口喊價</b><span>可能低價買到好貨，也可能越喊越停不下來。</span></button>'+
+    '<button class="choice'+(p==='stay'?' on':'')+'" data-act="choose" data-arg="stay"><b>留在寮裡顧田</b><span>穩拿 '+STAY+' 錢，還可以猜成交價。</span></button></div>'+
+    (p?'<p class="lead">'+(p==='go'?'你接受徵召了。':'你留在寮裡。')+'時間到以前都可以改。</p>':'<p class="lead">時間到還沒決定，就當作留在寮裡。</p>');return h}
+  if(ST.ph==='cancel')return h+'<div class="card warm"><h2>應徵的人太少</h2><p>郊商覺得沒賺頭，把烏魚子搬回船上開走了。看大螢幕，等老師說下一步。</p></div>';
+  if(ST.ph==='live'){
+   if(p==='go'){var lead=ST.lead===me,my=ST.bids[me]||0,next=ST.price+STEP,can=next<=purse;
+    h+='<div class="card" style="align-items:center;text-align:center">'+roeSvg()+'<p class="lead">目前最高</p><p class="big">'+ST.price+'</p>'+
+     '<p style="font-weight:900;font-size:22px">'+(lead?'你是目前最高！':ST.lead!=null?ST.lead+' 號目前最高':'還沒有人舉牌')+'</p><p class="lead">'+(ST.left>=0?(ST.hard?'最後倒數 ':'還剩 ')+ST.left+' 秒':'')+'</p></div>'+
+     '<div class="card"><p>我喊過最高：<b>'+mon(my)+'</b></p>'+(my&&!lead?'<p class="warnline">如果現在停下來，而你是第二高，這 '+my+' 錢也要照付。</p>':'')+'</div>'+
+     '<button class="btn paddle" data-act="bid" '+(lead||!can?'disabled':'')+'>'+(lead?'等別人喊價':can?'舉牌！喊 '+next+' 錢':'錢袋不夠再喊了')+'</button>';return h}
+   var gs=ST.guess[me];
+   return h+'<div class="card cool"><h2>你留在寮裡顧田</h2><p>穩拿 '+STAY+' 錢。港口那邊正在喊價，目前 <b>'+ST.price+' 錢</b>。</p><p>猜猜看：成交價會超過 '+VALUE+' 錢嗎？猜對再加 '+GUESS+' 錢。</p></div>'+
+    '<div class="two"><button class="choice'+(gs==='over'?' on':'')+'" data-act="guess" data-arg="over"><b>會超過 '+VALUE+' 錢</b><span>有人會喊昏頭</span></button>'+
+    '<button class="choice'+(gs==='under'?' on':'')+'" data-act="guess" data-arg="under"><b>不會超過</b><span>大家會停下來</span></button></div>'}
+  if(ST.ph==='end'||ST.ph==='back'){var x=ST.res||{},d=x.delta?x.delta[me]||0:0,t;
+   if(p==='stay')t='你留在寮裡顧田，拿到 '+STAY+' 錢'+(ST.guess[me]?(((ST.guess[me]==='over')===x.over)?'，還猜對了成交價，再加 '+GUESS+' 錢！':'，可惜成交價猜錯了。'):'。');
+   else if(x.lead===me)t='你用 '+x.price+' 錢買到烏魚子，'+(x.price<=VALUE?'賺了 '+(VALUE-x.price)+' 錢。':'賠了 '+(x.price-VALUE)+' 錢。');
+   else if(x.sec===me)t='你是第二高，付了 '+x.secAmt+' 錢，卻什麼也沒拿到。';
+   else t='你沒有喊到最高或第二高，不用付錢。';
+   return h+'<div class="card"><h2>'+(d>0?'+':'')+d+' 錢</h2><p style="font-size:24px;font-weight:900">'+t+'</p><p class="lead">成交價 '+x.price+' 錢；郊商一共收到 '+((x.price||0)+(x.secAmt||0))+' 錢。</p></div><p class="lead">看大螢幕，準備回到菅仔埔。</p>'}
+  return h},
+ sact:{
+  choose:function(ST,me,api,v){api.send({t:"pick",v:v})},
+  guess:function(ST,me,api,v){api.send({t:'guess',v:v})},
+  bid:function(ST,me,api){api.send({t:'bid'})}
+ }
+});
+</script>
+</body>
+</html>
