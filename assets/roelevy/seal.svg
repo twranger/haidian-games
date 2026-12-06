@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112">
+  <defs>
+    <filter id="stampRough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#stampRough)" transform="rotate(-4 56 56)">
+    <!-- Outer carved vermilion stamp border -->
+    <rect x="8" y="8" width="96" height="96" rx="10" fill="#B23526" fill-opacity="0.92" stroke="#8C2217" stroke-width="3"/>
+    <rect x="15" y="15" width="82" height="82" rx="6" fill="none" stroke="#F8E9D2" stroke-width="2.6" stroke-dasharray="18 2 24 2 20 2"/>
+    <!-- Vertical center divider -->
+    <line x1="56" y1="20" x2="56" y2="92" stroke="#F8E9D2" stroke-width="1.8" opacity="0.8"/>
+    <!-- Traditional seal text: 菅仔埔 / 頭人 -->
+    <g fill="#FAF0DE" font-family="'Noto Sans TC','DFKai-SB','BiauKai',serif" font-weight="900" text-anchor="middle">
+      <text x="76" y="42" font-size="21">菅</text>
+      <text x="76" y="65" font-size="21">仔</text>
+      <text x="76" y="88" font-size="21">埔</text>
+      <text x="36" y="49" font-size="23">頭</text>
+      <text x="36" y="81" font-size="23">人</text>
+    </g>
+  </g>
+</svg>

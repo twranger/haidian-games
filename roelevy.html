@@ -10,38 +10,301 @@
 <script src="icons.js"></script>
 <script src="live.js"></script>
 <script src="room.js"></script>
-<style>
-/* 突發事件「徵召」試作：課堂版「瘋狂魚苗拍賣會」（第 3 課，沉沒成本／一元拍賣）換成台江情境。
-   畫面先用簡單向量圖，之後交給 agy（Neon）重新打磨。 */
-.edict{background:#F6EBD3;border:3px solid #8A5A2B;border-radius:18px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:12px}
-.edict h2{color:#6B3E16}
-.edict .seal{align-self:flex-end;font-weight:900;color:#fff;background:#B23A2B;border-radius:10px;padding:4px 12px;font-size:20px}
-.cd{font-size:clamp(48px,9vw,96px);font-weight:900;line-height:1;color:var(--co);text-align:center}
+<style id="roe-theme">
+/* 清代 1860s 台江菅仔埔・郊商船靠岸（水墨淡彩版） */
+:root{--paper:#FAF6EE;--paper-warm:#F4E8D1;--paper-deep:#EAD7B6;--wood:#7A4E24;--wood-dark:#4D2F14;--vermilion:#C43C28;--vermilion-dark:#9E2C1B;--vermilion-soft:#FDF0EC;--lagoon:#24635C;--lagoon-deep:#184843;--lagoon-soft:#EAF4F2;--gold:#F4B85B;--gold-bright:#FFD480;--stage:#1A2229;--stage-panel:#232D36;--ink-line:#D8C9B2}
+::selection{background:#F2C58A;color:#1E242B}
+input,button{caret-color:var(--lagoon)}
+html{background:var(--paper);scrollbar-color:#C2AF93 var(--paper);scrollbar-width:thin}
+body{background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden}
+body.is-host{background:linear-gradient(180deg,rgba(250,246,238,.78) 0%,rgba(250,246,238,.50) 48%,rgba(244,234,217,.64) 100%),url('assets/roelevy/harbor-bg.webp') center bottom / cover fixed no-repeat}
+body.is-student{background:radial-gradient(circle at 50% 0%,rgba(242,199,140,.22),transparent 58%),var(--paper)}
+
+/* 版面容器與頂部招牌 */
+.wrap{max-width:760px;padding:14px 16px 88px;gap:12px}
+.wrap.host{max-width:1320px;padding:14px 24px 96px;gap:12px}
+.wrap.host > .top{background:rgba(255,252,246,.94);border:2px solid var(--ink-line);border-bottom:4px solid var(--wood);border-radius:18px;padding:12px 20px;align-items:center;gap:14px}
+.wrap.host h1{font-size:clamp(26px,3.2vw,38px);color:#241911;letter-spacing:.03em}
+.wrap.host .kick{font-size:15px;color:var(--vermilion);letter-spacing:.12em}
+.wrap.host .lead{font-size:clamp(16px,1.5vw,19px);color:#4A4239}
+.wrap.host .roomcode{font-size:clamp(42px,4.5vw,56px);color:var(--lagoon)}
+
+/* 共用卡片與按鈕升級 */
+.card{background:rgba(255,253,249,.96);border:2px solid var(--ink-line);border-radius:20px;box-shadow:none;padding:clamp(14px,2.2vw,20px);gap:10px}
+.card.warm{background:var(--vermilion-soft);border-color:#E5B9AC}
+.card.cool{background:var(--lagoon-soft);border-color:#B7D5D0}
+.card.dark{background:var(--stage);border:2px solid #8A6238;color:#FAF7F2}
+.btn{min-height:56px;border-radius:16px;background:var(--vermilion);color:#fff;transition:transform .14s ease,background-color .14s ease,opacity .14s ease}
+.btn:hover:not([disabled]){background:var(--vermilion-dark);transform:translateY(-1px)}
+.btn:active:not([disabled]){transform:translateY(1px) scale(.99)}
+.btn:focus-visible{outline:4px solid var(--lagoon);outline-offset:3px}
+.btn.te{background:var(--lagoon)}
+.btn.te:hover:not([disabled]){background:var(--lagoon-deep)}
+.btn.gh{background:#FFFDF9;color:#231B14;border:2px solid #C8B79E}
+.btn.gh:hover:not([disabled]){background:#F6EFE2}
+.btn.sm{min-height:44px;font-size:15px;padding:6px 14px;border-radius:12px}
+.btn[disabled]{opacity:1;background:#D7E0DE;color:#2D3B39;border:2px solid #B5C4C1;cursor:default}
+.seat{min-height:52px;transition:transform .12s ease,background-color .12s ease,border-color .12s ease}
+.seat:hover:not([disabled]){border-color:var(--lagoon);background:var(--lagoon-soft)}
+.seat:focus-visible{outline:4px solid var(--lagoon);outline-offset:2px}
+.bar{background:rgba(24,31,38,.95);border-top:2px solid #7A5834;padding:10px 16px;gap:12px}
+.bar .btn{min-height:52px;padding:10px 22px;font-size:clamp(18px,2vw,22px)}
+.waitbox{background:rgba(255,253,249,.95);border:2px solid var(--ink-line);border-radius:14px;padding:8px 16px;font-size:18px}
+.waitbox.done{border-color:var(--lagoon);background:var(--lagoon-soft);color:var(--lagoon-deep)}
+
+/* 大廳規則卡 */
+.lobby-story{display:grid;grid-template-columns:136px 1fr;gap:18px;align-items:center}
+.lobby-art{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--paper-warm);border:2px solid #D5BE9A;border-radius:16px;padding:10px 8px}
+.lobby-art img{display:block;width:100%;max-width:116px;height:auto}
+.lobby-copy{display:flex;flex-direction:column;gap:8px;font-size:18px;color:#2A221B}
+.lobby-copy p{line-height:1.6}
+.lobby-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.lobby-pill{display:inline-flex;align-items:center;gap:6px;background:var(--paper-warm);border:1.5px solid #CCA97A;border-radius:999px;padding:4px 12px;font-size:16px;font-weight:700;color:#4D2F14}
+.lobby-pill.danger{background:var(--vermilion-soft);border-color:#DFA699;color:#932717}
+.lobby-pill.safe{background:var(--lagoon-soft);border-color:#9EC8C1;color:var(--lagoon-deep)}
+.note{font-size:15px;color:#5A5045}
+
+/* 階段一：徵召令（宣紙告示＋朱紅官印＋港口點名） */
+.call-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:stretch}
+.edict{position:relative;background:radial-gradient(circle at 12% 14%,rgba(255,251,241,.7),transparent 55%),linear-gradient(180deg,#FAF0D8 0%,#F3E1BD 100%);border:3px solid var(--wood);border-radius:20px;padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:12px;color:#2B1E12}
+.edict-inner{border:1.5px solid rgba(122,78,36,.38);border-radius:13px;padding:clamp(14px,2vw,20px);display:flex;flex-direction:column;gap:12px;flex:1}
+.edict-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid rgba(122,78,36,.3);padding-bottom:10px}
+.edict h2{color:#5A2D0C;font-size:clamp(22px,2.8vw,32px)}
+.edict-tag{display:inline-flex;align-items:center;background:var(--vermilion);color:#fff;font-weight:900;font-size:16px;padding:4px 12px;border-radius:8px;white-space:nowrap}
+.edict-body{display:grid;grid-template-columns:1fr 124px;gap:14px;align-items:center}
+.edict-text{font-size:clamp(18px,2vw,23px);line-height:1.55;color:#2D2014}
+.edict-rule{margin-top:8px;padding:8px 12px;background:rgba(196,60,40,.1);border-radius:10px;font-size:clamp(16px,1.7vw,20px);font-weight:900;color:#9A2817}
+.edict-merchant{display:block;width:auto;max-width:120px;max-height:240px;margin:0 auto}
+.edict-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:6px}
+.cd-box{display:flex;align-items:baseline;gap:10px;background:rgba(255,251,243,.85);border:2px solid #C9A678;border-radius:16px;padding:8px 18px}
+.cd{font-size:clamp(44px,6vw,74px);font-weight:900;line-height:1;color:var(--vermilion);font-variant-numeric:tabular-nums}
+.cd-unit{font-size:19px;font-weight:700;color:#5A432D}
+.cd-box.is-urgent{background:var(--vermilion);border-color:var(--vermilion-dark);animation:urgentPulse .7s ease-in-out infinite}
+.cd-box.is-urgent .cd,.cd-box.is-urgent .cd-unit{color:#fff}
+.seal-img{display:block;width:clamp(68px,7vw,92px);height:auto;flex:none}
+
+/* 徵召點名簿 */
+.roster-card{display:flex;flex-direction:column;gap:12px;justify-content:flex-start}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tally-box{border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;border:2px solid transparent}
+.tally-box.go{background:var(--vermilion-soft);border-color:#E5B7A9;color:#982817}
+.tally-box.stay{background:var(--lagoon-soft);border-color:#B1D3CC;color:var(--lagoon-deep)}
+.tally-box span{font-size:16px;font-weight:700}
+.tally-box b{font-size:clamp(24px,2.8vw,32px);font-weight:900;line-height:1.15}
+.roster-card .crowd{justify-content:flex-start;gap:6px}
+.roster-card .av{width:76px}
+.roster-card .av svg{width:56px;height:72px}
+.roster-card .av .tag{font-size:15px;min-height:24px;padding:0 8px}
+
+/* 階段二＆三：港口拍賣主舞台（大螢幕） */
+.board{display:grid;grid-template-columns:minmax(360px,1.05fr) 1.15fr;gap:16px;align-items:stretch}
+.podium{position:relative;background:radial-gradient(circle at 50% 28%,rgba(244,184,91,.2),transparent 56%),linear-gradient(180deg,#232D36 0%,#161D23 100%);color:#FAF7F2;border:3px solid #966B3B;border-radius:22px;padding:16px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.podium.is-over{border-color:var(--vermilion)}
+.podium-stage{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0}
+.roe-frame{position:relative;display:flex;align-items:center;justify-content:center;width:min(230px,52vw);padding:6px 10px;border-radius:999px;background:radial-gradient(circle,rgba(255,220,150,.22) 0%,rgba(255,220,150,0) 70%)}
+.roe-img{display:block;width:100%;max-width:210px;height:auto;animation:roeFloat 3.6s ease-in-out infinite}
+.host-merchant{display:block;width:auto;height:150px;flex:none}
+.val-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,250,240,.12);border:1.5px solid rgba(244,184,91,.45);border-radius:999px;padding:4px 16px;font-size:19px;font-weight:700;color:#F9E5BE}
+.price-wrap{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0}
+.podium .pr{font-size:clamp(68px,8.5vw,108px);font-weight:900;line-height:1;color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.podium .pr-unit{font-size:clamp(22px,2.4vw,30px);font-weight:900;color:#F4D8A8}
+.over-pill{display:inline-block;background:#A92C1A;color:#FFF7F0;font-size:16px;font-weight:900;padding:3px 12px;border-radius:999px}
+.lead-line{display:inline-flex;align-items:center;gap:8px;font-size:clamp(20px,2.2vw,26px);font-weight:900;color:#FFFDF8}
+.lead-paddle{width:30px;height:auto;display:block}
+.sec-line{background:rgba(244,184,91,.14);border:1.5px solid rgba(244,184,91,.4);border-radius:12px;padding:5px 14px;font-size:19px;font-weight:700;color:#FCE3B2}
+.tick-pill{margin-top:4px;display:inline-flex;align-items:center;justify-content:center;min-width:170px;padding:6px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);font-size:22px;font-weight:900;color:#FFFDF8;font-variant-numeric:tabular-nums}
+.tick-pill.is-urgent{background:var(--vermilion);border-color:#FFD480;color:#fff;animation:urgentPulse .65s ease-in-out infinite}
+
+/* 右側喊價實況區 */
+.floor-card{display:flex;flex-direction:column;gap:10px}
+.floor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink-line);padding-bottom:8px}
+.floor-count{background:var(--vermilion-soft);border:1.5px solid #E3B3A5;color:#982817;font-weight:900;font-size:17px;padding:3px 12px;border-radius:999px}
+.log{display:flex;flex-direction:column;gap:6px}
+.log p{font-size:20px;font-weight:700;border:0;border-bottom:1.5px solid #EAE0D1;padding:5px 10px;border-radius:10px;color:#342A21;display:flex;align-items:center;justify-content:space-between}
+.log p.log-top{background:var(--vermilion-soft);border:2px solid #E39F8B;color:#8D2212;font-weight:900;font-size:22px}
+.log p.log-fade{opacity:.66;font-size:18px}
+.floor-card .crowd{margin-top:auto;padding-top:6px;gap:8px}
+.floor-card .av{width:82px}
+.floor-card .av svg{width:58px;height:74px}
+
+/* 落槌揭曉橫幅（置頂顯眼，絕不被底部 bar 擋住） */
+.verdict-banner{background:radial-gradient(circle at 12% 50%,rgba(244,184,91,.22),transparent 42%),linear-gradient(135deg,#212B34 0%,#151C22 100%);border:3px solid var(--gold);border-radius:20px;padding:10px 20px;color:#FAF7F2;display:grid;grid-template-columns:96px 1fr 88px;gap:14px;align-items:center}
+.gavel-wrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.gavel-img{display:block;width:88px;height:auto}
+.dong-stamp{background:var(--vermilion);color:#fff;font-weight:900;font-size:15px;padding:2px 10px;border-radius:8px;letter-spacing:.08em}
+.verdict-copy{display:flex;flex-direction:column;gap:2px}
+.verdict-copy h2{color:var(--gold-bright);font-size:clamp(21px,2.3vw,28px)}
+.verdict-copy p{font-size:clamp(17px,1.75vw,21px);line-height:1.45;color:#F7F2EA}
+.verdict-copy b.hi{color:var(--gold-bright)}
+.verdict-copy b.loss{color:#FFA085}
+.verdict-merchant{display:block;width:auto;height:120px;margin:0 auto}
+.board.is-end .podium{padding:12px 16px;gap:4px}
+.board.is-end .roe-frame{width:146px}
+.board.is-end .podium .pr{font-size:clamp(52px,5.6vw,74px)}
+.board.is-end .floor-card{padding:12px 16px;gap:6px}
+.board.is-end .log{gap:4px}
+.board.is-end .log p{padding:3px 10px;font-size:16px}
+.board.is-end .log p.log-top{font-size:18px}
+.board.is-end .log p:nth-child(n+5){display:none}
+.board.is-end .floor-card .crowd{padding-top:4px;gap:6px}
+.board.is-end .floor-card .av{width:74px}
+.board.is-end .floor-card .av svg{width:48px;height:60px}
+.board.is-end .floor-card .av .tag{font-size:14px;min-height:22px;padding:0 7px}
+
+/* 階段四：回到菅仔埔帳冊 */
+.ledger-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.ledger-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ledger-card{background:rgba(255,253,248,.97);border:2px solid #C8B290;border-top:5px solid var(--wood)}
+table{border-collapse:collapse;width:100%;font-size:20px}
+th{background:#EFE4D1;color:#4A2E14;font-weight:900;border-bottom:2px solid #CBB696;padding:8px 12px}
+td{border-bottom:1.5px solid #EAE0D0;padding:8px 12px}
+tr.row-win td{background:rgba(36,99,92,.06)}
+tr.row-loss td{background:rgba(196,60,40,.06)}
+td.num-pos{color:var(--lagoon-deep);font-weight:900}
+td.num-neg{color:#A32B19;font-weight:900}
+td.num-zero{color:#5A534A;font-weight:700}
+td.purse-val b{color:#231A12;font-variant-numeric:tabular-nums}
+.teacher-tip{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+.teacher-tip img{display:block;width:82px;height:auto;border-radius:10px}
+.teacher-tip p{font-size:19px;line-height:1.55;color:#1D3E3A}
+
+/* 學生端：手機直、手機橫、平板 */
+.stu-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#FFFDF9;border:2px solid var(--ink-line);border-radius:16px;padding:8px 14px}
+.purse{font-weight:900;font-size:20px;color:#2B2118;display:inline-flex;align-items:center;gap:6px}
+.purse b{color:var(--lagoon);font-variant-numeric:tabular-nums}
+.stu-timer{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:var(--paper-warm);border:1.5px solid #CFAF82;font-weight:900;font-size:17px;color:#5A3413;font-variant-numeric:tabular-nums}
+.stu-timer.is-urgent{background:var(--vermilion);border-color:var(--vermilion-dark);color:#fff;animation:urgentPulse .65s ease-in-out infinite}
+.stu-call-grid{display:flex;flex-direction:column;gap:12px}
+.stu-edict{background:linear-gradient(180deg,#FAF0D8 0%,#F3E1BD 100%);border:2.5px solid var(--wood);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.stu-edict-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stu-edict h2{color:#5A2D0C;font-size:clamp(20px,4.5vw,26px)}
+.stu-edict-roe{width:68px;height:auto;flex:none}
+.stu-edict p{font-size:17px;line-height:1.5;color:#2E2115}
+.warnline{color:#9A2817;font-weight:900;font-size:17px;background:rgba(196,60,40,.1);border-radius:10px;padding:6px 10px}
+
+/* 學生選項卡 */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.two{grid-template-columns:1fr}}
-.choice{font:inherit;text-align:left;border:4px solid var(--ln);background:#fff;border-radius:18px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.choice b{font-size:clamp(22px,3vw,28px)}
-.choice span{font-size:19px;color:var(--mu)}
-.choice.on{border-color:var(--te);background:var(--tel)}
-.choice.go.on{border-color:var(--co);background:var(--col)}
-.choice:focus-visible{outline:4px solid var(--te);outline-offset:3px}
-.purse{font-weight:900;font-size:22px}
-.purse b{color:var(--te)}
-.board{display:grid;grid-template-columns:minmax(260px,1fr) 1.2fr;gap:16px;align-items:start}
-@media (max-width:900px){.board{grid-template-columns:1fr}}
-.podium{background:#1E242B;color:#FAF7F2;border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.podium .pr{font-size:clamp(64px,10vw,120px);font-weight:900;line-height:1;color:#F2A65A}
-.podium .sub{font-size:22px}
-.roe{width:min(220px,60vw);height:auto}
-.log p{font-size:22px;border-bottom:2px solid var(--ln);padding:4px 0}
-.paddle{font-size:clamp(28px,6vw,40px)!important;padding:22px 18px!important;width:100%}
-.warnline{color:var(--co);font-weight:900}
-.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:28px;font-weight:900}
-.tally .g{color:var(--co)}.tally .s{color:var(--te)}
-.hop{animation:hop .5s ease-out}
-@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-14px)}100%{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.hop{animation:none}}
-.note{font-size:18px;color:var(--mu)}
+.choice{font:inherit;text-align:left;border:3px solid #D3C3AB;background:#FFFDF9;border-radius:18px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:132px;color:#231B14;transition:transform .14s ease,border-color .14s ease,background-color .14s ease}
+.choice:hover{border-color:#9C8360;transform:translateY(-1px)}
+.choice:active{transform:translateY(1px)}
+.choice:focus-visible{outline:4px solid var(--lagoon);outline-offset:3px}
+.choice-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.choice-art{width:44px;height:44px;object-fit:contain;border-radius:8px;flex:none}
+.choice-art.scene{width:64px;height:42px;object-fit:cover;border:1.5px solid #C4B49A}
+.choice b{font-size:clamp(19px,3vw,24px);line-height:1.3;color:#211912}
+.choice span.desc{font-size:16px;color:#4F4840;line-height:1.45}
+.choice-badge{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:auto;font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px;background:#EFE7DA;color:#5A4E40}
+.choice.on{border-color:var(--lagoon);background:var(--lagoon-soft)}
+.choice.on .choice-badge{background:var(--lagoon);color:#fff}
+.choice.go.on{border-color:var(--vermilion);background:var(--vermilion-soft)}
+.choice.go.on .choice-badge{background:var(--vermilion);color:#fff}
+.status-note{font-size:17px;color:#4B4237;font-weight:700;text-align:center}
+
+/* 學生港口拍賣與舉牌按鈕 */
+.stu-live-grid{display:flex;flex-direction:column;gap:12px}
+.stu-stage{background:radial-gradient(circle at 50% 24%,rgba(244,184,91,.2),transparent 60%),linear-gradient(180deg,#232D36 0%,#161D23 100%);border:2.5px solid #966B3B;border-radius:20px;padding:14px 16px;color:#FAF7F2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.stu-stage.is-lead{border-color:#5BC2B4}
+.stu-stage .stu-roe{width:min(148px,38vw);height:auto}
+.stu-stage-cap{font-size:16px;color:#E7D8BE;font-weight:700}
+.stu-price{font-size:clamp(54px,13vw,84px);font-weight:900;line-height:1;color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.stu-leader{font-size:20px;font-weight:900;color:#FFFDF8;display:inline-flex;align-items:center;gap:6px}
+.stu-leader.is-me{color:#8CE5D7}
+.stu-action-col{display:flex;flex-direction:column;gap:10px}
+.my-bid-box{background:#FFFDF9;border:2px solid var(--ink-line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:18px}
+.my-bid-box.is-risk{border-color:#DF9A87;background:var(--vermilion-soft)}
+.paddle{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;padding:14px 18px;font-size:clamp(24px,5.5vw,34px);font-weight:900;background:var(--vermilion);border:3px solid #8A2213;color:#fff;border-radius:20px}
+.paddle:hover:not([disabled]){background:var(--vermilion-dark)}
+.paddle-icon{width:42px;height:auto;display:block;flex:none;transition:transform .2s ease}
+.paddle:hover:not([disabled]) .paddle-icon{transform:translateY(-4px) rotate(-8deg)}
+.paddle.is-leading,.paddle.is-leading[disabled]{background:var(--lagoon);border-color:var(--lagoon-deep);color:#fff;opacity:.9}
+
+/* 留寮與學生結算 */
+.hut-banner{position:relative;border-radius:18px;overflow:hidden;border:2.5px solid #96B7AE;background:var(--lagoon-soft)}
+.hut-hero{display:block;width:100%;height:186px;object-fit:cover;object-position:center 72%}
+.hut-copy{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hut-copy h2{color:var(--lagoon-deep)}
+.hut-copy p{font-size:18px;color:#1F3834}
+.hut-live-price{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #9FC4BC;border-radius:10px;padding:3px 10px;font-weight:900;color:#231B14}
+.stu-result{border-radius:20px;padding:18px;border:2.5px solid var(--ink-line);background:#FFFDF9;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.stu-result.is-gain{border-color:var(--lagoon);background:var(--lagoon-soft)}
+.stu-result.is-loss{border-color:#D98C78;background:var(--vermilion-soft)}
+.stu-result-img{width:116px;height:auto;display:block}
+.stu-result-img.is-scene{width:190px;border-radius:14px;border:2px solid #9FC4BC}
+.stu-delta{font-size:clamp(42px,10vw,64px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.stu-result.is-gain .stu-delta{color:var(--lagoon-deep)}
+.stu-result.is-loss .stu-delta{color:#A32917}
+.stu-result-msg{font-size:21px;font-weight:900;color:#231B14;line-height:1.45}
+.stu-result-sub{font-size:17px;color:#4B433B}
+
+/* 動態效果（僅動 transform 與 opacity） */
+.is-bid-pop{animation:bidPop .48s cubic-bezier(.22,1,.36,1)}
+.is-stage-jolt{animation:stageJolt .38s ease-out}
+.is-paddle-up{animation:paddleRaise .52s ease-out}
+.is-hammer-slam{animation:gavelSlam .56s cubic-bezier(.2,.9,.3,1)}
+.is-log-in{animation:logSlide .32s ease-out}
+@keyframes roeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes urgentPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.9}}
+@keyframes bidPop{0%{transform:scale(.84);opacity:.7}50%{transform:scale(1.14);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes stageJolt{0%{transform:translateY(0)}25%{transform:translateY(-4px)}60%{transform:translateY(2px)}100%{transform:translateY(0)}}
+@keyframes paddleRaise{0%{transform:translateY(8px) rotate(10deg);opacity:.85}45%{transform:translateY(-10px) rotate(-14deg);opacity:1}100%{transform:translateY(0) rotate(0deg);opacity:1}}
+@keyframes gavelSlam{0%{transform:translateY(-18px) rotate(24deg) scale(1.12);opacity:.6}58%{transform:translateY(3px) rotate(-8deg) scale(.98);opacity:1}100%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}}
+@keyframes logSlide{0%{transform:translateY(-8px);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+/* RWD 響應式：平板、手機直、手機橫（844x390） */
+@media (max-width:980px){
+  .call-layout,.board,.ledger-grid{grid-template-columns:1fr}
+  .verdict-banner{grid-template-columns:88px 1fr}
+  .verdict-merchant{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:10px 12px 40px;gap:10px}
+  .two,.lobby-story,.edict-body{grid-template-columns:1fr}
+  .choice{min-height:108px;padding:12px 14px}
+  .edict-merchant{max-width:86px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .wrap{max-width:100%;padding:6px 14px 16px;gap:6px}
+  .wrap > .kick{font-size:14px;margin:0}
+  .stu-top{padding:4px 12px;border-radius:12px}
+  .purse{font-size:16px}
+  .stu-timer{font-size:15px;padding:2px 10px}
+  .stu-call-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;align-items:stretch}
+  .stu-edict{padding:10px 12px;gap:5px}
+  .stu-edict h2{font-size:18px}
+  .stu-edict p,.warnline{font-size:15px;line-height:1.35}
+  .stu-edict-roe{width:48px}
+  .stu-call-grid .two{grid-template-columns:1fr;gap:8px}
+  .choice{min-height:82px;padding:8px 12px;gap:3px}
+  .choice b{font-size:17px}
+  .choice span.desc{font-size:15px;line-height:1.3}
+  .choice-art{width:34px;height:34px}
+  .choice-art.scene{width:50px;height:32px}
+  .status-note{grid-column:1 / -1;font-size:15px}
+  .stu-live-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;align-items:stretch}
+  .stu-stage{padding:8px 12px;gap:2px;justify-content:center}
+  .stu-stage .stu-roe{width:82px}
+  .stu-stage-cap{font-size:15px}
+  .stu-price{font-size:44px}
+  .stu-stage .over-pill{font-size:13px;padding:2px 10px}
+  .stu-leader{font-size:16px}
+  .stu-action-col{justify-content:space-between;gap:8px}
+  .my-bid-box{padding:8px 12px;font-size:15px;gap:4px}
+  .paddle{min-height:62px;padding:10px 14px;font-size:22px;border-radius:16px}
+  .paddle-icon{width:32px}
+  .hut-hero{height:82px}
+  .hut-copy{padding:8px 12px;gap:3px}
+  .hut-copy h2{font-size:19px}
+  .hut-copy p{font-size:15px}
+  .stu-result{padding:10px 14px;gap:5px}
+  .stu-result-img{width:64px}
+  .stu-delta{font-size:36px}
+  .stu-result-msg{font-size:17px}
+  .stu-result-sub{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .roe-img,.cd-box.is-urgent,.tick-pill.is-urgent,.stu-timer.is-urgent,.is-bid-pop,.is-stage-jolt,.is-paddle-up,.is-hammer-slam,.is-log-in{animation:none!important}
+  .btn,.seat,.choice,.paddle-icon{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -49,13 +312,7 @@
 var VALUE=100,STEP=5,START=150,STAY=20,GUESS=10,CALL=20,QUIET=12;
 function now(){return Date.now()}
 function secs(t){return Math.max(0,Math.ceil((t-now())/1000))}
-function roeSvg(){return '<svg class="roe" viewBox="0 0 220 150" aria-hidden="true">'+
- '<ellipse cx="110" cy="128" rx="96" ry="14" fill="#E3DED7"/>'+
- '<path d="M30 60 Q110 40 190 60 L176 128 Q110 142 44 128 Z" fill="#C8A26B" stroke="#6B3E16" stroke-width="4"/>'+
- '<path d="M40 80 Q110 66 180 80 M44 102 Q110 90 176 102" stroke="#8A5A2B" stroke-width="3" fill="none"/>'+
- '<ellipse cx="80" cy="56" rx="34" ry="13" fill="#D9792B" stroke="#7A3A12" stroke-width="3"/>'+
- '<ellipse cx="140" cy="54" rx="34" ry="13" fill="#E08A35" stroke="#7A3A12" stroke-width="3"/>'+
- '<ellipse cx="110" cy="44" rx="34" ry="13" fill="#CF6A22" stroke="#7A3A12" stroke-width="3"/></svg>'}
+function roeSvg(cls){return '<img class="'+(cls||'roe-img')+'" src="assets/roelevy/roe-basket.webp" alt="一簍油亮琥珀色的日曬烏魚子">'}
 function mon(n){return n+' 錢'}
 function seatsOf(H){return Object.keys(H.seats).map(Number).sort(function(a,b){return a-b})}
 function recruits(H){return seatsOf(H).filter(function(s){return H.g.pick[s]==='go'})}
@@ -74,12 +331,54 @@ function hammer(H){var g=H.g;if(H.ph!=='live')return;var s=second(g),res={price:
   g.purse[x]=(g.purse[x]==null?START:g.purse[x])+d;res.delta[x]=d});
  g.res=res;g.hist.push({n:g.n,price:res.price,secAmt:res.secAmt,go:recruits(H).length});H.ph='end'}
 
+/* 畫面動效狀態追蹤（不影響遊戲邏輯；避免倒數每秒重播入場動畫） */
+var UI={lastPrice:-1,lastPh:'',bidAt:0,hammerAt:0,lastMy:0,paddleAt:0,rolledKey:''};
+var REDUCE_MOTION=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function trackFx(ph,price,myBid){
+ var t=now();
+ if(ph==='live'&&price>UI.lastPrice&&price>0)UI.bidAt=t;
+ if(ph==='end'&&UI.lastPh!=='end')UI.hammerAt=t;
+ if(myBid!=null&&myBid>UI.lastMy)UI.paddleAt=t;
+ if(ph==='call'||ph==='lobby'){UI.lastPrice=0;UI.lastMy=0}
+ else{UI.lastPrice=price;if(myBid!=null)UI.lastMy=myBid}
+ UI.lastPh=ph;
+}
+function runRollNumbers(key){
+ if(REDUCE_MOTION||UI.rolledKey===key)return;
+ UI.rolledKey=key;
+ setTimeout(function(){
+  var els=document.querySelectorAll('[data-roll-to]');
+  if(!els.length)return;
+  var start=performance.now(),dur=560;
+  function step(ts){
+   var p=Math.min(1,(ts-start)/dur),e=1-Math.pow(1-p,3);
+   els.forEach(function(el){
+    var from=+el.getAttribute('data-roll-from'),to=+el.getAttribute('data-roll-to');
+    var suf=el.getAttribute('data-roll-suf')||'',sgn=el.getAttribute('data-roll-sign')==='1';
+    var v=p>=1?to:Math.round(from+(to-from)*e);
+    el.textContent=(sgn&&v>0?'+':'')+v+suf;
+   });
+   if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+ },0);
+}
+
+var IS_HOST=location.hash.indexOf('host')>=0;
+document.body.classList.add(IS_HOST?'is-host':'is-student');
+
 ROOM.start({
- key:'roelevy',title:'郊商船靠岸',kick:'突發事件・徵召（試作）',studentUrl:'roelevy.html',minPlayers:2,
- rules:'<p>主遊戲進行到一半，大螢幕跳出<b>徵召令</b>。學生自己決定要不要應徵，有幾個人應徵，就開幾個人的拍賣場。</p>'+
-  '<p>每個人先有 <b>'+START+' 錢</b>。一簍烏魚子值 <b>'+VALUE+' 錢</b>，每次舉牌加 '+STEP+' 錢，'+QUIET+' 秒沒人再喊就成交。'+
-  '喊最高的人付錢拿走烏魚子；<b>喊第二高的人也要照付自己喊的錢，卻什麼也拿不到</b>。留在寮裡的人穩拿 '+STAY+' 錢，還可以猜成交價會不會超過 '+VALUE+' 錢（猜對再加 '+GUESS+' 錢）。</p>'+
-  '<p class="note">這是課堂上玩過的「瘋狂魚苗拍賣會」（第 3 課）換成台江情境，精神不變。</p>',
+ key:'roelevy',title:'郊商船靠岸',kick:'突發事件・台江港口大拍賣',studentUrl:'roelevy.html',minPlayers:2,
+ rules:'<div class="lobby-story"><div class="lobby-art">'+
+  '<img src="assets/roelevy/merchant.webp" alt="府城郊商">'+
+  '<img src="assets/roelevy/roe-basket.webp" alt="一簍烏魚子"></div>'+
+  '<div class="lobby-copy"><p>清代台江菅仔埔，府城郊商的戎克船靠岸了！大螢幕跳出<b>徵召令</b>，每人自行決定去港口喊價，或留在草寮顧田。</p>'+
+  '<p>一簍上等烏魚子值 <b>'+VALUE+' 錢</b>，每次舉牌加 '+STEP+' 錢，'+QUIET+' 秒沒人再喊就落槌成交。喊最高的人付錢拿走烏魚子；<b>喊第二高的人也要照付自己喊的錢，卻什麼也拿不到！</b></p>'+
+  '<div class="lobby-pills"><span class="lobby-pill">起始錢袋 '+START+' 錢</span>'+
+  '<span class="lobby-pill">每舉牌 +'+STEP+' 錢</span>'+
+  '<span class="lobby-pill danger">第二高也要白付</span>'+
+  '<span class="lobby-pill safe">留寮穩拿 '+STAY+' 錢・猜對再 +'+GUESS+' 錢</span></div>'+
+  '<p class="note">改編自課堂「瘋狂魚苗拍賣會」（第 3 課），融入 1860 年代台江菅仔埔情境。</p></div></div>',
  startLabel:'發出徵召令',
  init:function(H){H.g={purse:{},pick:{},guess:{},bids:{},lead:null,price:0,deadline:0,hard:0,log:[],res:null,hist:[],n:0}},
  onJoin:function(H,s){if(H.g.purse[s]==null)H.g.purse[s]=START},
@@ -119,55 +418,124 @@ ROOM.start({
   return ''},
  waiting:function(H){if(H.ph!=='call')return null;return {label:'還沒決定（時間到就算留在寮裡）',seats:seatsOf(H).filter(function(s){return !H.g.pick[s]}),doneText:'決定好了'}},
  hostView:function(H){var g=H.g,h='',all=seatsOf(H);
+  trackFx(H.ph,g.price,null);
   if(H.ph==='call'){var go=all.filter(function(s){return g.pick[s]==='go'}),st=all.filter(function(s){return g.pick[s]==='stay'});
-   return '<div class="edict"><h2>徵召令：府城郊商的船靠岸了</h2>'+
-    '<p style="font-size:24px">郊商帶來一簍上等烏魚子，要當場拍賣。寮裡缺人手，願意去港口喊價的，在平板上按「接受徵召」。</p>'+
-    '<p class="cd">'+secs(g.callEnd)+'</p><p style="text-align:center" class="lead">秒後截止</p><span class="seal">菅仔埔　頭人</span></div>'+
-    '<div class="card"><div class="tally"><span class="g">接受徵召：'+go.length+' 人</span><span class="s">留在寮裡：'+st.length+' 人</span></div>'+
-    '<div class="crowd">'+all.map(function(s){var p=g.pick[s];return ROOM.avatar(s,p==='go'?'#D95D39':p==='stay'?'#2A6F68':'#94A3B8',p==='go'?'去港口':p==='stay'?'留寮':'')}).join('')+'</div></div>'}
-  if(H.ph==='cancel')return '<div class="card warm"><h2>只有 '+g.res.n+' 個人應徵</h2><p style="font-size:24px">沒人跟著喊，郊商覺得沒賺頭，把烏魚子搬回船上，開走了。</p></div>';
+   var left=secs(g.callEnd),urg=left<=5;
+   return '<div class="call-layout"><div class="edict"><div class="edict-inner">'+
+    '<div class="edict-head"><h2>徵召令：府城郊商的船靠岸了</h2><span class="edict-tag">港口急徵</span></div>'+
+    '<div class="edict-body"><div><p class="edict-text">郊商帶來一簍上等烏魚子（值 <b>'+VALUE+' 錢</b>），要當場拍賣。寮裡缺人手，願意去港口喊價的，在平板上按「接受徵召」。</p>'+
+    '<p class="edict-rule">港口規矩：喊第二高的人，也要照付自己喊的錢，卻什麼也拿不到！</p></div>'+
+    '<img class="edict-merchant" src="assets/roelevy/merchant.webp" alt="府城郊商"></div>'+
+    '<div class="edict-foot"><div class="cd-box'+(urg?' is-urgent':'')+'"><span class="cd">'+left+'</span><span class="cd-unit">秒後截止</span></div>'+
+    '<img class="seal-img" src="assets/roelevy/seal.svg" alt="菅仔埔頭人印章"></div></div></div>'+
+    '<div class="card roster-card"><h2>港口點名簿</h2><div class="tally">'+
+    '<div class="tally-box go"><span>接受徵召</span><b>'+go.length+' 人</b></div>'+
+    '<div class="tally-box stay"><span>留在寮裡</span><b>'+st.length+' 人</b></div></div>'+
+    '<div class="crowd">'+all.map(function(s){var p=g.pick[s];return ROOM.avatar(s,p==='go'?'#C43C28':p==='stay'?'#24635C':'#8B95A1',p==='go'?'去港口':p==='stay'?'留寮':'')}).join('')+'</div></div></div>'}
+  if(H.ph==='cancel')return '<div class="card warm"><div class="lobby-story"><div class="lobby-art"><img src="assets/roelevy/merchant.webp" alt="府城郊商"></div>'+
+   '<div class="lobby-copy"><h2>只有 '+g.res.n+' 個人應徵，港口流標</h2><p>沒人跟著喊價，郊商覺得沒賺頭，把烏魚子搬回船上，拉起竹帆開走了。</p></div></div></div>';
   if(H.ph==='live'||H.ph==='end'){var s=second(g),end=H.ph==='end',r=recruits(H);
-   h+='<div class="board"><div class="podium">'+roeSvg()+'<p class="sub">一簍烏魚子　值 '+VALUE+' 錢</p><p class="pr">'+g.price+'</p><p class="sub">'+
-    (g.lead!=null?g.lead+' 號'+(end?'得標':'目前最高'):'等第一個人舉牌')+'</p>'+(s!=null?'<p class="sub">第二高：'+s+' 號（'+g.bids[s]+' 錢）</p>':'')+
-    (end?'':'<p class="sub" id="hdtick">'+(g.lead==null?'':g.hard?'最後倒數 '+secs(endAt(g))+' 秒':'還剩 '+secs(endAt(g))+' 秒')+'</p>')+'</div>'+
-    '<div class="card"><h2>港口喊價（'+r.length+' 人應徵）</h2><div class="log">'+(g.log.map(function(x){return '<p>'+LIVE.esc(x)+'</p>'}).join('')||'<p>還沒有人舉牌</p>')+'</div>'+
-    '<div class="crowd">'+r.map(function(x){return ROOM.avatar(x,x===g.lead?'#D95D39':x===s?'#2A6F68':'#94A3B8',g.bids[x]?g.bids[x]+' 錢':'')}).join('')+'</div></div></div>';
-   if(end){var x=g.res;h+='<div class="card dark"><h2>落槌！算一算</h2><p style="font-size:24px">'+
-    (x.lead!=null?x.lead+' 號付 '+x.price+' 錢買到值 '+VALUE+' 錢的烏魚子：'+(x.price<=VALUE?'賺 '+(VALUE-x.price)+' 錢':'<b style="color:#F2A65A">賠 '+(x.price-VALUE)+' 錢</b>')+'。':'沒有人喊價。')+
-    (x.sec!=null?'<br>'+x.sec+' 號付了 '+x.secAmt+' 錢，<b style="color:#F2A65A">什麼也沒拿到</b>。':'')+
-    '<br>郊商一共收到 <b style="color:#F2A65A">'+(x.price+x.secAmt)+' 錢</b>'+(x.price+x.secAmt>VALUE?'，比烏魚子本身還值錢！':'。')+'</p></div>'}
+   var leftLive=g.lead==null?-1:secs(endAt(g)),urgLive=!end&&leftLive>=0&&leftLive<=5;
+   var bidPop=!end&&(now()-UI.bidAt<650),slam=end&&(now()-UI.hammerAt<900);
+   if(end){var x=g.res;
+    h+='<div class="verdict-banner'+(slam?' is-stage-jolt':'')+'">'+
+     '<div class="gavel-wrap"><img class="gavel-img'+(slam?' is-hammer-slam':'')+'" src="assets/roelevy/gavel.svg" alt="落槌木槌"><span class="dong-stamp">咚！成交</span></div>'+
+     '<div class="verdict-copy"><h2>落槌！算一算</h2><p>'+
+     (x.lead!=null?x.lead+' 號付 <b class="hi">'+x.price+' 錢</b>買到值 '+VALUE+' 錢的烏魚子：'+(x.price<=VALUE?'<b class="hi">賺 '+(VALUE-x.price)+' 錢</b>':'<b class="loss">賠 '+(x.price-VALUE)+' 錢</b>')+'。':'沒有人喊價。')+
+     (x.sec!=null?'<br>'+x.sec+' 號付了 <b class="loss">'+x.secAmt+' 錢</b>，<b class="loss">什麼也沒拿到</b>。':'')+
+     '<br>郊商一共收到 <b class="hi">'+(x.price+x.secAmt)+' 錢</b>'+(x.price+x.secAmt>VALUE?'，比烏魚子本身還值錢！':'。')+'</p></div>'+
+     '<img class="verdict-merchant" src="assets/roelevy/merchant.webp" alt="微笑收錢的府城郊商"></div>'}
+   h+='<div class="board'+(end?' is-end':'')+'"><div class="podium'+(g.price>VALUE?' is-over':'')+(bidPop?' is-stage-jolt':'')+'">'+
+    '<div class="podium-stage"><div class="roe-frame">'+roeSvg()+'</div>'+
+    (end?'':'<img class="host-merchant" src="assets/roelevy/merchant.webp" alt="主持拍賣的郊商">')+'</div>'+
+    '<p class="val-badge">一簍烏魚子　值 '+VALUE+' 錢</p>'+
+    '<div class="price-wrap"><span class="pr'+(bidPop?' is-bid-pop':'')+'">'+g.price+'</span><span class="pr-unit">錢</span></div>'+
+    (g.price>VALUE?'<span class="over-pill">已超過原價 '+VALUE+' 錢！</span>':'')+
+    '<p class="lead-line">'+(g.lead!=null?'<img class="lead-paddle'+(bidPop?' is-paddle-up':'')+'" src="assets/roelevy/paddle.webp" alt="">'+g.lead+' 號'+(end?'得標':'目前最高'):'等第一個人舉牌')+'</p>'+
+    (s!=null?'<p class="sec-line">第二高：'+s+' 號（'+g.bids[s]+' 錢）</p>':'')+
+    (end?'':'<p class="tick-pill'+(urgLive?' is-urgent':'')+'" id="hdtick">'+(g.lead==null?'等待開喊':g.hard?'最後倒數 '+leftLive+' 秒':'還剩 '+leftLive+' 秒')+'</p>')+'</div>'+
+    '<div class="card floor-card"><div class="floor-head"><h2>港口喊價</h2><span class="floor-count">'+r.length+' 人應徵</span></div>'+
+    '<div class="log">'+(g.log.length?g.log.map(function(x,i){return '<p class="'+(i===0?'log-top'+(bidPop?' is-log-in':''):i>3?'log-fade':'')+'"><span>'+LIVE.esc(x)+'</span></p>'}).join(''):'<p>還沒有人舉牌，準備開喊！</p>')+'</div>'+
+    '<div class="crowd">'+r.map(function(x){return ROOM.avatar(x,x===g.lead?'#C43C28':x===s?'#24635C':'#8B95A1',g.bids[x]?g.bids[x]+' 錢':'')}).join('')+'</div></div></div>';
    return h}
-  if(H.ph==='back'){h+='<div class="card"><h2>回到菅仔埔：大家的錢袋</h2><table><tr><th>座號</th><th>這次</th><th>錢袋</th></tr>'+
-    all.map(function(s){var d=g.res&&g.res.delta?g.res.delta[s]||0:0;return '<tr><td>'+s+' 號（'+(g.pick[s]==='go'?'去港口':'留寮')+'）</td><td>'+(d>0?'+':'')+d+'</td><td><b>'+mon(g.purse[s]==null?START:g.purse[s])+'</b></td></tr>'}).join('')+'</table></div>';
-   if(g.hist.length)h+='<div class="card"><h2>每次突發事件</h2><table><tr><th>第幾次</th><th>應徵人數</th><th>成交價</th><th>第二高白付</th></tr>'+
+  if(H.ph==='back'){
+   runRollNumbers('host-back-'+g.n);
+   h+='<div class="ledger-grid"><div class="card ledger-card"><div class="ledger-head"><h2>回到菅仔埔：大家的錢袋</h2></div><table><tr><th>座號</th><th>這次</th><th>錢袋</th></tr>'+
+    all.map(function(s){var d=g.res&&g.res.delta?g.res.delta[s]||0:0,cur=g.purse[s]==null?START:g.purse[s],prev=cur-d;
+     var rc=d>0?'row-win':d<0?'row-loss':'',nc=d>0?'num-pos':d<0?'num-neg':'num-zero';
+     return '<tr class="'+rc+'"><td>'+s+' 號（'+(g.pick[s]==='go'?'去港口':'留寮')+'）</td><td class="'+nc+'">'+(d>0?'+':'')+d+'</td><td class="purse-val"><b data-roll-from="'+prev+'" data-roll-to="'+cur+'" data-roll-suf=" 錢">'+mon(cur)+'</b></td></tr>'}).join('')+'</table></div>'+
+    '<div style="display:flex;flex-direction:column;gap:14px">';
+   if(g.hist.length)h+='<div class="card ledger-card"><h2>每次突發事件</h2><table><tr><th>第幾次</th><th>應徵人數</th><th>成交價</th><th>第二高白付</th></tr>'+
     g.hist.map(function(x){return '<tr><td>第 '+x.n+' 次</td><td>'+x.go+' 人</td><td>'+mon(x.price)+'</td><td>'+mon(x.secAmt)+'</td></tr>'}).join('')+'</table></div>';
-   h+='<div class="card cool"><p style="font-size:22px">給老師：這就是第 3 課「瘋狂魚苗拍賣會」的沉沒成本。可以問：喊到第二高的人，為什麼停不下來？如果先替自己畫一條「最多喊到多少」的線，會不會不一樣？</p></div>';
+   h+='<div class="card cool teacher-tip"><img src="assets/roelevy/hut-scene.webp" alt="菅仔埔草寮"><p>給老師：這就是第 3 課「瘋狂魚苗拍賣會」的沉沒成本。可以問：喊到第二高的人，為什麼停不下來？如果先替自己畫一條「最多喊到多少」的線，會不會不一樣？</p></div></div></div>';
    return h}
   return ''},
- tickText:function(H){var g=H.g;return H.ph==='live'&&g.lead!=null?(g.hard?'最後倒數 ':'還剩 ')+secs(endAt(g))+' 秒':''},
- studentView:function(ST,me,api){var p=ST.pick[me],purse=ST.purse[me]==null?START:ST.purse[me],h='<p class="purse">我的錢袋：<b>'+mon(purse)+'</b></p>';
-  if(ST.ph==='call'){h+='<div class="edict"><h2>徵召令：郊商的船靠岸了</h2><p>郊商要當場拍賣一簍烏魚子（值 '+VALUE+' 錢）。寮裡缺人手，你要去港口喊價嗎？</p>'+
-    '<p class="warnline">規矩：喊第二高的人，也要照付自己喊的錢，卻拿不到烏魚子。</p><p class="lead">還有 <b>'+ST.left+'</b> 秒決定</p></div>'+
-    '<div class="two"><button class="choice go'+(p==='go'?' on':'')+'" data-act="choose" data-arg="go"><b>接受徵召，去港口喊價</b><span>可能低價買到好貨，也可能越喊越停不下來。</span></button>'+
-    '<button class="choice'+(p==='stay'?' on':'')+'" data-act="choose" data-arg="stay"><b>留在寮裡顧田</b><span>穩拿 '+STAY+' 錢，還可以猜成交價。</span></button></div>'+
-    (p?'<p class="lead">'+(p==='go'?'你接受徵召了。':'你留在寮裡。')+'時間到以前都可以改。</p>':'<p class="lead">時間到還沒決定，就當作留在寮裡。</p>');return h}
-  if(ST.ph==='cancel')return h+'<div class="card warm"><h2>應徵的人太少</h2><p>郊商覺得沒賺頭，把烏魚子搬回船上開走了。看大螢幕，等老師說下一步。</p></div>';
+ tickText:function(H){var g=H.g;return H.ph==='live'&&g.lead!=null?(g.hard?'最後倒數 ':'還剩 ')+secs(endAt(g))+' 秒':'等待開喊'},
+ studentView:function(ST,me,api){var p=ST.pick[me],purse=ST.purse[me]==null?START:ST.purse[me];
+  var myBid=ST.bids&&ST.bids[me]?ST.bids[me]:0;
+  trackFx(ST.ph,ST.price||0,myBid);
+  var leftVal=ST.ph==='call'?ST.left:(ST.ph==='live'&&ST.left>=0?ST.left:-1);
+  var urg=leftVal>=0&&leftVal<=5;
+  var timerHtml=leftVal>=0?'<span class="stu-timer'+(urg?' is-urgent':'')+'">'+(ST.ph==='call'?'還有 '+leftVal+' 秒':(ST.hard?'最後倒數 ':'還剩 ')+leftVal+' 秒')+'</span>':'';
+  var prevPurse=purse;
+  if((ST.ph==='end'||ST.ph==='back')&&ST.res&&ST.res.delta&&ST.res.delta[me]!=null)prevPurse=purse-ST.res.delta[me];
+  var h='<div class="stu-top"><p class="purse">我的錢袋：<b'+(ST.ph==='end'||ST.ph==='back'?' data-roll-from="'+prevPurse+'" data-roll-to="'+purse+'" data-roll-suf=" 錢"':'')+'>'+mon(purse)+'</b></p>'+timerHtml+'</div>';
+  if(ST.ph==='call'){
+   h+='<div class="stu-call-grid"><div class="stu-edict"><div class="stu-edict-top"><h2>徵召令：郊商的船靠岸了</h2><img class="stu-edict-roe" src="assets/roelevy/roe-basket.webp" alt="烏魚子"></div>'+
+    '<p>郊商當場拍賣一簍烏魚子（值 <b>'+VALUE+' 錢</b>）。寮裡缺人手，你要去港口喊價嗎？</p>'+
+    '<p class="warnline">規矩：喊第二高的人，也要照付自己喊的錢，卻拿不到烏魚子。</p></div>'+
+    '<div class="two"><button class="choice go'+(p==='go'?' on':'')+'" data-act="choose" data-arg="go">'+
+    '<div class="choice-head"><b>接受徵召，去港口喊價</b><img class="choice-art" src="assets/roelevy/paddle.webp" alt=""></div>'+
+    '<span class="desc">可能低價買到好貨，也可能越喊越停不下來。</span>'+
+    '<span class="choice-badge">'+(p==='go'?ICON('check')+' 已選：去港口':'點這裡報名')+'</span></button>'+
+    '<button class="choice'+(p==='stay'?' on':'')+'" data-act="choose" data-arg="stay">'+
+    '<div class="choice-head"><b>留在寮裡顧田</b><img class="choice-art scene" src="assets/roelevy/hut-scene.webp" alt=""></div>'+
+    '<span class="desc">穩拿 '+STAY+' 錢，還可以猜成交價。</span>'+
+    '<span class="choice-badge">'+(p==='stay'?ICON('check')+' 已選：留寮':'點這裡留寮')+'</span></button></div>'+
+    '<p class="status-note">'+(p?(p==='go'?'你接受徵召了，時間到以前都可以改。':'你留在寮裡了，時間到以前都可以改。'):'時間到還沒決定，就當作留在寮裡。')+'</p></div>';
+   return h}
+  if(ST.ph==='cancel')return h+'<div class="stu-result is-loss"><img class="stu-result-img" src="assets/roelevy/merchant.webp" alt="郊商"><h2>應徵的人太少</h2><p class="stu-result-sub">郊商覺得沒賺頭，把烏魚子搬回船上開走了。看大螢幕，等老師說下一步。</p></div>';
   if(ST.ph==='live'){
-   if(p==='go'){var lead=ST.lead===me,my=ST.bids[me]||0,next=ST.price+STEP,can=next<=purse;
-    h+='<div class="card" style="align-items:center;text-align:center">'+roeSvg()+'<p class="lead">目前最高</p><p class="big">'+ST.price+'</p>'+
-     '<p style="font-weight:900;font-size:22px">'+(lead?'你是目前最高！':ST.lead!=null?ST.lead+' 號目前最高':'還沒有人舉牌')+'</p><p class="lead">'+(ST.left>=0?(ST.hard?'最後倒數 ':'還剩 ')+ST.left+' 秒':'')+'</p></div>'+
-     '<div class="card"><p>我喊過最高：<b>'+mon(my)+'</b></p>'+(my&&!lead?'<p class="warnline">如果現在停下來，而你是第二高，這 '+my+' 錢也要照付。</p>':'')+'</div>'+
-     '<button class="btn paddle" data-act="bid" '+(lead||!can?'disabled':'')+'>'+(lead?'等別人喊價':can?'舉牌！喊 '+next+' 錢':'錢袋不夠再喊了')+'</button>';return h}
+   if(p==='go'){var lead=ST.lead===me,my=myBid,next=ST.price+STEP,can=next<=purse;
+    var bidPop=(now()-UI.bidAt<650),padUp=(now()-UI.paddleAt<650);
+    h+='<div class="stu-live-grid"><div class="stu-stage'+(lead?' is-lead':'')+(bidPop?' is-stage-jolt':'')+'">'+
+     roeSvg('stu-roe')+'<p class="stu-stage-cap">一簍烏魚子（值 '+VALUE+' 錢）・目前最高</p>'+
+     '<p class="stu-price'+(bidPop?' is-bid-pop':'')+'">'+ST.price+'</p>'+
+     (ST.price>VALUE?'<span class="over-pill">已超過原價 '+VALUE+' 錢！</span>':'')+
+     '<p class="stu-leader'+(lead?' is-me':'')+'">'+(lead?ICON('check')+' 你是目前最高！':ST.lead!=null?ST.lead+' 號目前最高':'還沒有人舉牌')+'</p></div>'+
+     '<div class="stu-action-col"><div class="my-bid-box'+(my&&!lead?' is-risk':'')+'">'+
+     '<p>我喊過最高：<b>'+mon(my)+'</b></p>'+
+     (my&&!lead?'<p class="warnline">如果現在停下來，而你是第二高，這 '+my+' 錢也要照付。</p>':lead?'<p style="color:var(--lagoon-deep);font-weight:700">暫時領先！如果沒人加價，就是你得標。</p>':'<p style="color:#564C42">每次舉牌加 '+STEP+' 錢，先想好自己最多喊到多少。</p>')+
+     '</div><button class="btn paddle'+(lead?' is-leading':'')+'" data-act="bid" '+(lead||!can?'disabled':'')+'>'+
+     '<img class="paddle-icon'+(padUp?' is-paddle-up':'')+'" src="assets/roelevy/paddle.webp" alt="">'+
+     '<span>'+(lead?'你是最高價・等別人喊價':can?'舉牌！喊 '+next+' 錢':'錢袋不夠再喊了')+'</span></button></div></div>';
+    return h}
    var gs=ST.guess[me];
-   return h+'<div class="card cool"><h2>你留在寮裡顧田</h2><p>穩拿 '+STAY+' 錢。港口那邊正在喊價，目前 <b>'+ST.price+' 錢</b>。</p><p>猜猜看：成交價會超過 '+VALUE+' 錢嗎？猜對再加 '+GUESS+' 錢。</p></div>'+
-    '<div class="two"><button class="choice'+(gs==='over'?' on':'')+'" data-act="guess" data-arg="over"><b>會超過 '+VALUE+' 錢</b><span>有人會喊昏頭</span></button>'+
-    '<button class="choice'+(gs==='under'?' on':'')+'" data-act="guess" data-arg="under"><b>不會超過</b><span>大家會停下來</span></button></div>'}
+   return h+'<div class="hut-banner"><img class="hut-hero" src="assets/roelevy/hut-scene.webp" alt="菅仔埔草寮與魚塭">'+
+    '<div class="hut-copy"><h2>你留在寮裡顧田</h2>'+
+    '<p>穩拿 <b>'+STAY+' 錢</b>。港口那邊正在喊價，目前 <span class="hut-live-price">'+ST.price+' 錢</span></p>'+
+    '<p>猜猜看：最後成交價會超過 <b>'+VALUE+' 錢</b>嗎？猜對再加 <b>'+GUESS+' 錢</b>。</p></div></div>'+
+    '<div class="two"><button class="choice'+(gs==='over'?' on':'')+'" data-act="guess" data-arg="over">'+
+    '<b>會超過 '+VALUE+' 錢</b><span class="desc">有人會喊昏頭</span>'+
+    '<span class="choice-badge">'+(gs==='over'?ICON('check')+' 已猜：會超過':'點這裡猜測')+'</span></button>'+
+    '<button class="choice'+(gs==='under'?' on':'')+'" data-act="guess" data-arg="under">'+
+    '<b>不會超過</b><span class="desc">大家會停下來</span>'+
+    '<span class="choice-badge">'+(gs==='under'?ICON('check')+' 已猜：不會超過':'點這裡猜測')+'</span></button></div>'}
   if(ST.ph==='end'||ST.ph==='back'){var x=ST.res||{},d=x.delta?x.delta[me]||0:0,t;
+   runRollNumbers('stu-end-'+(ST.n||1));
+   var slam=(now()-UI.hammerAt<900);
    if(p==='stay')t='你留在寮裡顧田，拿到 '+STAY+' 錢'+(ST.guess[me]?(((ST.guess[me]==='over')===x.over)?'，還猜對了成交價，再加 '+GUESS+' 錢！':'，可惜成交價猜錯了。'):'。');
    else if(x.lead===me)t='你用 '+x.price+' 錢買到烏魚子，'+(x.price<=VALUE?'賺了 '+(VALUE-x.price)+' 錢。':'賠了 '+(x.price-VALUE)+' 錢。');
    else if(x.sec===me)t='你是第二高，付了 '+x.secAmt+' 錢，卻什麼也沒拿到。';
    else t='你沒有喊到最高或第二高，不用付錢。';
-   return h+'<div class="card"><h2>'+(d>0?'+':'')+d+' 錢</h2><p style="font-size:24px;font-weight:900">'+t+'</p><p class="lead">成交價 '+x.price+' 錢；郊商一共收到 '+((x.price||0)+(x.secAmt||0))+' 錢。</p></div><p class="lead">看大螢幕，準備回到菅仔埔。</p>'}
+   var rcls=d>0?' is-gain':d<0?' is-loss':'';
+   var rimg=p==='stay'?'assets/roelevy/hut-scene.webp':x.lead===me?'assets/roelevy/roe-basket.webp':'assets/roelevy/gavel.svg';
+   return h+'<div class="stu-result'+rcls+'">'+
+    '<img class="stu-result-img'+(p==='stay'?' is-scene':'')+(slam&&rimg.indexOf('gavel')>=0?' is-hammer-slam':'')+'" src="'+rimg+'" alt="">'+
+    '<h2 class="stu-delta">'+(d>0?'+':'')+d+' 錢</h2>'+
+    '<p class="stu-result-msg">'+t+'</p>'+
+    '<p class="stu-result-sub">成交價 '+x.price+' 錢；郊商一共收到 '+((x.price||0)+(x.secAmt||0))+' 錢。</p></div>'+
+    '<p class="status-note">看大螢幕，準備回到菅仔埔。</p>'}
   return h},
  sact:{
   choose:function(ST,me,api,v){api.send({t:"pick",v:v})},
@@ -175,6 +543,8 @@ ROOM.start({
   bid:function(ST,me,api){api.send({t:'bid'})}
  }
 });
+/* 把本頁主題樣式移至 room.js 注入的樣式之後，乾淨覆寫共用元件而不必濫用 !important */
+(function(){var t=document.getElementById('roe-theme');if(t)document.head.appendChild(t)})();
 </script>
 </body>
 </html>
