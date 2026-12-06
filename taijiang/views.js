@@ -7,7 +7,7 @@ function mapFile(H){var g=H.g;return (g.r===0&&H.ph==='intro')?'map_1823.svg':['
 function fishBar(f){return '<div class="tj-fish"><span>內海魚群</span><div class="tj-meter" role="img" aria-label="內海魚群 '+f+' / 100"><i style="width:'+f+'%"></i></div><b>'+f+'</b></div>'}
 V.host=function(H){var g=H.g;if(!g.liao)return '';var ev=TJ.EVENTS[TJ.YEARS[g.r]],h='<div class="tj-host">';
  // 地圖
- h+='<div class="tj-map"><img src="assets/taijiang/map/'+mapFile(H)+'?v=20261205c" alt="台江地圖">';
+ h+='<div class="tj-map"><img src="assets/taijiang/map/'+mapFile(H)+'?v=20261206a" alt="台江地圖">';
  g.liao.forEach(function(l,i){var p=TJ.xy(l.name),st=H.ph==='plan'?(l.dec.lock?'已決定':'討論中'):'';
   var fd=TJ.isFounded(l.name,TJ.YEARS[g.r]);if(!st&&!fd)st=TJ.foundYear(l.name)===1895&&!TJ.FOUND[l.name]?'草寮，成庄年代不詳':'草寮，'+TJ.foundYear(l.name)+' 年前後成庄';
   h+='<div class="tj-pin" style="left:'+p[0]+'%;top:'+p[1]+'%;--c:'+COL[i]+'"><b>'+l.name+'</b>'+(st?'<span class="'+(H.ph==='plan'&&l.dec.lock?'ok':'')+'">'+(H.ph==='plan'&&l.dec.lock?ICON('check')+' ':'')+st+'</span>':'')+'</div>'});
