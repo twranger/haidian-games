@@ -180,14 +180,16 @@ def post1904(s):
     for a,b in (('M863.0,601.3 L','M1000.0,452.0 L863.0,601.3 L'),('L470.5,813.6 L467.9,814.1"','L470.5,813.6 L467.9,814.1 L458.0,813.0"')):
         if b not in s:s=s.replace(a,b)
     return s
-HAIPING_ROW='<g transform="translate(38, %d)" data-row="haiping"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-haiping)" stroke="#7A8F6B" stroke-width="1.2" stroke-dasharray="3 2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">退潮露出的海坪（有魚塭）</text></g>'
+HAIPING_ROW='<g transform="translate(38, %d)" data-row="uncertain"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-uncertain)" stroke="#94A3B8" stroke-width="1.2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">有紀錄，位置待考</text></g>'
+TIDAL_ROW='<g transform="translate(38, %d)" data-row="tidalflat"><rect x="0" y="1" width="22" height="15" rx="3" fill="url(#pat-tidalflat)" stroke="#8AA9B8" stroke-width="1.2"/><text x="32" y="13" font-size="14" font-weight="500" fill="#1E242B">潮灘（退潮露出）</text></g>'
 def post(s,yr):
     if yr in (1823,1830,1866):
         wid={1823:'water-0',1830:'water-1',1866:'water-1'}[yr]
         sid=re.search(r'<path id="(sea-[^"]+)"',s).group(1)
         s=shore(s,[sid,wid])
         s=title_width(s)
-        if yr==1823 and 'id="pat-haiping"' in s:s=legend_add(s,(HAIPING_ROW,'haiping'))
+        if yr==1823 and 'id="pat-tidalflat"' in s:s=legend_add(s,(TIDAL_ROW,'tidalflat'))
+        if yr==1823 and 'id="pat-uncertain"' in s:s=legend_add(s,(HAIPING_ROW,'uncertain'))
         s=legend_add(s,(DIAMOND_ROW,'anchor'))
         s=xiangong(s)
     if yr==1866:s=notes_1866(s)

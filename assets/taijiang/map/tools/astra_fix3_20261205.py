@@ -52,9 +52,12 @@ for e,fn in (('1830s','map_1830s.svg'),('1866','map_1866_base.svg')):
     rb=_river_px(fn).buffer(5)
     SB0[e]=set_precision(toLL(clean(wkt.loads(LG[KEY[e]]['inner']).difference(rb),0)),GRID)
 # 1823 的海埔、海坪（haipu_1823.py）算在當年內海範圍裡：後來的新浮地可以長在上面，但不是 1823 的水面
-L23=[shape(f['geometry']) for f in D['features'] if f['properties']['era']=='1823' and f['properties']['kind'] in ('newland','haiping')]
+L23=[shape(f['geometry']) for f in D['features'] if f['properties']['era']=='1823' and f['properties']['kind'] in ('newland','haiping','uncertain')]
+# 1823 潮灘（tidal_flat）：當年不是水面，但後來的年代照原本的水面處理（不併進新浮地）
+T23=[shape(f['geometry']) for f in D['features'] if f['properties']['era']=='1823' and f['properties']['kind']=='tidal_flat']
+T23=set_precision(union_all(T23),GRID) if T23 else Polygon()
 L23=set_precision(union_all(L23),GRID) if L23 else Polygon()
-RAW={'W23':union_all([geo('1823','water'),SB0['1823'],L23]),'SB23':SB0['1823'],'L23':L23}
+RAW={'W23':union_all([geo('1823','water'),SB0['1823'],L23,T23]),'SB23':SB0['1823'],'L23':L23,'T23':T23}
 NLF={}
 for e in ('1830s','1866'):
     RAW['W'+e]=union_all([geo(e,'water'),SBFULL[e]]);RAW['SB'+e]=SB0[e]
@@ -68,7 +71,7 @@ PR={kk:prep(v) for kk,v in RAW.items()};PN={kk:prep(v) for kk,v in NLF.items()}
 inn=lambda pr,f:pr.contains(f.representative_point())
 W={};SB={};NL={}
 def U(fs):return union_all(fs) if fs else Polygon()
-w23=[f for f in faces if inn(PR['W23'],f) and not inn(PR['SB23'],f) and not inn(PR['L23'],f)];W['1823']=U(w23);SB['1823']=U([f for f in faces if inn(PR['SB23'],f)])
+w23=[f for f in faces if inn(PR['W23'],f) and not inn(PR['SB23'],f) and not inn(PR['L23'],f) and not inn(PR['T23'],f)];W['1823']=U(w23);SB['1823']=U([f for f in faces if inn(PR['SB23'],f)])
 for e in ('1830s','1866'):
     ks=[kk for kk in NLF if kk[0]==e]
     # 新浮地只能出現在 1823 年的內海範圍裡（neon 審圖：菅寮一帶原本就是陸地）
