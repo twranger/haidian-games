@@ -25,6 +25,7 @@
 .huge{font-size:clamp(44px,6vw,84px);font-weight:900;line-height:1.15}
 .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.one .dim{border:0;padding:0}
 .rv h2{font-size:clamp(30px,3vw,40px)}.rv .facts div{font-size:24px}.dim .lb{font-size:26px}.row{font-size:22px;grid-template-columns:90px 1fr 70px}.row .bw{height:40px}.row .v{font-size:30px}.real{font-size:24px}
+.car{margin-top:16px;border-top:2px solid #D5D2C6;padding-top:14px}.car h3{font-size:24px;margin:0 0 4px}.car .per{font-size:17px;color:#56605C;margin:0 0 10px}.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stg div{background:#F6F5F0;border-radius:10px;padding:8px 10px}.stg span{display:block;font-size:16px;color:#56605C}.stg b{font-size:28px}.car ul{font-size:21px;margin:12px 0 8px;padding-left:1.2em;line-height:1.5}.car a{font-size:19px;color:#205E86}
 @media(max-width:900px){.one{grid-template-columns:1fr}}
 .rv .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rv .facts div{border-radius:14px;padding:8px 12px;font-size:20px;font-weight:700}
@@ -49,16 +50,16 @@
 var P=[
  {n:'蔣智賢',pos:'內野手',a:['打擊','生涯打擊率 .325'],b:['跑壘','生涯只有 7 次盜壘成功'],
   q:[['守備','接球、傳球穩不穩'],['長打','能不能打出全壘打']],
-  real:['三壘守備率 .916–.919（2018、2020 年），沒有得過金手套','548 場 97 支全壘打，大約每 6 場 1 支']},
+  real:['三壘守備率 .916–.919（2018、2020 年），沒有得過金手套','548 場 97 支全壘打，大約每 6 場 1 支'],nick:'蔣砲',per:'中職一軍・統計到 2024 年',st:[['出賽','548 場'],['安打','646'],['全壘打','97'],['打點','391'],['盜壘','7'],['打擊率','.325'],['上壘率','.381'],['長打率','.542']],fx:['2016、2018 年兩度拿下三壘手最佳十人','三壘守備率 .916（2018）、.919（2020），沒有得過金手套'],wiki:'https://zh.wikipedia.org/wiki/%E8%94%A3%E6%99%BA%E8%B3%A2'},
  {n:'王勝偉',pos:'游擊手',a:['守備','得過 9 座游擊手金手套'],b:['長打','1,539 場只打出 61 支全壘打'],
   q:[['跑壘','跑得快、會不會盜壘'],['打擊','打不打得出安打']],
-  real:['生涯 241 次盜壘成功','生涯打擊率 .271（1,413 支安打）']},
+  real:['生涯 241 次盜壘成功','生涯打擊率 .271（1,413 支安打）'],nick:'王拔',per:'中職一軍・2008–2026 年',st:[['出賽','1,539 場'],['安打','1,413'],['全壘打','61'],['打點','592'],['盜壘','241'],['打擊率','.271'],['上壘率','.334'],['長打率','.371']],fx:['中職史上最多的 9 座金手套（游擊手）','游擊守備率 .962（1,406 場）；2017 年連續 154 次守備機會沒有失誤'],wiki:'https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%8B%9D%E5%81%89'},
  {n:'張政禹',pos:'游擊手',a:['守備','2026 年游擊守備率 .986，只有 3 次失誤'],b:['長打','508 場只打出 4 支全壘打'],
   q:[['跑壘','跑得快、會不會盜壘'],['打擊','打不打得出安打']],
-  real:['508 場 83 次盜壘成功','生涯打擊率 .256']},
+  real:['508 場 83 次盜壘成功','生涯打擊率 .256'],nick:'桂林仔',per:'中職一軍・統計到 2026 年',st:[['出賽','508 場'],['安打','407'],['全壘打','4'],['打點','143'],['盜壘','83'],['打擊率','.256'],['上壘率','.309'],['長打率','.321']],fx:['2024 年世界 12 強賽冠軍隊國手','2026 年單季 33 次盜壘，拿下盜壘王和游擊手最佳十人'],wiki:'https://zh.wikipedia.org/wiki/%E5%BC%B5%E6%94%BF%E7%A6%B9'},
  {n:'陳晨威',pos:'外野手',a:['跑壘','生涯 222 次盜壘成功'],b:['長打','829 場打出 37 支全壘打'],
   q:[['守備','接球、傳球穩不穩'],['打擊','打不打得出安打']],
-  real:['外野守備率 .978、44 次外野助殺，得過 1 座金手套','生涯打擊率 .293']}];
+  real:['外野守備率 .978、44 次外野助殺，得過 1 座金手套','生涯打擊率 .293'],nick:'光速神威',per:'中職一軍',st:[['出賽','829 場'],['安打','926'],['全壘打','37'],['盜壘','222'],['打擊率','.293'],['外野守備率','.978'],['外野助殺','44']],fx:['2023 年外野金手套，那一季 106 場只有 1 次失誤','2024 年世界 12 強賽對韓國打出滿貫全壘打'],wiki:'https://zh.wikipedia.org/wiki/%E9%99%B3%E6%99%A8%E5%A8%81'}];
 var LET='ABCD',LAB=['很弱','有點弱','普通','不錯','很強'];
 function idx(g,seat){var i=(g.order||[]).indexOf(+seat);return i<0?0:i}
 function good(g,seat,i){return (idx(g,seat)+i)%2===0}
@@ -85,7 +86,7 @@ ROOM.start({
   if(v===0&&!g.r)h+='<div class="card warm"><p class="huge" style="font-size:clamp(34px,4.4vw,60px)">其實大家看到的數字不一樣！</p><p class="stat">每一位球員，<span style="color:#205E86">甲組</span>看到他<b>最強的一項</b>，<span style="color:#C8372D">乙組</span>看到他<b>比較弱的一項</b>。兩組猜的，是同一個人的同一項能力。</p></div>';
   if(v<4){var p=P[v];
    h+='<div class="card rv"><h2>球員 '+LET[v]+'・'+p.pos+(g.r?'：'+p.n:'')+'</h2><div class="facts"><div class="fa">甲組看到：'+p.a[1]+'</div><div class="fb">乙組看到：'+p.b[1]+'</div></div><div class="one">'+
-    p.q.map(function(q,j){return '<div class="dim"><span class="lb">兩組猜他的'+q[0]+'</span>'+row('甲組',S[v][j].a,'#205E86')+row('乙組',S[v][j].b,'#C8372D')+(g.r?'<p class="real">真正的數字：<b>'+p.real[j]+'</b></p>':'')+'</div>'}).join('')+'</div></div>';
+    p.q.map(function(q,j){return '<div class="dim"><span class="lb">兩組猜他的'+q[0]+'</span>'+row('甲組',S[v][j].a,'#205E86')+row('乙組',S[v][j].b,'#C8372D')+(g.r?'<p class="real">真正的數字：<b>'+p.real[j]+'</b></p>':'')+'</div>'}).join('')+'</div>'+(g.r?'<div class="car"><h3>'+p.n+'（'+p.nick+'）的生涯紀錄</h3><p class="per">'+p.per+'</p><div class="stg">'+p.st.map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div><ul>'+p.fx.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><a href="'+p.wiki+'" target="_blank" rel="noopener">在維基百科看他的照片和更多事蹟</a></div>':'')+'</div>';
    if(!g.r)h+='<div class="card"><p class="stat">同一個人，為什麼兩組猜得不一樣？</p></div>'}
   else h+='<div class="card dark"><p class="huge" style="font-size:clamp(34px,4.4vw,60px)">'+(tot?'8 項能力裡，有 '+up+' 項是甲組猜得比乙組高':'還沒有人送出')+'</p><p class="stat">知道一個人某一項很強，就覺得他別的也很強：這就是月暈效應。</p><p style="font-size:22px">真正的數字裡，有的強、有的普通，不會全部一起高。這是我們班一次的結果，不一定每一班都一樣。</p></div>';
   return h},
