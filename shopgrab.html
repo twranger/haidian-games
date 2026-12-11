@@ -53,7 +53,9 @@ function cost(c){var s=0;(c||[]).forEach(function(i){s+=BY[i].price});return s}
 function shown(c){var p=0;(c||[]).forEach(function(i){p+=BY[i].pw});return p+Math.round((START-cost(c))/10)}
 function real(c){var p=0,fee=0;(c||[]).forEach(function(i){p+=BY[i].real;fee+=BY[i].fee||0});return p+Math.round((START-cost(c)-fee)/10)}
 function traps(c){return (c||[]).filter(function(i){return BY[i].why}).length}
-function ranks(g,fn){var C=g.cart||{};return Object.keys(C).map(function(s){return {s:+s,v:fn(C[s])}}).sort(function(a,b){return b.v-a.v||a.s-b.s})}
+// 每個進場的座號都算，沒買東西的人購物車是空的（戰力 100，也算「沒被騙」）
+function allCarts(H){var C={},G=(H.g&&H.g.cart)||{};Object.keys(H.seats||{}).forEach(function(s){C[s]=[]});Object.keys(G).forEach(function(s){C[s]=G[s]||[]});return C}
+function ranks(H,fn){var C=allCarts(H);return Object.keys(C).map(function(s){return {s:+s,v:fn(C[s])}}).sort(function(a,b){return b.v-a.v||a.s-b.s})}
 function rankHTML(list,max,prev){var pos={};(prev||[]).forEach(function(x,i){pos[x.s]=i});
  return '<div class="rank">'+list.slice(0,10).map(function(x,i){var mv='';if(prev){var d=pos[x.s]-i;mv=d>0?'<span style="color:#2A6F68">'+ICON('up')+' 升 '+d+' 名</span>':d<0?'<span style="color:#D95D39">'+ICON('down')+' 掉 '+(-d)+' 名</span>':'<span style="color:#94A3B8">不變</span>'}
   return '<div class="rk'+(prev&&pos[x.s]<i?' fall':'')+'"><span class="no">'+(i+1)+'</span><span class="who">'+x.s+' 號</span><div class="barw"><i style="width:'+Math.max(2,x.v/max*100)+'%"></i></div><span style="width:70px">'+x.v+'</span>'+(prev?'<span class="mv">'+mv+'</span>':'')+'</div>'}).join('')+'</div>'}
@@ -62,7 +64,7 @@ ROOM.start({
  rules:'<p>每個人有 <b>1000 鑽石</b>。商城只開 <b>60 秒</b>，請買裝備，讓自己的<b>戰力</b>越高越好。</p><p>每樣裝備只能買一個，再按一次可以退掉。沒花完的鑽石，每 10 鑽也算 1 點戰力。時間到，全班比戰力排行榜！</p>',
  init:function(H){H.g={}},
  onStart:function(H){H.g={cart:{}};H.ph='ready'},
- pub:function(H){var g=H.g,open=H.ph==='rank1'||H.ph==='rank2'||H.ph==='sum';return {g:{t0:g.t0,n:Object.keys(g.cart||{}).length,top:open?ranks(g,H.ph==='rank1'?shown:real).slice(0,3):null}}},
+ pub:function(H){var g=H.g,open=H.ph==='rank1'||H.ph==='rank2'||H.ph==='sum';return {g:{t0:g.t0,n:Object.keys(g.cart||{}).length,top:open?ranks(H,H.ph==='rank1'?shown:real).slice(0,3):null}}},
  waiting:function(H){if(H.ph!=='play')return null;var C=H.g.cart||{};return {label:'還沒買任何東西',doneText:'買了東西',seats:Object.keys(H.seats).filter(function(s){return !C[s]||!C[s].length})}},
  onMsg:function(H,d,seat){if(d.t==='cart'&&H.ph==='play'){var c=(d.items||[]).filter(function(i){return BY[i]});if(cost(c)<=START){H.g.cart[seat]=c;return true}}},
  tick:function(H){if(H.ph==='play'&&Date.now()-H.g.t0>=DUR*1000){H.ph='rank1';return true}},
@@ -71,12 +73,12 @@ ROOM.start({
  bar:function(H){if(H.ph==='ready')return '<button class="btn" data-act="go">商城開門！（60 秒）</button>';
   if(H.ph==='rank1')return '<button class="btn" data-act="r2">等一下……把「小字」算進去</button>';
   if(H.ph==='rank2')return '<button class="btn te" data-act="sum">小字到底寫了什麼？</button>';return ''},
- hostView:function(H){var g=H.g,N=players(H),C=g.cart||{},h='';
+ hostView:function(H){var g=H.g,N=players(H),C=allCarts(H),h='';
   if(H.ph==='ready')h+='<div class="card dark"><p class="huge">每人 1000 鑽石</p><p class="stat">商城只開 60 秒，買裝備比戰力！</p></div>';
-  else if(H.ph==='play'){var r=ranks(g,shown);
-   h+='<div class="card dark"><p class="stat">商城營業中　<span id="hdtick" style="color:#F2A65A"></span>　已經下手：'+r.length+' / '+N+' 人</p></div><div class="card"><h2>目前戰力排行榜</h2>'+(r.length?rankHTML(r,Math.max(100,r[0].v)):'<p class="lead">還沒有人買。</p>')+'</div>'}
-  else if(H.ph==='rank1'){var r1=ranks(g,shown);h+='<div class="card dark"><p class="huge">時間到！</p><p class="stat">商城畫面上的戰力排行榜</p></div><div class="card">'+(r1.length?rankHTML(r1,Math.max(100,r1[0].v)):'<p class="lead">沒有人買東西。</p>')+'</div>'}
-  else if(H.ph==='rank2'){var a=ranks(g,shown),b=ranks(g,real);
+  else if(H.ph==='play'){var r=ranks(H,shown);
+   h+='<div class="card dark"><p class="stat">商城營業中　<span id="hdtick" style="color:#F2A65A"></span>　已經下手：'+Object.keys(g.cart||{}).filter(function(s){return g.cart[s].length}).length+' / '+N+' 人</p></div><div class="card"><h2>目前戰力排行榜</h2>'+(r.length?rankHTML(r,Math.max(100,r[0].v)):'<p class="lead">還沒有人買。</p>')+'</div>'}
+  else if(H.ph==='rank1'){var r1=ranks(H,shown);h+='<div class="card dark"><p class="huge">時間到！</p><p class="stat">商城畫面上的戰力排行榜</p></div><div class="card">'+(r1.length?rankHTML(r1,Math.max(100,r1[0].v)):'<p class="lead">沒有人買東西。</p>')+'</div>'}
+  else if(H.ph==='rank2'){var a=ranks(H,shown),b=ranks(H,real);
    h+='<div class="card warm"><p class="stat" style="color:#D95D39">把商品角落的「小字」算進去以後……</p></div><div class="card"><h2>真正的戰力排行榜</h2>'+(b.length?rankHTML(b,Math.max(100,a.length?a[0].v:100),a):'')+'</div>'}
   else{var ks=Object.keys(C),clean=ks.filter(function(s){return !traps(C[s])}).length;
    h+='<div class="card dark"><p class="stat">全班 '+ks.length+' 人裡，完全沒被小字騙到的：<span style="color:#F2A65A;font-size:56px">'+clean+'</span> 人</p></div><div class="card"><table><tr><th>閃亮的商品</th><th>大字寫</th><th>角落的小字</th><th>買的人</th></tr>'+
