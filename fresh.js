@@ -14,10 +14,11 @@ if(touch&&Date.now()-touch>IDLE){wipe();touch=0}
 var orig=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===LS&&!KEEP.test(k))orig.call(this,'hd-touch',String(Date.now()))};
 var setW=Storage.prototype.setItem;
-/* 按錯了可以改：只用在「點選答案」的題目型遊戲。
+/* 2026-12-11 老師：先全部取消（只能改最後一題，不好用）。要恢復就把 UNDO 改回遊戲清單。
+   按錯了可以改：只用在「點選答案」的題目型遊戲。
    只有在「有好幾個選項的題目頁」點了答案、畫面換到下一頁時，右上角才出現一個小小的「↩ 改上一題」，
    底下一條細線慢慢縮短，8 秒後自動消失，答案就確定。「開始」「下一步」這類只有一顆按鈕的頁面不會出現。 */
-var UNDO=/^(glasses|cookiejar|label|rewrite|coinstall|forkraft|souvenir|pondwall|pursepig|robotlens|tidefield|notice|passball|mathbreak|analysislive|splitlive|wordrecall|witness|knewit|walk100|anchorwheel|lostticket|moneydrawer)\.html$/,SEC=8;
+var UNDO=/^$/,SEC=8; /* 原清單：glasses|cookiejar|label|rewrite|coinstall|forkraft|souvenir|pondwall|pursepig|robotlens|tidefield|notice|passball|mathbreak|analysislive|splitlive|wordrecall|witness|knewit|walk100|anchorwheel|lostticket|moneydrawer */
 var page=(location.pathname.split('/').pop()||'');
 if(UNDO.test(page)&&location.hash.indexOf('host')<0&&location.hash.indexOf('teacher')<0){
  var lastTap=0,tapQ=false,snapTap=-1,ub=null,uT=null;
