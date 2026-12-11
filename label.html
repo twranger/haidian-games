@@ -47,7 +47,7 @@ td.n{text-align:right;font-weight:900;white-space:nowrap}
 "use strict";
 var app=document.getElementById('app');
 var KEY='label-rate-v1';
-var INTRO={'甲':'作者小安：學校運動會賽跑，常常跑第一名。','乙':'作者小安：學校運動會賽跑，常常跑最後一名。'};
+var INTRO={'甲':'作者小安：是班長，老師和同學都很喜歡她。','乙':'作者小安：常常忘記交作業，上課也常被老師提醒。'};
 var ESSAY=['寒假的時候，爸爸帶我去七股看黑面琵鷺。我們很早就出發，到的時候天還有點暗。','黑面琵鷺站在水裡，用扁扁的嘴巴在水裡左右掃來掃去找魚吃。爸爸說牠們是從很遠的地方飛來的，每年冬天都會來。','我覺得牠們很厲害，可是有一隻一直在睡覺，我等了很久牠都沒有醒來。回家的路上，我一直在想，明年冬天牠們還會不會再來。'];
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
