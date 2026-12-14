@@ -51,6 +51,7 @@ td.v{font-weight:900}
 .net{transform-origin:160px 118px}
 .board{transition:stroke .3s ease-out}
 .court.made .board{stroke:#D95D39}
+.court svg,.court{border-radius:18px}
 .meter.hit .zone{background:#8FD0C2}
 .meter.miss .needle{background:#475569}
 .topbar{display:flex;justify-content:flex-end}
@@ -88,7 +89,8 @@ function hud(){var d=el('div','hud');d.innerHTML='<div><b>'+st.r+'／'+ROUNDS+'<
 function court(ballState){
   // ballState: 'ready' | 'in' | 'miss'
   // 球畫在籃框和籃網的下面一層，進球時看起來像穿過籃網
-  return '<svg class="court" viewBox="0 0 320 300" aria-label="投籃機的籃框和球"><rect class="board" x="70" y="10" width="180" height="110" rx="12" fill="#fff" stroke="#2A6F68" stroke-width="5"/><rect x="120" y="46" width="80" height="54" rx="6" fill="none" stroke="#2A6F68" stroke-width="4"/><path d="M20 290 H300" stroke="#E3DED7" stroke-width="5" stroke-linecap="round"/><ellipse class="shadow" cx="160" cy="288" rx="26" ry="5" fill="#1E242B" opacity=".12"/><g class="ball" style="transform-origin:160px 255px"><circle cx="160" cy="255" r="28" fill="#F2B79F" stroke="#D95D39" stroke-width="5"/><path class="seam" d="M132 255 H188 M160 227 V283" stroke="#D95D39" stroke-width="4" stroke-linecap="round"/></g><path d="M110 112 H210" stroke="#D95D39" stroke-width="8" stroke-linecap="round"/><path class="net" d="M116 118 L130 164 H190 L204 118 M136 118 L146 164 M160 118 V164 M184 118 L174 164" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/></svg>';
+  // 夜市攤位：深色攤位當背景、上方一串暖色燈泡，視線集中到中間的籃框（取法：只留一種暖色當重點）
+  return '<svg class="court" viewBox="0 -44 320 344" aria-label="夜市投籃機的籃框和球"><rect x="0" y="-44" width="320" height="344" rx="18" fill="#1E242B"/><path d="M10 -26 Q160 6 310 -26" fill="none" stroke="#475569" stroke-width="2"/><circle cx="22" cy="-19.8" r="5" fill="#F2A65A"/><circle cx="56" cy="-14.7" r="5" fill="#F2A65A"/><circle cx="90" cy="-11.0" r="5" fill="#F2A65A"/><circle cx="124" cy="-8.8" r="5" fill="#F2A65A"/><circle cx="158" cy="-8.0" r="5" fill="#F2A65A"/><circle cx="192" cy="-8.6" r="5" fill="#F2A65A"/><circle cx="226" cy="-10.7" r="5" fill="#F2A65A"/><circle cx="260" cy="-14.2" r="5" fill="#F2A65A"/><circle cx="294" cy="-19.2" r="5" fill="#F2A65A"/><rect class="board" x="70" y="10" width="180" height="110" rx="12" fill="#fff" stroke="#2A6F68" stroke-width="5"/><rect x="120" y="46" width="80" height="54" rx="6" fill="none" stroke="#2A6F68" stroke-width="4"/><path d="M20 290 H300" stroke="#475569" stroke-width="5" stroke-linecap="round"/><ellipse class="shadow" cx="160" cy="288" rx="26" ry="5" fill="#000" opacity=".35"/><g class="ball" style="transform-origin:160px 255px"><circle cx="160" cy="255" r="28" fill="#F2B79F" stroke="#D95D39" stroke-width="5"/><path class="seam" d="M132 255 H188 M160 227 V283" stroke="#D95D39" stroke-width="4" stroke-linecap="round"/></g><path d="M110 112 H210" stroke="#D95D39" stroke-width="8" stroke-linecap="round"/><path class="net" d="M116 118 L130 164 H190 L204 118 M136 118 L146 164 M160 118 V164 M184 118 L174 164" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/></svg>';
 }
 // 投籃動畫：先沿拋物線飛到籃框，進球就穿過籃網落下，沒進就打到籃框彈開。只動 transform 和 opacity。
 function fly(svg,ok,done){
@@ -97,7 +99,7 @@ function fly(svg,ok,done){
   var side=rnd()<.5?-1:1,P0=[160,255],P1=[160+side*18,-10],P2=ok?[160,104]:[160+side*44,96],T1=520,T2=ok?380:560,t0=performance.now(),hitRim=false;
   function at(x,y,s,rot,op){ball.style.transform='translate('+(x-160)+'px,'+(y-255)+'px) scale('+s+')';seam.style.transform='rotate('+rot+'deg)';seam.style.transformOrigin='160px 255px';ball.style.opacity=op}
   function step(t){var e=t-t0;
-    if(e<T1){var u=e/T1,a=1-u,x=a*a*P0[0]+2*a*u*P1[0]+u*u*P2[0],y=a*a*P0[1]+2*a*u*P1[1]+u*u*P2[1];at(x,y,1-.38*u,u*300,1);sh.style.opacity=.12*(1-u);requestAnimationFrame(step);return}
+    if(e<T1){var u=e/T1,a=1-u,x=a*a*P0[0]+2*a*u*P1[0]+u*u*P2[0],y=a*a*P0[1]+2*a*u*P1[1]+u*u*P2[1];at(x,y,1-.38*u,u*300,1);sh.style.opacity=.35*(1-u);requestAnimationFrame(step);return}
     if(!hitRim){hitRim=true;if(window.FEEL){FEEL.play(ok?'swish':'rim');FEEL.buzz(ok?[12,40,12]:30)}}
     var v=Math.min(1,(e-T1)/T2);
     if(ok){at(160,104+v*v*90,.62,300,1-v*v);net.style.transform='scaleY('+(1+.22*Math.sin(v*Math.PI))+') scaleX('+(1-.08*Math.sin(v*Math.PI))+')'}
@@ -109,12 +111,13 @@ function fly(svg,ok,done){
 }
 function ballsRow(n,debtN){var d=el('div','balls');for(var i=0;i<n;i++)d.appendChild(el('i'));for(var j=0;j<(debtN||0);j++)d.appendChild(el('i','debt'));return d}
 function newZone(){var w=.22, x=.12+rnd()*(.76-w);st.zone=[x,x+w]}
-function startRound(){var avail=BASE-st.debt;st.debt=0;st.left=Math.max(0,avail);st.borrowNow=0;st.ph=st.r<ROUNDS?'borrow':'shoot';if(st.ph==='shoot'){if(st.left===0){endRound();return}newZone()}save();render()}
+function startRound(){var avail=BASE-st.debt;st.debt=0;st.left=Math.max(0,avail);st.borrowNow=0;st.ph=st.r<ROUNDS?'borrow':'shoot';if(st.ph==='shoot'){if(st.left===0){endRound();return}newZone()}save();render();if(st.ph==='shoot'&&window.FEEL)FEEL.stage('第 '+st.r+' 回合','最後一回合・'+st.left+' 顆球')}
 function render(){
   if(raf){cancelAnimationFrame(raf);raf=null}
   app.innerHTML='';
   if(st.ph==='intro'){
     app.append(el('p','kick','線上小遊戲・稀缺與制度'),el('h1',null,'夜市投籃機'));
+    var hero=el('div');hero.innerHTML=court('ready');hero.firstChild.style.maxWidth='360px';hero.firstChild.style.margin='0 auto';app.append(hero);
     var c=el('div','card');
     c.append(el('p','lead','夜市的投籃機一共玩 5 回合。每一回合開始時，老闆會發給你幾顆球。'),
       el('p','lead','投籃的方法：指針會在力氣條上左右來回跑，等它跑到<b style="color:#2A6F68">綠色的地方</b>，再按「投！」，球就會進。'),
@@ -132,7 +135,7 @@ function render(){
     var canBorrow=(st.borrowNow+1)*2<=BASE;
     var b1=btn('借 1 顆球','teal',function(){st.borrowNow++;st.bor++;st.left++;st.debt=st.borrowNow*2;save();render()});b1.disabled=!canBorrow;
     if(!canBorrow)app.append(el('p','lead','下一回合的球已經不夠還了，所以這一回合不能再借。'));
-    app.append(b1,btn(st.left>0?'不借了，開始投':'看下一回合','',function(){if(st.left>0){st.ph='shoot';newZone();save();render()}else{endRound()}}));
+    app.append(b1,btn(st.left>0?'不借了，開始投':'看下一回合','',function(){if(st.left>0){st.ph='shoot';newZone();save();render();if(window.FEEL)FEEL.stage('第 '+st.r+' 回合',st.left+' 顆球')}else{endRound()}}));
     return;
   }
   if(st.ph==='shoot'){
@@ -143,17 +146,21 @@ function render(){
     var shoot=btn('投！','shoot',null);
     app.append(cv,ballsRow(st.left),m,shoot,msg);
     var t0=performance.now(),pos=0,period=1300+rnd()*300,busy=false;
-    function tick(t){var ph=((t-t0)%period)/period;pos=ph<.5?ph*2:2-ph*2;nd.style.left=(pos*100)+'%';raf=requestAnimationFrame(tick)}
+    var dir=1;
+    function tick(t){var ph=((t-t0)%period)/period;dir=ph<.5?1:-1;pos=ph<.5?ph*2:2-ph*2;nd.style.left=(pos*100)+'%';raf=requestAnimationFrame(tick)}
     raf=requestAnimationFrame(tick);
     shoot.addEventListener('click',function(){
       if(busy)return;busy=true;shoot.disabled=true;cancelAnimationFrame(raf);raf=null;
       var ok=pos>=st.zone[0]&&pos<=st.zone[1];
+      // 用字說差在哪（取法：投完直接說「太早／太晚」，下一球知道怎麼調）
+      var mid=(st.zone[0]+st.zone[1])/2,half=(st.zone[1]-st.zone[0])/2,early=pos<st.zone[0]?dir>0:dir<0;
+      var why=ok?(Math.abs(pos-mid)<half*.35?'正中間！':'進了！'):(early?'早了一點：指針還沒跑到綠色。':'晚了一點：指針已經跑過綠色。');
       st.shots++;st.left--;if(ok){st.makes++;st.streak=(st.streak||0)+1}else st.streak=0;
       m.classList.add(ok?'hit':'miss');msg.textContent='';
       save();
       var svg=cv.querySelector('svg');
       fly(svg,ok,function(){
-        msg.textContent=ok?(st.streak>=2?'連進 '+st.streak+' 球！':'進了！'):'沒進，差一點。';msg.className='msg '+(ok?'ok':'no');
+        msg.textContent=ok?(st.streak>=2?'連進 '+st.streak+' 球！':why):why;msg.className='msg '+(ok?'ok':'no');
         if(ok){svg.classList.add('made');var r=svg.getBoundingClientRect();if(window.FEEL)FEEL.pop(r.left+r.width/2,r.top+r.height*.3,'+1','#2A6F68')}
         setTimeout(function(){if(st.left>0){newZone();save();render()}else{endRound()}},550);
       });

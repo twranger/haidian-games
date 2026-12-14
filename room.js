@@ -22,7 +22,7 @@ var CSS=':root{--bg:#FAF7F2;--ink:#1E242B;--co:#D95D39;--te:#2A6F68;--mu:#475569
 '.wrap{max-width:820px;margin:0 auto;padding:18px 16px 110px;display:flex;flex-direction:column;gap:14px}.host{max-width:none;padding:18px 28px 120px}'+
 'h1{font-size:clamp(28px,5vw,44px);font-weight:900;margin:0;line-height:1.25}h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;margin:0;line-height:1.4}'+
 '.kick{font-size:18px;font-weight:700;color:var(--co);letter-spacing:2px}.lead{font-size:clamp(19px,2.6vw,23px);color:var(--mu)}'+
-'.card{background:#fff;border:2px solid var(--ln);border-radius:20px;box-shadow:0 4px 24px rgba(30,36,43,.06);padding:clamp(14px,3vw,22px);display:flex;flex-direction:column;gap:10px}'+
+'.card{background:#fff;border:2px solid var(--ln);border-radius:20px;box-shadow:0 4px 24px rgba(30,36,43,.06);padding:clamp(14px,3vw,22px);display:flex;flex-direction:column;gap:10px}.qrcard{flex-direction:row;align-items:center;gap:20px;flex-wrap:wrap}.qrcard svg{flex:none;border-radius:8px}.qrcard>div{flex:1;min-width:220px}'+
 '.card.dark{background:#1E242B;border:0;color:#FAF7F2}.card.warm{background:var(--col);border-color:#F3D9CF}.card.cool{background:var(--tel);border-color:#CFE3E0}'+
 '.btn{font:inherit;font-size:clamp(20px,2.8vw,26px);font-weight:900;border:0;border-radius:16px;padding:14px 18px;background:var(--co);color:#fff;cursor:pointer;line-height:1.4;touch-action:manipulation}'+
 '.btn.te{background:var(--te)}.btn.gh{background:#fff;color:var(--ink);border:3px solid var(--ln)}.btn.sm{font-size:16px;padding:6px 12px}.btn.on{outline:5px solid var(--or)}.btn[disabled]{opacity:.35;cursor:default}'+
@@ -80,11 +80,16 @@ R.start=function(cfg){
    if(!all.length)return '';
    if(!s.length)return '<div class="waitbox done" role="status"><b>全部 '+all.length+' 人都'+(w.doneText||'送出了')+'</b></div>';
    return '<div class="waitbox" role="status"><b>'+(w.label||'還沒送出')+'：'+s.length+' / '+all.length+' 人</b><span class="wseats">'+s.map(function(x){return '<i>'+x+'</i>'}).join('')+'</span></div>'}
+  // 大廳放 QR code：平板相機一掃就進場（取法：電腦版旁邊放「用手機玩」的 QR code）。qr.js 等大廳畫出來才載入。
+  var qrLoading=false;
+  function qrCard(){if(!window.QR){if(!qrLoading){qrLoading=true;var sc=document.createElement('script');sc.src='qr.js';sc.onload=draw;document.head.appendChild(sc)}return ''}
+   var u=location.origin+location.pathname.replace(/[^\/]*$/,'')+cfg.studentUrl+(K?'?k='+K:'#room='+H.room),svg='';try{svg=QR.svg(u,200)}catch(e){return ''}
+   return '<div class="card qrcard">'+svg+'<div><h2>用平板相機掃這裡</h2><p class="lead">掃了就直接進到選座號，不用打網址和房號。</p></div></div>'}
   function draw(){var n=Object.keys(H.seats).length,h='<div class="wrap host"><div class="top"><div><p class="kick">'+cfg.kick+'</p><h1>'+cfg.title+'</h1>'+
    '<p class="lead">'+(K?'學生用簡報上的「全班連線版」連結進來，按自己的座號就能進場。':'學生網址：games.twranger.com/'+cfg.studentUrl+'　輸入房號 →')+'</p></div>'+
    '<div style="text-align:right">'+(K?'<p class="lead">免房號</p>':'<p class="lead">房號</p><p class="roomcode">'+H.room+'</p>')+net(conn.ok())+
    '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn gh sm" data-act="replay">同一班重玩</button><button class="btn gh sm" data-act="newRoom">清空紀錄・換新班級</button></div></div></div>';
-   if(H.ph==='lobby'){h+='<div class="card"><h2>已經進場：'+n+' 人</h2><div class="crowd">'+(Object.keys(H.seats).map(Number).sort(function(a,b){return a-b}).map(function(s){return R.avatar(s,'#94A3B8','','release')}).join('')||'<p class="lead">還沒有人進場。</p>')+
+   if(H.ph==='lobby'){h+=qrCard()+'<div class="card"><h2>已經進場：'+n+' 人</h2><div class="crowd">'+(Object.keys(H.seats).map(Number).sort(function(a,b){return a-b}).map(function(s){return R.avatar(s,'#94A3B8','','release')}).join('')||'<p class="lead">還沒有人進場。</p>')+
     '</div><p class="net">選錯座號的同學：點他的小人，就能把座號空出來。</p></div>'+(cfg.rules?'<div class="card">'+cfg.rules+'</div>':'')+
     '<button class="btn te" '+(n>=(cfg.minPlayers||1)?'':'disabled')+' data-act="startGame">'+(cfg.startLabel||'大家都進場了，開始')+'</button>'}
    else h+=waitBox()+cfg.hostView(H);
@@ -104,13 +109,16 @@ R.start=function(cfg){
   var SACT={
    enter:function(){var v=(document.getElementById('code').value||'').replace(/\D/g,'');if(v.length!==4){alert('房號是 4 個數字');return}S.room=v;ls(mkey,S);join();draw()},
    pick:function(s){S.seat=+s;ls(mkey,S);api.send({t:'join'});draw()},
-   again:function(){localStorage.removeItem(mkey);location.reload()}
+   again:function(){localStorage.removeItem(mkey);location.reload()},
+   reload:function(){location.reload()}
   };
   document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el||el.disabled)return;var a=el.getAttribute('data-act'),arg=el.getAttribute('data-arg');
    if(SACT[a])SACT[a](arg);else if(cfg.sact&&cfg.sact[a])cfg.sact[a](ST,S.seat,api,arg)});
-  function draw(){var mine=ST&&S.seat&&ST.seats[S.seat]===CID,h='<div class="wrap"><p class="kick">'+cfg.title+'・全班連線'+(mine?'　｜　我是 '+S.seat+' 號':'')+'</p>';
+  var waitT0=0;
+  function draw(){if(ST)waitT0=0;var mine=ST&&S.seat&&ST.seats[S.seat]===CID,h='<div class="wrap"><p class="kick">'+cfg.title+'・全班連線'+(mine?'　｜　我是 '+S.seat+' 號':'')+'</p>';
    if(!S.room||!conn2)h+='<h1>輸入房號</h1><p class="lead">看大螢幕右上角的 4 個數字。</p><input id="code" class="code" inputmode="numeric" maxlength="4" value="'+esc(S.room)+'"><button class="btn te" data-act="enter">進入</button>';
-   else if(!ST)h+='<h2>正在連線……</h2><p class="lead">如果一直停在這裡，請確認老師已經打開大螢幕。</p>'+(K?'':'<button class="btn gh" data-act="again">重新輸入房號</button>');
+   else if(!ST){if(!waitT0){waitT0=Date.now();setTimeout(draw,9000)}var slow=Date.now()-waitT0>8500;
+    h+='<h2>正在連線……</h2><p class="lead">'+(slow?'還在連。學校網路忙的時候會久一點；先確認老師已經打開大螢幕，再按「重新整理」。':'如果一直停在這裡，請確認老師已經打開大螢幕。')+'</p>'+(slow?'<button class="btn te" data-act="reload">重新整理</button>':'')+(K?'':'<button class="btn gh" data-act="again">重新輸入房號</button>')}
    else if(!mine){h+='<h1>按下你的座號</h1><p class="lead">灰色的座號已經有人選了。按錯了請舉手告訴老師。</p><div class="seats">';
     for(var i=1;i<=35;i++){var tk=ST.seats[i]&&ST.seats[i]!==CID;h+='<button class="seat'+(tk?' taken':'')+'" '+(tk?'disabled':'')+' data-act="pick" data-arg="'+i+'">'+i+'</button>'}h+='</div>'+(S.seat?'<p class="lead">正在進場……</p>':'')}
    else if(ST.ph==='lobby')h+='<div class="card" style="align-items:center"><div class="me">'+R.person('#2A6F68',S.seat)+'</div><h2>你已經進場了！</h2><p class="lead">看看大螢幕，你的小人出現了嗎？等老師開始。</p></div>';
