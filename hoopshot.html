@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="zh-Hant">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="fresh.js"></script>
+<script src="feel.js"></script>
 <title>夜市投籃機</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -43,7 +47,14 @@ td.v{font-weight:900}
 .hud b{display:block;font-size:clamp(24px,4.4vw,36px);color:var(--co);font-variant-numeric:tabular-nums;line-height:1.2}
 .hud span{font-size:clamp(14px,2vw,18px);color:var(--muted);font-weight:700}
 .court{position:relative;width:100%;max-width:520px;margin:0 auto}
-.ball{transition:transform .7s cubic-bezier(.3,.0,.6,1)}
+.ball{will-change:transform,opacity}
+.net{transform-origin:160px 118px}
+.board{transition:stroke .3s ease-out}
+.court.made .board{stroke:#D95D39}
+.meter.hit .zone{background:#8FD0C2}
+.meter.miss .needle{background:#475569}
+.topbar{display:flex;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){.board{transition:none}}
 .meter{position:relative;height:46px;border-radius:14px;background:#F3EEE7;border:2px solid var(--line);overflow:hidden;max-width:620px;width:100%;margin:0 auto}
 .meter .zone{position:absolute;top:0;bottom:0;background:#BFE0D9;border-left:3px solid var(--te);border-right:3px solid var(--te)}
 .meter .needle{position:absolute;top:-2px;bottom:-2px;width:8px;margin-left:-4px;background:var(--co);border-radius:4px}
@@ -76,8 +87,25 @@ var raf=null;
 function hud(){var d=el('div','hud');d.innerHTML='<div><b>'+st.r+'／'+ROUNDS+'</b><span>第幾回合</span></div><div><b>'+st.makes+'</b><span>進了幾球</span></div><div><b>'+st.bor+'</b><span>一共借了幾顆</span></div>';return d}
 function court(ballState){
   // ballState: 'ready' | 'in' | 'miss'
-  var t=ballState==='in'?'translate(0px,-178px) scale(.62)':ballState==='miss'?'translate(70px,-150px) scale(.66)':'none';
-  return '<svg class="court" viewBox="0 0 320 300" aria-label="投籃機的籃框和球"><rect x="70" y="10" width="180" height="110" rx="12" fill="#fff" stroke="#2A6F68" stroke-width="5"/><rect x="120" y="46" width="80" height="54" rx="6" fill="none" stroke="#2A6F68" stroke-width="4"/><path d="M110 112 H210" stroke="#D95D39" stroke-width="8" stroke-linecap="round"/><path d="M116 118 L130 164 H190 L204 118 M136 118 L146 164 M160 118 V164 M184 118 L174 164" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/><path d="M20 290 H300" stroke="#E3DED7" stroke-width="5" stroke-linecap="round"/><g class="ball" style="transform-origin:160px 255px;transform:'+t+'"><circle cx="160" cy="255" r="28" fill="#F2B79F" stroke="#D95D39" stroke-width="5"/><path d="M132 255 H188 M160 227 V283" stroke="#D95D39" stroke-width="4" stroke-linecap="round"/></g></svg>';
+  // 球畫在籃框和籃網的下面一層，進球時看起來像穿過籃網
+  return '<svg class="court" viewBox="0 0 320 300" aria-label="投籃機的籃框和球"><rect class="board" x="70" y="10" width="180" height="110" rx="12" fill="#fff" stroke="#2A6F68" stroke-width="5"/><rect x="120" y="46" width="80" height="54" rx="6" fill="none" stroke="#2A6F68" stroke-width="4"/><path d="M20 290 H300" stroke="#E3DED7" stroke-width="5" stroke-linecap="round"/><ellipse class="shadow" cx="160" cy="288" rx="26" ry="5" fill="#1E242B" opacity=".12"/><g class="ball" style="transform-origin:160px 255px"><circle cx="160" cy="255" r="28" fill="#F2B79F" stroke="#D95D39" stroke-width="5"/><path class="seam" d="M132 255 H188 M160 227 V283" stroke="#D95D39" stroke-width="4" stroke-linecap="round"/></g><path d="M110 112 H210" stroke="#D95D39" stroke-width="8" stroke-linecap="round"/><path class="net" d="M116 118 L130 164 H190 L204 118 M136 118 L146 164 M160 118 V164 M184 118 L174 164" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+// 投籃動畫：先沿拋物線飛到籃框，進球就穿過籃網落下，沒進就打到籃框彈開。只動 transform 和 opacity。
+function fly(svg,ok,done){
+  var ball=svg.querySelector('.ball'),seam=svg.querySelector('.seam'),net=svg.querySelector('.net'),sh=svg.querySelector('.shadow');
+  if(window.FEEL&&FEEL.reduced){ball.style.transform=ok?'translate(0px,-115px) scale(.62)':'translate(80px,-30px) scale(.7)';done();return}
+  var side=rnd()<.5?-1:1,P0=[160,255],P1=[160+side*18,-10],P2=ok?[160,104]:[160+side*44,96],T1=520,T2=ok?380:560,t0=performance.now(),hitRim=false;
+  function at(x,y,s,rot,op){ball.style.transform='translate('+(x-160)+'px,'+(y-255)+'px) scale('+s+')';seam.style.transform='rotate('+rot+'deg)';seam.style.transformOrigin='160px 255px';ball.style.opacity=op}
+  function step(t){var e=t-t0;
+    if(e<T1){var u=e/T1,a=1-u,x=a*a*P0[0]+2*a*u*P1[0]+u*u*P2[0],y=a*a*P0[1]+2*a*u*P1[1]+u*u*P2[1];at(x,y,1-.38*u,u*300,1);sh.style.opacity=.12*(1-u);requestAnimationFrame(step);return}
+    if(!hitRim){hitRim=true;if(window.FEEL){FEEL.play(ok?'swish':'rim');FEEL.buzz(ok?[12,40,12]:30)}}
+    var v=Math.min(1,(e-T1)/T2);
+    if(ok){at(160,104+v*v*90,.62,300,1-v*v);net.style.transform='scaleY('+(1+.22*Math.sin(v*Math.PI))+') scaleX('+(1-.08*Math.sin(v*Math.PI))+')'}
+    else{at(P2[0]+side*v*95,P2[1]-40*Math.sin(v*Math.PI*.7)+v*v*150,.62+.2*v,300+v*200*side,1-v*v)}
+    if(v<1)requestAnimationFrame(step);else{net.style.transform='';done()}
+  }
+  if(window.FEEL)FEEL.play('whoosh');
+  requestAnimationFrame(step);
 }
 function ballsRow(n,debtN){var d=el('div','balls');for(var i=0;i<n;i++)d.appendChild(el('i'));for(var j=0;j<(debtN||0);j++)d.appendChild(el('i','debt'));return d}
 function newZone(){var w=.22, x=.12+rnd()*(.76-w);st.zone=[x,x+w]}
@@ -108,7 +136,8 @@ function render(){
     return;
   }
   if(st.ph==='shoot'){
-    app.append(hud(),el('h2',null,'第 '+st.r+' 回合：還剩 '+st.left+' 顆球'));
+    var tb=el('div','topbar');if(window.FEEL)tb.innerHTML=FEEL.toggle();
+    app.append(tb,hud(),el('h2',null,'第 '+st.r+' 回合：還剩 '+st.left+' 顆球'));
     var cv=el('div');cv.innerHTML=court('ready');var msg=el('p','msg','等指針跑到綠色的地方，再按「投！」');
     var m=el('div','meter');var z=el('div','zone');z.style.left=(st.zone[0]*100)+'%';z.style.width=((st.zone[1]-st.zone[0])*100)+'%';var nd=el('div','needle');m.append(z,nd);
     var shoot=btn('投！','shoot',null);
@@ -119,11 +148,15 @@ function render(){
     shoot.addEventListener('click',function(){
       if(busy)return;busy=true;shoot.disabled=true;cancelAnimationFrame(raf);raf=null;
       var ok=pos>=st.zone[0]&&pos<=st.zone[1];
-      st.shots++;st.left--;if(ok)st.makes++;
-      var ball=cv.querySelector('.ball');requestAnimationFrame(function(){ball.style.transform=ok?'translate(0px,-178px) scale(.62)':'translate(70px,-150px) scale(.66)'});
-      msg.textContent=ok?'進了！':'沒進，差一點。';msg.className='msg '+(ok?'ok':'no');
+      st.shots++;st.left--;if(ok){st.makes++;st.streak=(st.streak||0)+1}else st.streak=0;
+      m.classList.add(ok?'hit':'miss');msg.textContent='';
       save();
-      setTimeout(function(){if(st.left>0){newZone();save();render()}else{endRound()}},1000);
+      var svg=cv.querySelector('svg');
+      fly(svg,ok,function(){
+        msg.textContent=ok?(st.streak>=2?'連進 '+st.streak+' 球！':'進了！'):'沒進，差一點。';msg.className='msg '+(ok?'ok':'no');
+        if(ok){svg.classList.add('made');var r=svg.getBoundingClientRect();if(window.FEEL)FEEL.pop(r.left+r.width/2,r.top+r.height*.3,'+1','#2A6F68')}
+        setTimeout(function(){if(st.left>0){newZone();save();render()}else{endRound()}},550);
+      });
     });
     return;
   }
@@ -145,6 +178,7 @@ function render(){
   // end
   var TH={'this':'只想著這一球一定要進','later':'想著後面的回合還剩幾顆球','fun':'只是好玩，沒有想太多'};
   app.append(el('h1',null,'做完了！請停在這一頁，等其他同學。'));
+  if(window.FEEL&&!st.cheered){st.cheered=1;save();FEEL.play('win')}
   var c4=el('div','card');var tb=el('table');
   [['我的卡片顏色','<span class="chip '+(RED?'red':'blue')+'">'+(RED?'紅色卡':'藍色卡')+'</span>'],['每一回合老闆發幾顆球',BASE+' 顆'],['一共向下一回合借了幾顆',st.bor+' 顆'],['一共投了幾球',st.shots+' 球'],['進了幾球',st.makes+' 球'],['玩的時候心裡想的',TH[st.think]]]
     .forEach(function(r){var tr=el('tr');tr.append(el('td','k',r[0]),el('td','v',r[1]));tb.appendChild(tr)});

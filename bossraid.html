@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="fresh.js"></script>
 <script src="icons.js"></script>
+<script src="feel.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>全班打王・全班連線</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +15,12 @@
 .hp{height:38px;border-radius:12px;background:#E3DED7;overflow:hidden}.hp i{display:block;height:100%;border-radius:12px;transition:width .25s}
 .atk{font:inherit;width:100%;border:0;border-radius:28px;background:#D95D39;color:#fff;font-size:clamp(44px,12vw,80px);font-weight:900;padding:60px 0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .atk:active{transform:scale(.97);background:#B8482A}
+.atk{transition:transform .06s ease-out,background-color .06s ease-out}
+.atk:focus-visible{outline:5px solid #2A6F68;outline-offset:4px}
+.hp i{transition:width .25s ease-out}
+.sndrow{display:flex;justify-content:flex-start}
+.boss.hurt{animation:bossHurt .2s ease-out}@keyframes bossHurt{0%{transform:translateX(0)}30%{transform:translateX(-8px) rotate(-1deg)}70%{transform:translateX(6px) rotate(1deg)}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.boss.hurt{animation:none}.atk{transition:none}}
 .sos{position:fixed;right:10px;top:10px;z-index:30;font:inherit;font-size:15px;font-weight:700;border:2px solid #94A3B8;background:#fff;color:#475569;border-radius:12px;padding:8px 12px;touch-action:manipulation}
 .huge{font-size:clamp(50px,7vw,96px);font-weight:900;line-height:1.1}
 .boss{display:block;width:min(46vw,520px);height:auto;margin:0 auto}
@@ -41,6 +48,14 @@ function bossSVG(p,dead){var C=BC,b=dead?C.dead:C.body,h='<svg class="boss'+(dea
   (p<.67?'<path d="M150 150l14 22-9 14 13 20" stroke="'+C.hot+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'')+
   (p<.34?'<path d="M262 148l-12 24 10 12-14 22 M96 262l22 8-6 16 18 8" stroke="'+C.hot+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'');
  return h+'</svg>'}
+// 大螢幕的手感：魔王掉血就晃一下、出打擊聲；隊伍少一顆心、打贏、輸了各有聲音。
+// 注意：「隊友求救」出現時刻意不出任何聲音，這是不注意盲視的實驗，加了聲音就不準了。
+var _fx={hp:null,team:null,end:null,try:null};
+function hostFx(H){var g=H.g,F=window.FEEL,o={hurt:false};
+ if(_fx.try!==g.try){_fx={hp:g.hp,team:g.team,end:null,try:g.try}}
+ if(H.ph==='play'){if(_fx.hp!=null&&g.hp<_fx.hp){o.hurt=true;F&&F.play('hit')}if(_fx.team!=null&&g.team<_fx.team)F&&F.play('no');_fx.hp=g.hp;_fx.team=g.team}
+ if(H.ph==='end'&&_fx.end!==g.end){_fx.end=g.end;F&&F.play(g.end==='win'?'win':'lose')}
+ return o}
 function chips(a){return a&&a.length?'<span class="wseats">'+a.map(function(x){return '<i>'+x+'</i>'}).join('')+'</span>':'<span class="none">沒有人</span>'}
 function allWho(res){var o={};(res||[]).forEach(function(r){(r.who||[]).forEach(function(x){o[x]=1})});return Object.keys(o).map(Number).sort(function(a,b){return a-b})}
 function hpBar(v,max,c){return '<div class="hp"><i style="width:'+Math.max(0,v/max*100)+'%;background:'+c+'"></i></div>'}
@@ -68,11 +83,11 @@ ROOM.start({
  bar:function(H){if(H.ph==='ready')return '<button class="btn" data-act="go">開打！</button>';
   if(H.ph==='end')return '<button class="btn" data-act="again">再挑戰一次（先討論 30 秒）</button><button class="btn te" data-act="sum">看結論</button>';return ''},
  hostView:function(H){var g=H.g,N=players(H),h='';
-  if(H.ph==='ready')h+='<div class="card dark"><p class="huge">全班一起打大魔王</p><p class="stat">狂點「攻擊！」，把血打到 0！</p></div>'+bossSVG(1,false);
-  else if(H.ph==='play'){var e=(Date.now()-g.t0)/1000;
-   h+='<div class="grid2"><div>'+bossSVG(g.hp/g.max,false)+'</div><div class="card"><h2>大魔王的血</h2>'+hpBar(g.hp,g.max,'#B8482A')+'<p class="stat">'+g.hp+' / '+g.max+'</p><h2>隊伍的心</h2><p class="huge" style="color:#D95D39">'+ICON('heart').repeat(Math.max(0,g.team))+'<span style="color:#E3DED7">'+ICON('heart').repeat(3-Math.max(0,g.team))+'</span></p>'+
+  if(H.ph==='ready')h+='<div class="sndrow">'+(window.FEEL?FEEL.toggle():'')+'</div><div class="card dark"><p class="huge">全班一起打大魔王</p><p class="stat">狂點「攻擊！」，把血打到 0！</p></div>'+bossSVG(1,false);
+  else if(H.ph==='play'){var e=(Date.now()-g.t0)/1000,fx=hostFx(H);
+   h+='<div class="grid2"><div>'+bossSVG(g.hp/g.max,false).replace('class="boss"','class="boss'+(fx.hurt?' hurt':'')+'"')+'</div><div class="card"><h2>大魔王的血</h2>'+hpBar(g.hp,g.max,'#B8482A')+'<p class="stat">'+g.hp+' / '+g.max+'</p><h2>隊伍的心</h2><p class="huge" style="color:#D95D39">'+ICON('heart').repeat(Math.max(0,g.team))+'<span style="color:#E3DED7">'+ICON('heart').repeat(3-Math.max(0,g.team))+'</span></p>'+
     (g.res.length&&!g.res[g.res.length-1].ok&&e<SIG[g.res.length-1]+WIN+3?'<p class="stat" style="color:#D95D39">有隊友倒下了！隊伍少一顆心！</p>':'')+'<p class="lead">已經打了 '+Math.floor(e)+' 秒</p></div></div>'}
-  else if(H.ph==='end'){var w=g.end==='win';
+  else if(H.ph==='end'){var w=g.end==='win';hostFx(H);
    h+='<div class="card '+(w?'cool':'warm')+'"><p class="huge" style="color:'+(w?'#2A6F68':'#D95D39')+'">'+(w?'打贏了！':g.end==='wipe'?'全隊倒下了……':'時間到，沒打完')+'</p><p class="stat">魔王還剩 '+g.hp+' / '+g.max+' 滴血。</p></div>'+
     '<div class="card"><h2>其實，平板右上角出現過「隊友求救」的小按鈕</h2><table><tr><th></th><th>出現的時間</th><th>按到的人</th><th>按了的座號</th><th>需要</th><th>結果</th></tr>'+
     (g.res.length?g.res.map(function(r){return '<tr><td>第 '+(r.k+1)+' 次求救</td><td>第 '+SIG[r.k]+' 秒，出現 '+WIN+' 秒</td><td><b>'+r.c+' 人</b></td><td>'+chips(r.who)+'</td><td>'+need(N)+' 人</td><td><b style="color:'+(r.ok?'#2A6F68':'#D95D39')+'">'+(r.ok?'救到了':'沒救到，少一顆心')+'</b></td></tr>'}).join(''):'<tr><td colspan="6">求救還沒出現，魔王就被打倒了。</td></tr>')+'</table>'+(g.res.length?'<p class="stat">這一場有按到求救的座號：'+chips(allWho(g.res))+'</p>':'')+'</div>'}
@@ -80,7 +95,7 @@ ROOM.start({
     '<div class="card dark"><p style="font-size:26px">求救按鈕一直在畫面右上角，可是大家專心狂點「攻擊」，眼睛盯著中間的大按鈕，就沒有「看見」它。這就是<b style="color:#F2A65A">不注意盲視</b>。</p><p style="font-size:26px">打遊戲時專心打王，沒看到小地圖和隊友的訊號；專心滑手機，沒聽到媽媽在叫你，都是一樣的事。知道了以後，可以分工：有人專心打，有人負責看。</p></div>'}
   return h},
  studentView:function(ST,me,api){var g=ST.g||{},h='';window._bs={ph:ST.ph,sig:g.sig,t0:g.t0};window._api=api;
-  if(ST.ph==='ready')h+='<h1>準備打王！</h1><p class="lead">等老師說開打，就狂點「攻擊！」</p>';
+  if(ST.ph==='ready')h+='<h1>準備打王！</h1><p class="lead">等老師說開打，就狂點「攻擊！」</p><div class="sndrow">'+(window.FEEL?FEEL.toggle():'')+'</div>';
   else if(ST.ph==='play'){var done=(window._sosDone||{})[g.t0+'_'+g.sig];
    h+=(g.sig>=0&&!done?'<button class="sos" data-sos="'+g.sig+'">隊友求救：按這裡</button>':'')+
     '<p class="lead">大魔王的血</p>'+hpBar(g.hp,g.max,'#B8482A')+'<p class="lead">隊伍的心：<b style="color:#D95D39;font-size:30px">'+ICON('heart').repeat(Math.max(0,g.team))+'</b></p><button class="atk" data-hit="1">攻擊！</button><p class="lead" style="text-align:center">我打了 <b id="myhits">'+(window._hits||0)+'</b> 下</p>'}
@@ -94,7 +109,8 @@ ROOM.start({
  function send(o){if(window._api)window._api.send(o)}
  document.addEventListener('pointerdown',function(e){var b=window._bs||{};if(b.ph!=='play')return;
   var s=e.target.closest('[data-sos]');if(s){var k=+s.getAttribute('data-sos');window._sosDone[b.t0+'_'+k]=1;send({t:'sos',k:k});s.remove();return}
-  if(e.target.closest('[data-hit]')){if(window._t0!==b.t0){window._t0=b.t0;window._hits=0}buf++;window._hits++;var m=document.getElementById('myhits');if(m)m.textContent=window._hits}});
+  if(e.target.closest('[data-hit]')){if(window._t0!==b.t0){window._t0=b.t0;window._hits=0}buf++;window._hits++;var m=document.getElementById('myhits');if(m)m.textContent=window._hits;
+   if(window.FEEL){FEEL.play('hit');FEEL.buzz(8);FEEL.pop(e.clientX+(Math.random()*40-20),e.clientY-20,window._hits%10===0?'連擊 '+window._hits+'！':'-1',window._hits%10===0?'#1E242B':'#FFFFFF')}}});
  setInterval(function(){if(buf>0){var n=Math.min(15,buf);buf-=n;send({t:'hit',n:n})}},800);
 })();
 </script>
