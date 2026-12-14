@@ -6,7 +6,7 @@
 (function(){
 var IDLE=15*60*1000,LS;
 try{LS=window.localStorage;LS.getItem('x')}catch(e){return}
-var KEEP=/^(hd-cid|hd-room|hd-touch|hd-epoch|hdboard-v1)$/;
+var KEEP=/^(hd-cid|hd-room|hd-touch|hd-epoch|hdboard-v1|hd-sound)$/;
 function keys(){var a=[];for(var i=0;i<LS.length;i++){var k=LS.key(i);if(k&&!KEEP.test(k))a.push(k)}return a}
 function wipe(){keys().forEach(function(k){LS.removeItem(k)});LS.removeItem('hd-touch')}
 var touch=+LS.getItem('hd-touch')||0;

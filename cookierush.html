@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <script src="live.js"></script>
 <script src="room.js"></script>
+<script src="feel.js"></script>
 <style>
 .jar{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
 .rate{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
@@ -36,19 +37,23 @@ ROOM.start({
   if(d.t==='grab'&&H.ph==='grab'&&(g.stage==='A'||g.open)&&!g.took[g.stage+seat]&&g.jar>0){g.jar--;g.took[g.stage+seat]=1;g.order.push(seat);return true}
   if(d.t==='rate'&&H.ph==='grab'){g.rate[g.stage][seat]=Math.max(0,Math.min(5,+d.v||0));return true}},
  tick:function(H){var g=H.g;if(H.ph==='grab'&&g.stage==='B'&&g.open&&g.deadline&&Date.now()>=g.deadline){g.open=false;g.deadline=0;return true}},
- tickText:function(H){var g=H.g;return g.stage==='B'&&g.open?'還剩 '+Math.max(0,Math.ceil((g.deadline-Date.now())/1000))+' 秒':''},
+ tickText:function(H){var g=H.g;if(!(g.stage==='B'&&g.open))return '';var sec=Math.max(0,Math.ceil((g.deadline-Date.now())/1000));
+  // 大螢幕倒數：每過一秒「滴」一聲，越到最後越急；這正是「害怕錯過」的感覺
+  if(window.FEEL&&sec!==window._ckSec){window._ckSec=sec;FEEL.play('tick');if(sec<=3)setTimeout(function(){FEEL.play('tick')},180)}
+  return '還剩 '+sec+' 秒'},
  act:{
   toB:function(H){var g=H.g,N=players(H);g.stage='B';g.jar=Math.max(2,Math.round(N/6));g.total=g.jar;g.open=false;g.deadline=0;H.ph='grab'},
-  openB:function(H){var g=H.g;if(g.stage!=='B'||g.open)return false;g.open=true;g.deadline=Date.now()+SEC_B*1000},
+  openB:function(H){var g=H.g;if(g.stage!=='B'||g.open)return false;g.open=true;g.deadline=Date.now()+SEC_B*1000;if(window.FEEL)FEEL.play('whoosh')},
   sum:function(H){H.ph='sum'}
  },
  bar:function(H){var g=H.g;if(H.ph!=='grab')return '';if(g.stage==='A')return '<button class="btn te" data-act="toB">第 2 次：換一個罐子</button>';
   return (g.open||g.jar===0?'':'<button class="btn" data-act="openB">開搶！（'+SEC_B+' 秒）</button>')+'<button class="btn te" data-act="sum">比一比兩次的評分</button>'},
  hostView:function(H){var g=H.g,N=players(H),h='',r=g.rate[g.stage]||{};
+  if(window.FEEL&&g.stage==='B'&&g.total&&g.jar===0&&window._ckOut!==g.total){window._ckOut=g.total;FEEL.play('buzzer')}
   if(H.ph==='grab'){var B=g.stage==='B';
    h+='<div class="card dark"><p class="stat">'+(B?'第 2 次：這個罐子<span style="color:#F2A65A">只剩 '+g.total+' 塊</span>！':'第 1 次：一大罐雞蛋糕，想拿就拿')+'</p><p>'+(B?(g.open?'開搶了！':'老師按「開搶」才可以拿。'):'每個人最多拿 1 塊。')+' <span id="hdtick" style="color:#F2A65A;font-weight:900"></span></p></div>'+
     '<div class="cmp"><div class="card">'+jarSVG(g.jar,g.total)+'<p class="stat" style="text-align:center;color:'+(B?'#D95D39':'#2A6F68')+'">罐子裡還有 '+g.jar+' 塊</p></div>'+
-    '<div class="card"><p class="stat">已經評分：'+Object.keys(r).length+' / '+N+' 人</p><p class="lead">大家覺得一塊值幾張園遊券，最後一起公布。</p>'+(B&&g.jar===0?'<p class="stat" style="color:#D95D39">搶光了！</p>':'')+'</div></div>'}
+    '<div class="card">'+(window.FEEL?'<div>'+FEEL.toggle()+'</div>':'')+'<p class="stat">已經評分：'+Object.keys(r).length+' / '+N+' 人</p><p class="lead">大家覺得一塊值幾張園遊券，最後一起公布。</p>'+(B&&g.jar===0?'<p class="stat" style="color:#D95D39">搶光了！</p>':'')+'</div></div>'}
   else{h+='<div class="card"><h2>同一種雞蛋糕，兩次的評分比一比</h2><table><tr><th></th><th>一塊平均值幾張園遊券</th><th>覺得值 3 張以上的人</th><th>評分人數</th></tr>'+
     '<tr><td>第 1 次：一大罐</td><td><b>'+avg(g.rate.A)+' 張</b></td><td>'+hi(g.rate.A)+'</td><td>'+Object.keys(g.rate.A).length+'</td></tr>'+
     '<tr><td>第 2 次：只剩幾塊</td><td><b style="color:#D95D39">'+avg(g.rate.B)+' 張</b></td><td>'+hi(g.rate.B)+'</td><td>'+Object.keys(g.rate.B).length+'</td></tr></table></div>'+
@@ -65,7 +70,12 @@ ROOM.start({
    h+='</div><p class="lead">'+(mr==null?'還沒評分。':'你選了 '+mr+' 張，可以再改。')+'</p>'}
   else h+='<h1>比一比</h1><p class="lead">請看大螢幕：兩次的評分一樣嗎？</p>';
   return h},
- sact:{grab:function(ST,me,api){api.send({t:'grab'})},rate:function(ST,me,api,v){api.send({t:'rate',v:+v})}}
+ sact:{grab:function(ST,me,api){api.send({t:'grab'});if(window.FEEL){FEEL.play('coin');FEEL.buzz(20)}},rate:function(ST,me,api,v){api.send({t:'rate',v:+v});if(window.FEEL)FEEL.play('tap')}},
+ // 學生的手感：自己拿到一塊、或眼看著被搶光，都有聲音
+ onState:function(old,nw,api){var F=window.FEEL;if(!F)return;var me=null;try{me=JSON.parse(localStorage.getItem('hdr-cake-me')||'{}').seat}catch(e){}
+  var og=old.g||{},ng=nw.g||{};if(!me)return;
+  if(ng.stage===og.stage&&ng.jar===0&&og.jar>0&&!(ng.took||{})[ng.stage+me])F.play('buzzer');
+  else if(ng.took&&ng.took[ng.stage+me]&&!(og.took||{})[og.stage+me]&&og.stage===ng.stage)F.play('ok')}
 });
 </script>
 </body>
