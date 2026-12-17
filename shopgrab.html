@@ -90,7 +90,7 @@ ROOM.start({
   else if(ST.ph==='play'){var m=window._lt||(window._lt={});if(!m[g.t0])m[g.t0]=Date.now();var left=Math.max(0,Math.ceil(DUR-(Date.now()-m[g.t0])/1000)),c=L.c,rest=START-cost(c);
    h+='<div class="hud"><span>鑽石 <b>'+rest+'</b></span><span>戰力 <b>'+shown(c)+'</b></span><span>剩 <b id="sgleft">'+left+'</b> 秒</span></div><div class="shop">'+
     ITEMS.map(function(x){var on=c.indexOf(x.id)>=0,can=on||rest>=x.price;return '<button class="it'+(x.hot?' hot':'')+(on?' on':'')+'" data-act="buy" data-arg="'+x.id+'" '+(can?'':'style="opacity:.45"')+'>'+(x.hot?'<span class="tag">'+x.hot+'</span>':'')+
-     '<span class="nm">'+x.nm+'</span><span class="pw">戰力 '+(x.pwText||'+'+x.pw)+'</span><span class="pr">'+(x.old?'<s>'+x.old+'</s>':'')+x.price+' 鑽</span>'+(on?'<span style="font-weight:900;color:#2A6F68">已購買（再按一次退掉）</span>':'')+(x.fine?'<span class="fine">'+x.fine+'</span>':'')+'</button>'}).join('')+'</div>'}
+     '<span class="nm">'+x.nm+'</span><span class="pw">戰力 '+(x.pwText||'+'+x.pw)+'</span><span class="pr">'+(x.old?'<s>'+x.old+'</s>':'')+x.price+' 鑽</span>'+(on?'<span style="font-weight:900;color:#2A6F68">已購買<br><span style="font-weight:700;font-size:15px">再按一次退掉</span></span>':'')+(x.fine?'<span class="fine">'+x.fine+'</span>':'')+'</button>'}).join('')+'</div>'}
   else if(ST.ph==='rank1')h+='<h1>時間到！</h1><div class="card"><p class="stat">你的戰力：'+shown(L.c)+'</p></div><p class="lead">看大螢幕的排行榜。</p>';
   else{var c2=L.c,bad=c2.filter(function(i){return BY[i].why});
    h+='<h1>把小字算進去以後</h1><div class="card '+(bad.length?'warm':'cool')+'"><p class="stat">商城寫的戰力：'+shown(c2)+'<br>真正的戰力：<span style="color:'+(bad.length?'#D95D39':'#2A6F68')+'">'+real(c2)+'</span></p></div>'+

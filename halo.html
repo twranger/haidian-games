@@ -26,6 +26,7 @@
 .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.one .dim{border:0;padding:0}
 .rv h2{font-size:clamp(30px,3vw,40px)}.rv .facts div{font-size:24px}.dim .lb{font-size:26px}.row{font-size:22px;grid-template-columns:90px 1fr 70px}.row .bw{height:40px}.row .v{font-size:30px}.real{font-size:24px}
 .car{margin-top:16px;border-top:2px solid #D5D2C6;padding-top:14px}.car .face{float:right;width:190px;height:190px;object-fit:cover;border-radius:12px;margin:0 0 10px 16px}.car h3{font-size:24px;margin:0 0 4px}.car .per{font-size:17px;color:#56605C;margin:0 0 10px}.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stg div{background:#F6F5F0;border-radius:10px;padding:8px 10px}.stg span{display:block;font-size:16px;color:#56605C}.stg b{font-size:28px}.car ul{font-size:21px;margin:12px 0 8px;padding-left:1.2em;line-height:1.5}.car a{font-size:19px;color:#205E86}
+ul.seen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}ul.seen li{display:grid;grid-template-columns:5.2em 1fr;gap:12px;align-items:baseline;font-size:clamp(19px,2.6vw,23px);border-top:2px solid var(--ln);padding-top:10px}ul.seen li:first-child{border-top:0;padding-top:0}ul.seen b{font-weight:900}
 @media(max-width:900px){.one{grid-template-columns:1fr}}
 .rv .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rv .facts div{border-radius:14px;padding:8px 12px;font-size:20px;font-weight:700}
@@ -100,7 +101,7 @@ ROOM.start({
      '<button class="btn" data-act="next" '+(L.v[i][0]&&L.v[i][1]?'':'disabled')+'>'+(i<3?'下一位球員':'看我的答案')+'</button>'}
    else h+='<h1>4 位都猜好了</h1><p class="lead">'+P.map(function(p,j){return '球員 '+LET[j]+'：'+p.q.map(function(q,x){return q[0]+' '+L.v[j][x]}).join('、')}).join('<br>')+'</p><button class="btn" data-act="send">送出</button><button class="btn gh" data-act="back">回去改最後一位</button>';
    return h}
-  if(ST.ph==='reveal')return '<h1>看大螢幕！</h1><div class="card"><p class="lead">你看到的是：'+[0,1,2,3].map(function(j){return '球員 '+LET[j]+'「'+shown(g,me,j)[1]+'」'}).join('；')+'。<br>有一半的同學，看到的是同一位球員的另一個數字。</p></div>';
+  if(ST.ph==='reveal')return '<h1>看大螢幕！</h1><div class="card"><p class="lead">你看到的數字</p><ul class="seen">'+[0,1,2,3].map(function(j){return '<li><b>球員 '+LET[j]+'</b><span>'+shown(g,me,j)[1]+'</span></li>'}).join('')+'</ul></div><div class="card cool"><p class="lead">有一半的同學，看到的是同一位球員的<b>另一個數字</b>。</p></div>';
   return '<h1>等老師開始</h1><p class="lead">等一下要猜 4 位職棒球員的能力。</p>'},
  sact:{
   r:function(ST,me,api,arg){if(ST.ph!=='play')return;var k='h'+ST.g.t0,L=api.local[k]||{v:[[0,0],[0,0],[0,0],[0,0]],i:0};if(L.sent||L.i>3)return;var a=String(arg).split(',');L.v[L.i][+a[0]]=+a[1];var o={};o[k]=L;api.local=o;api.save()},

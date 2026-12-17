@@ -26,7 +26,7 @@
 .stk{display:flex;height:64px;border-radius:12px;overflow:hidden;font-weight:900;font-size:20px;color:#fff}
 .stk span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
 .lg{display:flex;flex-wrap:wrap;gap:14px;font-size:20px;font-weight:700}.lg i{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:6px;vertical-align:-3px}
-</style>
+ul.rv{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:21px}ul.rv li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #E3DED7;padding:4px 0}ul.rv b{white-space:nowrap}</style>
 </head>
 <body>
 <script>
@@ -72,7 +72,7 @@ ROOM.start({
    if(!L.sent)h+='<h1>突發狀況！</h1><p class="lead">你剛剛沒有送出，這一關看大螢幕就好。</p>';
    else if(L.fs)h+='<h1>送出了！</h1><p class="lead">看大螢幕。</p>';
    else h+='<h1>突發狀況！</h1><div class="src">你的腳踏車壞了，修理要 <b>400 元</b>。從你剛剛分好的抽屜裡拿出 400 元。</div><p class="left">還要拿：<span style="color:#D95D39">'+(FIX-sum(f))+'</span> 元</p>'+drawerUI(L,'f',FIX,a)+'<button class="btn" data-act="fsend" '+(sum(f)===FIX?'':'disabled')+'>拿好了，送出</button>'}
-  else if(ST.ph==='reveal'||ST.ph==='end')h+='<h1>看大螢幕！</h1><div class="card"><p class="lead">你的 1,000 元是「'+SRC[G].t+'」。你放了 '+D.map(function(d){return d[1].replace(/（.*）/,'')+' '+(a[d[0]]||0)}).join('、')+'。</p></div>';
+  else if(ST.ph==='reveal'||ST.ph==='end')h+='<h1>看大螢幕！</h1><div class="card"><p class="lead">你的 1,000 元是「'+SRC[G].t+'」</p><ul class="rv">'+D.map(function(d){return '<li><span>'+d[1].replace(/（.*）/,'')+'</span><b>'+(a[d[0]]||0)+' 元</b></li>'}).join('')+'</ul></div>';
   else h+='<h1>等老師開始</h1><p class="lead">等一下你會拿到 1,000 元。</p>';
   return h},
  sact:(function(){function upd(ST,api,f){var k='d'+(ST.g||{}).t0,L=api.local[k]||{};f(L);var o={};o[k]=L;api.local=o;api.save()}

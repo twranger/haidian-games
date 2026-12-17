@@ -55,7 +55,8 @@ var SL=[
  {q:'回到家，發生什麼事？',o:['阿母說：「你已經離家三天了。」','阿母說：「你怎麼這麼晚才回來？」','阿母已經煮好晚餐等他。']}];
 var ORIG=[0,0,0,0,0,0,0];
 function ph(v,k,mark){var x=v[k];if(x==null||x===GONE)return '<i>……</i>';var t=SL[k].o[x];return mark?'<b>'+t+'</b>':t}
-function story(v,mark){return '很久以前，臺江內海邊的小村子裡，少年阿水'+ph(v,0,mark)+'到沙洲上'+ph(v,1,mark)+'。天色突然暗下來，海上飄來'+ph(v,2,mark)+'。接著，遠遠傳來'+ph(v,3,mark)+'，'+ph(v,4,mark)+'慢慢靠了過來。船上的人大喊：「'+ph(v,5,mark)+'！」阿水說：「我阿母還在等我。」他轉頭回到岸邊，再回頭看，船已經不見了。回到家，'+ph(v,6,mark)}
+function story(v,mark){return story0(v,mark).replace(/。(?!」)/g,'。<br>')}
+function story0(v,mark){return '很久以前，臺江內海邊的小村子裡，少年阿水'+ph(v,0,mark)+'到沙洲上'+ph(v,1,mark)+'。天色突然暗下來，海上飄來'+ph(v,2,mark)+'。接著，遠遠傳來'+ph(v,3,mark)+'，'+ph(v,4,mark)+'慢慢靠了過來。船上的人大喊：「'+ph(v,5,mark)+'！」阿水說：「我阿母還在等我。」他轉頭回到岸邊，再回頭看，船已經不見了。回到家，'+ph(v,6,mark)}
 function shortTxt(v,k){var x=v[k];if(x==null||x===GONE)return '（想不起來）';return SL[k].o[x]}
 function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
 function order(seat,k){var r=rnd(seat*31+k*7+3),a=[0,1,2];for(var i=2;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}

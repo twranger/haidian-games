@@ -62,3 +62,16 @@ function boot(){
  if(isTeacher)teacherUI();else if(!isHost)listen()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0)});else boot();
 })();
+/* 2026-12-17 老師：小遊戲的文字要自適應、一目了然。
+   清單裡的頁面會載入 hd-break.js：中文只在詞和詞之間換行、數字和單位不拆開，最後一行不會只剩一兩個字。
+   哪一節的簡報「產生」時，就把那一節的遊戲加進清單、並逐頁檢查（規則見 DESIGN.md「文字排版」）。 */
+(function(){
+var BREAK=/^(halo|draftteam|label|label-quest|rewrite|notice|board|passball|mathbreak|slowchange|bossraid|notifyquiz|shopgrab|analysislive|splitlive|tellchain|wordrecall|witness|knewit|fivestar|anchorwheel|walk100|coinfair|lostticket|moneydrawer|fairdesign|pctrace)\.html$/;
+var page=(location.pathname.split('/').pop()||'');
+if(!BREAK.test(page))return;
+var st=document.createElement('style');
+st.textContent='p,li,h1,h2,h3,td,th,.lead,.stat,.btn{text-wrap-style:pretty}h1,h2{text-wrap-style:balance}';
+(document.head||document.documentElement).appendChild(st);
+function go(){var s=document.createElement('script');s.src='hd-break.js?v=1';s.onload=function(){if(window.HDBreak)HDBreak.watch(document.body)};document.head.appendChild(s)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();

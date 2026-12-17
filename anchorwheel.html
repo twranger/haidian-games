@@ -36,7 +36,7 @@
 .cd{font-size:clamp(40px,9vw,64px);font-weight:900;color:#D95D39;text-align:center}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .rk .no{width:40px;text-align:right;color:#94A3B8}.rk .who{width:90px}
-</style>
+ul.rv{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:clamp(19px,2.6vw,23px);color:var(--mu)}ul.rv b{color:var(--ink)}</style>
 </head>
 <body>
 <script>
@@ -88,7 +88,11 @@ ROOM.start({
    else if(Date.now()-L.ms<SEE)h+='<h2>5 秒心算：估估看，大約多少？</h2><p class="expr">'+expr(gr)+'</p><p class="cd">'+Math.ceil((SEE-(Date.now()-L.ms))/1000)+'</p>';
    else if(L.m==null)h+='<h2>時間到！</h2><p class="q">剛剛的算式，答案大約是多少？</p><div class="g4">'+MUL.map(function(v){return '<button class="btn gh" data-act="m" data-arg="'+v+'">'+money(v)+'</button>'}).join('')+'</div>';
    else h+='<h1>都答好了</h1><div class="card"><p class="lead">第 1 題：'+L.e+'%　第 2 題：'+money(L.p)+' 元　第 3 題：'+money(L.m)+'</p></div><button class="btn" data-act="send">送出</button>'}
-  else if(ST.ph==='reveal')h+='<h1>看大螢幕！</h1><div class="card"><p class="lead">你的輪盤停在 <b>'+w+'</b>，你估 '+(L.e!=null?L.e+'%':'—')+'。真正的答案大約 28%。</p><p class="lead">你看到的收納盒「原價」是 '+money(oldPrice(gr))+' 元，你覺得值 '+(L.p!=null?money(L.p)+' 元':'—')+'。</p><p class="lead">你看到的算式是 '+expr(gr)+'，你估 '+(L.m!=null?money(L.m):'—')+'。正確答案 40,320。</p></div>';
+  else if(ST.ph==='reveal')h+='<h1>看大螢幕！</h1>'+[
+   ['第 1 題：非洲國家占聯合國幾 %','你的輪盤停在 <b>'+w+'</b>','你估 <b>'+(L.e!=null?L.e+'%':'—')+'</b>','答案大約 <b>28%</b>'],
+   ['第 2 題：收納盒值多少','你看到「原價」<b>'+money(oldPrice(gr))+' 元</b>','你覺得值 <b>'+(L.p!=null?money(L.p)+' 元':'—')+'</b>',''],
+   ['第 3 題：5 秒心算','你看到 '+expr(gr),'你估 <b>'+(L.m!=null?money(L.m):'—')+'</b>','答案 <b>40,320</b>']
+  ].map(function(r){return '<div class="card"><p style="font-weight:900;font-size:20px">'+r[0]+'</p><ul class="rv">'+r.slice(1).filter(Boolean).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
   else h+='<h1>等老師開始</h1><p class="lead">等一下要轉幸運輪盤。</p>';
   return h},
  sact:(function(){function upd(ST,api,f){var k='a'+(ST.g||{}).t0,L=api.local[k]||{};f(L);var o={};o[k]=L;api.local=o;api.save()}

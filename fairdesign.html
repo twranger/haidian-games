@@ -35,7 +35,7 @@
 .rk i{font-style:normal;color:#64748B;width:76px}.rk span{margin-left:auto;color:#B67A12}
 .cmp{display:grid;grid-template-columns:3fr 2fr;gap:16px}
 @media (max-width:900px){.cmp{grid-template-columns:1fr}.pc .r{grid-template-columns:1fr 1fr 60px}}
-</style>
+ul.fair{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}ul.fair li{display:grid;grid-template-columns:6.5em 1fr;gap:12px;font-size:26px;border-top:2px solid #F3D9CF;padding-top:8px}ul.fair li:first-child{border-top:0;padding-top:0}</style>
 </head>
 <body>
 <script>
@@ -80,7 +80,7 @@ ROOM.start({
   else if(H.ph==='reveal'){var R=Object.keys(H.seats).map(Number).map(function(s){return [s,total(g,s)]}).sort(function(a,b){return b[1]-a[1]||a[0]-b[0]});
    h+='<div class="card"><h2>任務 '+(m+1)+'：每一列，全班改對的比例（'+ks.length+' 人）</h2><div class="pc">'+M[m].rows.map(function(r){var ok=ks.filter(function(s){return rowOK(r,S[s].d)}).length,p=ks.length?Math.round(ok/ks.length*100):0;
      return '<div class="r'+(p<60?' low':'')+'"><span>'+r.n+(r.m?'（要比的做法）':'')+'</span><div class="bw"><i style="width:'+p+'%"></i></div><span>'+p+'%</span></div>'}).join('')+'</div></div>'+
-    '<div class="cmp"><div class="card warm"><h2>公平的設計長這樣</h2><p class="stat">'+M[m].rows.map(function(r){return '<b>'+r.n+'</b>：'+(r.one?r.v[r.ok]:r.m?'A、B 兩組不一樣（這就是要比的）':'兩組一樣')}).join('<br>')+'</p></div>'+
+    '<div class="cmp"><div class="card warm"><h2>公平的設計長這樣</h2><ul class="fair">'+M[m].rows.map(function(r){return '<li><b>'+r.n+'</b><span>'+(r.one?r.v[r.ok]:r.m?'A、B 兩組不一樣（這就是要比的）':'兩組一樣')+'</span></li>'}).join('')+'</ul></div>'+
     '<div class="card"><h2>排行榜</h2><div class="rk">'+R.slice(0,5).map(function(r,i){return '<div><i>第 '+(i+1)+' 名</i>'+r[0]+' 號<span>'+r[1]+' 分</span></div>'}).join('')+'</div></div></div>'}
   else{var R2=Object.keys(H.seats).map(Number).map(function(s){return [s,total(g,s)]}).sort(function(a,b){return b[1]-a[1]||a[0]-b[0]});
    h+='<div class="card dark"><p class="huge">公平實驗設計師：'+(R2[0]?R2[0][0]+' 號':'—')+'</p></div><div class="card"><h2>總排行榜</h2><div class="rk">'+R2.slice(0,8).map(function(r,i){return '<div><i>第 '+(i+1)+' 名</i>'+r[0]+' 號<span>'+r[1]+' 分</span></div>'}).join('')+'</div></div>'}

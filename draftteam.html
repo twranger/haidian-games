@@ -16,7 +16,7 @@
 .pc{border:3px solid #E3DED7;background:#fff;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .pc.star{border-color:#F2A65A;background:linear-gradient(160deg,#FFF7E6,#FFE9C7)}
 .pc .nm{font-size:22px;font-weight:900}.pc .hd{font-size:17px;font-weight:900;color:#D95D39;line-height:1.3}
-.pc .fine{font-size:11px;line-height:1.35;color:#A0A6AD}
+.pc .fine{font-size:13px;line-height:1.4;color:#6B6F76;display:flex;flex-direction:column}.pc .fine i{font-style:normal}ul.fn{margin:4px 0 0;padding-left:1.2em;font-size:19px;color:var(--mu)}
 .task{border:3px solid #E3DED7;background:#fff;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .task b{font-size:22px}
 .pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -50,6 +50,7 @@ function lt(g){var m=window._lt||(window._lt={});if(!m[g.t0])m[g.t0]=Date.now();
 function rankList(g){var P=g.pk||{};return Object.keys(P).map(function(k){return {s:+k,v:score(P[k])}}).sort(function(a,b){return b.v-a.v||a.s-b.s})}
 function rankHTML(list){return '<div class="rank">'+list.slice(0,8).map(function(x,i){return '<div class="rk"><span class="no">'+(i+1)+'</span><span class="who">'+x.s+' 號</span><div class="barw"><i style="width:'+Math.max(2,x.v/30*100)+'%"></i></div><span style="width:90px">'+x.v+' 分</span></div>'}).join('')+'</div>'}
 function counts(g,tid){var n={};C.forEach(function(c){n[c.id]=0});Object.keys(g.pk||{}).forEach(function(k){var v=g.pk[k][tid];if(n[v]!=null)n[v]++});return n}
+function fineLines(t){return String(t).split(/[｜|，]/).map(function(x){return x.trim()}).filter(Boolean)}
 ROOM.start({
  key:'draftteam',title:'夢幻隊伍選秀',kick:'第 2 節・月暈效應　全班連線',studentUrl:'draftteam.html',
  rules:'<p>園遊會快到了！班上有三件事要找人負責：<b>算帳、畫海報、大隊接力最後一棒</b>。</p><p>有 5 位同學可以選。請你替每一件事選一個人（同一個人可以負責好幾件事）。</p><p>每件事做得越好，分數越高，三件事滿分 30 分。<b>70 秒內選好，全班比誰的隊伍最強！</b></p>',
@@ -64,7 +65,7 @@ ROOM.start({
  bar:function(H){if(H.ph==='ready')return '<button class="btn" data-act="go">開始選秀！（70 秒）</button>';if(H.ph==='play')return '<button class="btn gh" data-act="pop">大家都選好了，提早結束</button>';
   if(H.ph==='pop')return '<button class="btn" data-act="real">園遊會當天……看看他們真正的表現</button>';if(H.ph==='real')return '<button class="btn te" data-act="sum">為什麼會選錯人？</button>';return ''},
  hostView:function(H){var g=H.g,N=players(H),h='',P=g.pk||{},ks=Object.keys(P);
-  function cards(showS){return '<div class="g3" style="grid-template-columns:repeat(5,1fr)">'+C.map(function(c){return '<div class="pc'+(c.star?' star':'')+'"><span class="nm">'+c.nm+'</span><span class="hd">'+(c.hd||'&nbsp;')+'</span>'+(showS?'<span style="font-size:17px;line-height:1.5">'+c.fine.split('｜').join('<br>')+'</span>':'')+'</div>'}).join('')+'</div>'}
+  function cards(showS){return '<div class="g3" style="grid-template-columns:repeat(5,1fr)">'+C.map(function(c){return '<div class="pc'+(c.star?' star':'')+'"><span class="nm">'+c.nm+'</span><span class="hd">'+(c.hd||'&nbsp;')+'</span>'+(showS?'<span style="font-size:17px;line-height:1.5">'+fineLines(c.fine).join('<br>')+'</span>':'')+'</div>'}).join('')+'</div>'}
   if(H.ph==='ready')h+='<div class="card dark"><p class="huge">夢幻隊伍選秀</p><p class="stat">算帳、畫海報、接力最後一棒，各選一個人！</p></div>'+cards(false);
   else if(H.ph==='play')h+='<div class="card dark"><p class="stat">選秀中　<span id="hdtick" style="color:#F2A65A"></span>　已經選好：'+ks.filter(function(k){return Object.keys(P[k]).length===3}).length+' / '+N+' 人</p></div>'+cards(false)+'<div class="card"><p class="lead">每個人的詳細資料在平板上。三件事滿分 30 分。</p></div>';
   else if(H.ph==='pop'){h+='<div class="card dark"><p class="huge">時間到！</p><p class="stat">先看人氣：每一件事，最多人選誰？</p></div><div class="g3">'+T.map(function(t){var n=counts(g,t.id),mx=1,top='';C.forEach(function(c){if(n[c.id]>mx)mx=n[c.id]});C.forEach(function(c){if(!top&&n[c.id]===mx&&n[c.id]>0)top=c.id});
@@ -81,12 +82,12 @@ ROOM.start({
  studentView:function(ST,me,api){var g=ST.g||{},k='p'+g.t0,p=api.local[k]||{},h='';
   if(ST.ph==='ready')h+='<h1>準備選秀！</h1><p class="lead">等老師按開始。替算帳、畫海報、接力最後一棒各選一個人。</p>';
   else if(ST.ph==='play'){var left=Math.max(0,Math.ceil(DUR-(Date.now()-lt(g))/1000));
-   h+='<div class="hud"><span>已經選 <b>'+Object.keys(p).length+'</b> / 3 件事</span><span>剩 <b id="dtleft">'+left+'</b> 秒</span></div><div class="ppl">'+C.map(function(c){return '<div class="pc'+(c.star?' star':'')+'"><span class="nm">'+c.nm+'</span>'+(c.hd?'<span class="hd">'+c.hd+'</span>':'')+'<span class="fine">'+c.fine+'</span></div>'}).join('')+'</div>';
+   h+='<div class="hud"><span>已經選 <b>'+Object.keys(p).length+'</b> / 3 件事</span><span>剩 <b id="dtleft">'+left+'</b> 秒</span></div><div class="ppl">'+C.map(function(c){return '<div class="pc'+(c.star?' star':'')+'"><span class="nm">'+c.nm+'</span>'+(c.hd?'<span class="hd">'+c.hd+'</span>':'')+'<span class="fine">'+fineLines(c.fine).map(function(x){return '<i>'+x+'</i>'}).join('')+'</span></div>'}).join('')+'</div>';
    T.forEach(function(t){h+='<div class="task"><b>'+t.nm+'<span style="font-size:16px;font-weight:500;color:#475569">　'+t.q+'</span></b><div class="pick">'+C.map(function(c){return '<button class="btn '+(p[t.id]===c.id?'te on':'gh')+'" data-act="pk" data-arg="'+t.id+','+c.id+'">'+c.nm+'</button>'}).join('')+'</div></div>'});
    h+='<p class="lead">'+(Object.keys(p).length===3?'三件事都選好了，時間到以前可以改。':'還有事情沒選人，沒選的那件事是 0 分。')+'</p>'}
   else if(ST.ph==='pop')h+='<h1>時間到！</h1><div class="card"><p>'+T.map(function(t){return t.nm+'：'+(BY[p[t.id]]?BY[p[t.id]].nm:'沒選')}).join('<br>')+'</p></div><p class="lead">看大螢幕。</p>';
   else{h+='<h1>我的隊伍：'+score(p)+' 分（滿分 30）</h1>';T.forEach(function(t){var c=BY[p[t.id]];if(!c){h+='<div class="card warm"><p><b>'+t.nm+'</b>：沒有選人，0 分。</p></div>';return}var v=c.s[t.id],best=C.slice().sort(function(a,b){return b.s[t.id]-a.s[t.id]})[0];
-    h+='<div class="card '+(v>=9?'cool':v<=5?'warm':'')+'"><p style="font-size:22px"><b>'+t.nm+'</b>：你選了'+c.nm+'，<b>'+v+' 分</b>。</p>'+(best.id!==c.id?'<p class="lead">最適合的是'+best.nm+'（'+best.s[t.id]+' 分）。小字寫著：'+best.fine+'</p>':'<p class="lead">選得好！他就是最適合的人。</p>')+'</div>'});h+='<p class="lead">看大螢幕。</p>'}
+    h+='<div class="card '+(v>=9?'cool':v<=5?'warm':'')+'"><p style="font-size:22px"><b>'+t.nm+'</b>：你選了'+c.nm+'，<b>'+v+' 分</b>。</p>'+(best.id!==c.id?'<p class="lead">最適合的是<b>'+best.nm+'</b>（'+best.s[t.id]+' 分）。小字寫著：</p><ul class="fn">'+fineLines(best.fine).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p class="lead">選得好！他就是最適合的人。</p>')+'</div>'});h+='<p class="lead">看大螢幕。</p>'}
   return h},
  sact:{pk:function(ST,me,api,arg){if(ST.ph!=='play')return;var g=ST.g,k='p'+g.t0,p=Object.assign({},api.local[k]||{}),a=arg.split(',');p[a[0]]=a[1];var o={};o[k]=p;api.local=o;api.send({t:'pk',p:p});api.save()}}
 });

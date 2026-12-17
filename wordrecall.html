@@ -23,7 +23,7 @@
 .rk .no{width:44px;text-align:right;color:#94A3B8}.rk .who{width:90px}
 .rk .barw{flex:1;background:#EEE9E1;border-radius:10px;height:32px;overflow:hidden}.rk .barw i{display:block;height:100%;background:#2A6F68;border-radius:10px}
 .cmp{display:grid;grid-template-columns:3fr 2fr;gap:16px}
-</style>
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6em,1fr));gap:6px}.wl span{background:#F3EEE7;border-radius:10px;padding:6px 0;text-align:center;font-size:21px;font-weight:700}</style>
 </head>
 <body>
 <script>
@@ -62,7 +62,7 @@ ROOM.start({
   else if(ST.ph==='pick'){if(L.sent)h+='<h1>送出了！</h1><p class="lead">你點了 '+L.p.length+' 個詞。看大螢幕。</p>';
    else{h+='<h1>點出你記得「出現過」的詞</h1><p class="lead">不用照順序。沒把握就不要點：點到沒出現的詞會扣分。</p><div class="grid">'+ALL.map(function(x){var on=L.p.indexOf(x.w)>=0;return '<button class="btn '+(on?'te on':'gh')+'" data-act="t" data-arg="'+x.w+'">'+x.w+'</button>'}).join('')+'</div><button class="btn" data-act="send">送出（已選 '+L.p.length+' 個）</button>'}}
   else if(ST.ph==='wait')h+='<h1>時間到！</h1><p class="lead">看大螢幕，等老師公布。</p>';
-  else{var mine=(g.sc||{})[me];h+='<h1>看大螢幕！</h1><div class="card"><p class="stat">我的分數：'+(mine!=null?mine:'—')+' 分</p><p class="lead">出現過的 12 個詞：'+W.join('、')+'</p></div>'}
+  else{var mine=(g.sc||{})[me];h+='<h1>看大螢幕！</h1><div class="card"><p class="stat">我的分數：'+(mine!=null?mine:'—')+' 分</p><p class="lead">出現過的 12 個詞</p><div class="wl">'+W.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div></div>'}
   return h},
  sact:{
   t:function(ST,me,api,w){if(ST.ph!=='pick')return;var g=ST.g,k='w'+g.t0,L=api.local[k]||{p:[]};var i=L.p.indexOf(w);if(i>=0)L.p.splice(i,1);else L.p.push(w);var o={};o[k]=L;api.local=o;api.save()},

@@ -6,6 +6,7 @@
 <title>全班統計看板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script src="hd-break.js?v=1" defer onload="HDBreak.watch(document.body)"></script>
 <script src="live.js"></script>
 <style>
 :root{--bg:#FAF7F2;--ink:#1E242B;--co:#D95D39;--te:#2A6F68;--mu:#475569;--ln:#E3DED7;--y:#C99A2E}
@@ -34,6 +35,8 @@ h1{font-size:40px;font-weight:900;margin:0}
 .bar .num{width:150px;font-size:26px;font-weight:900;text-align:right;white-space:nowrap}
 .btn{font:inherit;font-size:18px;font-weight:900;border:3px solid var(--ln);background:#fff;border-radius:12px;padding:6px 14px;cursor:pointer}
 .big{font-size:30px;font-weight:900}
+@media(max-width:700px){.wrap{padding:14px 14px 32px}.q{grid-template-columns:1fr;gap:8px}.q .lab{font-size:21px}.bar .num{width:auto;min-width:3.5em;font-size:21px}.legend{flex-wrap:wrap;gap:6px 16px;font-size:19px}h1{font-size:30px}}
+p,li,h1,h2,.lab{text-wrap-style:pretty}
 </style>
 </head>
 <body>

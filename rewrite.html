@@ -151,13 +151,13 @@ function build(q){
 }
 function pickRow(){
   var q=st.i,r=st.row;app.innerHTML='';
-  app.append(el('p','case','第 '+(q+1)+' 題，共 '+Q.length+' 題　・　第 '+(r+1)+' 步，共 3 步'),head(q),build(q));
+  app.append(el('p','case','<span style="white-space:nowrap">第 '+(q+1)+' 題，共 '+Q.length+' 題</span>　<span style="white-space:nowrap">第 '+(r+1)+' 步，共 3 步</span>'),head(q),build(q));
   app.appendChild(el('h2',null,'第 '+(r+1)+' 步：'+ROW[r]+'選一張你覺得最好的卡片。'));
   var g=el('div','opts');var fb=el('div');fb.style.display='flex';fb.style.flexDirection='column';fb.style.gap='12px';
   function show(k){
     Array.prototype.forEach.call(g.children,function(x){x.classList.toggle('pick',+x.dataset.k===k)});
     fb.innerHTML='';
-    fb.appendChild(el('p','note','<b>這張卡片：</b>'+FB[r][TY[k]]+'<small>想換一張，直接點別張就好。</small>'));
+    fb.appendChild(el('p','note','<b>這張卡片</b>'+String(FB[r][TY[k]]).replace(/^這張卡片/,'')+'<small>想換一張，直接點別張就好。</small>'));
     var nx=btn(r<2?'就用這一張，下一步':'就用這一張，看看三句話','btn',function(){st.pk[q][r]=k;st.cur=null;st.row++;save(st);render();window.scrollTo(0,0)});
     fb.appendChild(nx);
   }
@@ -170,7 +170,7 @@ function pickRow(){
 }
 function result(){
   var q=st.i;app.innerHTML='';
-  app.appendChild(el('p','case','第 '+(q+1)+' 題，共 '+Q.length+' 題　・　三句話選好了！'));
+  app.appendChild(el('p','case','<span style="white-space:nowrap">第 '+(q+1)+' 題，共 '+Q.length+' 題</span>　<span style="white-space:nowrap">三句話選好了！</span>'));
   var c=el('div','card');
   c.appendChild(el('p','old','原本的標籤：<s>'+Q[q].l+'</s>'));
   var f=el('div','final');

@@ -21,7 +21,7 @@ var CSS=':root{--bg:#FAF7F2;--ink:#1E242B;--co:#D95D39;--te:#2A6F68;--mu:#475569
 '*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.55}p{margin:0}'+
 '.wrap{max-width:820px;margin:0 auto;padding:18px 16px 110px;display:flex;flex-direction:column;gap:14px}.host{max-width:none;padding:18px 28px 120px}'+
 'h1{font-size:clamp(28px,5vw,44px);font-weight:900;margin:0;line-height:1.25}h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;margin:0;line-height:1.4}'+
-'.kick{font-size:18px;font-weight:700;color:var(--co);letter-spacing:2px}.lead{font-size:clamp(19px,2.6vw,23px);color:var(--mu)}'+
+'.kick{font-size:18px;font-weight:700;color:var(--co);letter-spacing:2px}.kick.stu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;letter-spacing:1px}.kick .ks{white-space:nowrap;color:var(--ink)}.lead{font-size:clamp(19px,2.6vw,23px);color:var(--mu)}'+
 '.card{background:#fff;border:2px solid var(--ln);border-radius:20px;box-shadow:0 4px 24px rgba(30,36,43,.06);padding:clamp(14px,3vw,22px);display:flex;flex-direction:column;gap:10px}'+
 '.card.dark{background:#1E242B;border:0;color:#FAF7F2}.card.warm{background:var(--col);border-color:#F3D9CF}.card.cool{background:var(--tel);border-color:#CFE3E0}'+
 '.btn{font:inherit;font-size:clamp(20px,2.8vw,26px);font-weight:900;border:0;border-radius:16px;padding:14px 18px;background:var(--co);color:#fff;cursor:pointer;line-height:1.4;touch-action:manipulation}'+
@@ -32,7 +32,7 @@ var CSS=':root{--bg:#FAF7F2;--ink:#1E242B;--co:#D95D39;--te:#2A6F68;--mu:#475569
 '.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.roomcode{font-size:64px;font-weight:900;letter-spacing:10px;color:var(--te);line-height:1}'+
 '.me{width:min(30vw,140px)}.me svg{display:block;width:100%;height:auto;max-height:26vh}'+
 '.crowd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.av{width:88px;display:flex;flex-direction:column;align-items:center;gap:2px}.av svg{width:66px;height:84px}.av .tag{font-weight:900;font-size:17px;border-radius:999px;padding:0 10px;min-height:26px}'+
-'.big{font-size:clamp(56px,12vw,110px);font-weight:900;line-height:1;text-align:center}.stat{font-size:30px;font-weight:900}'+
+'.big{font-size:clamp(56px,12vw,110px);font-weight:900;line-height:1;text-align:center}.stat{font-size:30px;font-weight:900}.host .rules{font-size:clamp(22px,1.7vw,30px);line-height:1.6}.host .rules p+p{margin-top:6px}'+
 '.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:12px;background:rgba(30,36,43,.94)}'+
 '.waitbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:2px solid var(--ln);border-radius:16px;padding:10px 16px;font-size:20px}.waitbox.done{border-color:var(--te);color:var(--te)}'+
 '.wseats{display:flex;flex-wrap:wrap;gap:6px}.wseats i{font-style:normal;font-weight:900;font-size:20px;min-width:40px;text-align:center;border:2px solid var(--co);color:var(--co);border-radius:10px;padding:0 6px}'+
@@ -85,7 +85,7 @@ R.start=function(cfg){
    '<div style="text-align:right">'+(K?'<p class="lead">免房號</p>':'<p class="lead">房號</p><p class="roomcode">'+H.room+'</p>')+net(conn.ok())+
    '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn gh sm" data-act="replay">同一班重玩</button><button class="btn gh sm" data-act="newRoom">清空紀錄・換新班級</button></div></div></div>';
    if(H.ph==='lobby'){h+='<div class="card"><h2>已經進場：'+n+' 人</h2><div class="crowd">'+(Object.keys(H.seats).map(Number).sort(function(a,b){return a-b}).map(function(s){return R.avatar(s,'#94A3B8','','release')}).join('')||'<p class="lead">還沒有人進場。</p>')+
-    '</div><p class="net">選錯座號的同學：點他的小人，就能把座號空出來。</p></div>'+(cfg.rules?'<div class="card">'+cfg.rules+'</div>':'')+
+    '</div><p class="net">選錯座號的同學：點他的小人，就能把座號空出來。</p></div>'+(cfg.rules?'<div class="card rules">'+cfg.rules+'</div>':'')+
     '<button class="btn te" '+(n>=(cfg.minPlayers||1)?'':'disabled')+' data-act="startGame">'+(cfg.startLabel||'大家都進場了，開始')+'</button>'}
    else h+=waitBox()+cfg.hostView(H);
    app.innerHTML=h+'</div>';drawBar()}
@@ -108,7 +108,7 @@ R.start=function(cfg){
   };
   document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el||el.disabled)return;var a=el.getAttribute('data-act'),arg=el.getAttribute('data-arg');
    if(SACT[a])SACT[a](arg);else if(cfg.sact&&cfg.sact[a])cfg.sact[a](ST,S.seat,api,arg)});
-  function draw(){var mine=ST&&S.seat&&ST.seats[S.seat]===CID,h='<div class="wrap"><p class="kick">'+cfg.title+'・全班連線'+(mine?'　｜　我是 '+S.seat+' 號':'')+'</p>';
+  function draw(){var mine=ST&&S.seat&&ST.seats[S.seat]===CID,h='<div class="wrap"><p class="kick stu"><span>'+cfg.title+'</span>'+(mine?'<span class="ks">我是 '+S.seat+' 號</span>':'')+'</p>';
    if(!S.room||!conn2)h+='<h1>輸入房號</h1><p class="lead">看大螢幕右上角的 4 個數字。</p><input id="code" class="code" inputmode="numeric" maxlength="4" value="'+esc(S.room)+'"><button class="btn te" data-act="enter">進入</button>';
    else if(!ST)h+='<h2>正在連線……</h2><p class="lead">如果一直停在這裡，請確認老師已經打開大螢幕。</p>'+(K?'':'<button class="btn gh" data-act="again">重新輸入房號</button>');
    else if(!mine){h+='<h1>按下你的座號</h1><p class="lead">灰色的座號已經有人選了。按錯了請舉手告訴老師。</p><div class="seats">';

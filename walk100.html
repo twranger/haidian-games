@@ -26,7 +26,8 @@
 .hb .bw{background:#EEE9E1;border-radius:10px;height:44px;overflow:hidden;display:flex}
 .hb .bw i{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-style:normal;font-weight:900;font-size:22px;height:100%;border-radius:10px}
 .steps{display:flex;gap:6px;justify-content:center}.steps i{width:14px;height:14px;border-radius:7px;background:#E3DED7}.steps i.on{background:#D95D39}
-</style>
+.st .pr{white-space:nowrap}.st .sub{font-size:16px;font-weight:700;color:#64748B}.walk span{display:block;white-space:nowrap}
+@media(max-width:560px){.shop{grid-template-columns:1fr;gap:6px}.walk{display:flex;justify-content:center;gap:8px}.walk span{display:inline}.walk .ar{transform:rotate(90deg)}.st{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;text-align:left;padding:10px 16px}.st .sub{order:3;width:100%}.st .pr{font-size:34px}}ul.rv{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:21px}</style>
 </head>
 <body>
 <script>
@@ -60,10 +61,10 @@ ROOM.start({
    if(L.sent)h+='<h1>送出了！</h1><p class="lead">看大螢幕，等老師揭曉。</p>';
    else if(i<3){var it=item(g,me,i);
     h+='<div class="steps">'+[0,1,2].map(function(j){return '<i class="'+(j<=i?'on':'')+'"></i>'}).join('')+'</div><h1>第 '+(i+1)+' 題：買'+it.n+'</h1><p class="item">'+it.n+'</p>'+
-     '<div class="shop"><div class="st"><span class="nm">你在 A 店</span><span class="pr">'+money(it.a)+' 元</span></div><div class="walk">走路<br>5 分鐘<br>→</div><div class="st b"><span class="nm">B 店（同款、同規格）</span><span class="pr">'+money(it.b)+' 元</span></div></div>'+
+     '<div class="shop"><div class="st"><span class="nm">你在 A 店</span><span class="pr">'+money(it.a)+' 元</span></div><div class="walk"><span>走路</span> <span>5 分鐘</span> <span class="ar">→</span></div><div class="st b"><span class="nm">B 店</span><span class="sub">同款、同規格</span><span class="pr">'+money(it.b)+' 元</span></div></div>'+
      '<p class="lead" style="text-align:center">走過去，可以少付 <b>100 元</b>。你會走過去 B 店買嗎？</p><div class="two"><button class="btn gh" data-act="c" data-arg="1">走過去 B 店</button><button class="btn gh" data-act="c" data-arg="0">不走，在 A 店買</button></div>'}
    else h+='<h1>3 題都選好了</h1><p class="lead">你的選擇：'+L.v.map(function(v,j){return item(g,me,j).n+(v?' 走過去':' 不走')}).join('、')+'</p><button class="btn" data-act="send">送出</button>'}
-  else if(ST.ph==='reveal')h+='<h1>看大螢幕！</h1><div class="card"><p class="lead">你拿到的是：'+[0,1,2].map(function(j){return item(g,me,j).n}).join('、')+'。<br>別人拿到的可能是另一樣東西，可是每一題都是少付 100 元。</p></div>';
+  else if(ST.ph==='reveal')h+='<h1>看大螢幕！</h1><div class="card"><p class="lead">你拿到的是</p><ul class="rv">'+[0,1,2].map(function(j){return '<li>第 '+(j+1)+' 題：<b>'+item(g,me,j).n+'</b></li>'}).join('')+'</ul></div><div class="card"><p class="lead">別人拿到的可能是另一樣東西。<br>可是每一題，都是少付 100 元。</p></div>';
   else h+='<h1>等老師開始</h1><p class="lead">等一下要去買 3 樣東西。</p>';
   return h},
  sact:{
