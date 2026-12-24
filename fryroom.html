@@ -75,12 +75,25 @@ function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString
 function connectAll(subs){BROKERS.forEach(function(u,i){var c;try{c=mqtt.connect(u,{connectTimeout:10000,reconnectPeriod:3000,clientId:'hdfry_'+uid()})}catch(e){return}
  CL.push(c);c.on('connect',function(){UP[i]=1;subs.forEach(function(t){c.subscribe(t)});netShow()});
  c.on('close',function(){UP[i]=0;netShow()});
- c.on('message',function(t,m){var d;try{d=JSON.parse(m.toString())}catch(e){return}
+ c.on('message',function(t,m){var d;try{d=clean(JSON.parse(m.toString()))}catch(e){return}
+  if(!d||typeof d!=='object'||Array.isArray(d))return;
   if(d.id){if(SEEN[d.id])return;SEEN[d.id]=1}handlers.forEach(function(h){h(t,d)})})})}
 function pub(t,obj,retain){obj.id=uid();var s=JSON.stringify(obj);CL.forEach(function(c){if(c.connected)c.publish(t,s,{qos:0,retain:!!retain})})}
 function netOK(){return Object.keys(UP).some(function(k){return UP[k]})}
 function netShow(){var e=document.getElementById('net');if(!e)return;var ok=netOK();e.className='net'+(ok?'':' off');e.innerHTML='連線：<b>'+(ok?'正常':'連線中…')+'</b>'}
 function esc(s){return String(s).replace(/[<>&"]/g,'')}
+/* 公開服務上誰都能發訊息：收到的內容一律先洗過再用。字串裡會被當成網頁語法的符號換成全形，數字欄位轉成數字。 */
+var BAD={'<':'＜','>':'＞','&':'＆','"':'＂',"'":'＇','`':'｀'};
+function clean(v,n){n=n||0;if(typeof v==='string')return v.replace(/[<>&"'`]/g,function(c){return BAD[c]});
+ if(v===null||typeof v!=='object')return v;if(n>12)return null;
+ if(Array.isArray(v))return v.map(function(x){return clean(x,n+1)});
+ var o={};Object.keys(v).forEach(function(k){if(k!=='__proto__')o[clean(k)]=clean(v[k],n+1)});return o}
+function num(v){v=+v;return isFinite(v)?v:0}
+function seatNum(v){return v==null?null:num(v)}
+function numMap(o){var r={};if(o&&typeof o==='object')Object.keys(o).forEach(function(k){if(+k>=1&&+k<=35&&o[k]!=null)r[+k]=num(o[k])});return r}
+function normState(d){var seats={};if(d.seats&&typeof d.seats==='object')Object.keys(d.seats).forEach(function(k){if(+k>=1&&+k<=35&&d.seats[k]!=null)seats[+k]=esc(d.seats[k])});
+ return {ph:String(d.ph),hard:d.hard?1:0,r:num(d.r),price:num(d.price),lead:seatNum(d.lead),sec:seatNum(d.sec),secAmt:num(d.secAmt),left:num(d.left),bids:numMap(d.bids),stops:numMap(d.stops),seats:seats,
+  hist:(Array.isArray(d.hist)?d.hist:[]).map(function(x){x=x||{};return {r:num(x.r),price:num(x.price),lead:seatNum(x.lead),sec:seatNum(x.sec),secAmt:num(x.secAmt)}})}}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 var STEP=5,VALUE=100,MAXSEAT=35,QUIET=15;
 var app=document.getElementById('app');
@@ -188,7 +201,7 @@ else{
  var m=location.hash.match(/room=(\d{4})/);if(m)S.room=m[1];if(K)S.room=K;if(K)S.room=K;
  function T(){return 'hdfry/'+S.room+'/'}
  function send(o){o.cid=S.cid;o.seat=S.seat;pub(T()+'in',o)}
- function join(){handlers.push(function(t,d){if(t!==T()+'state')return;if(d.ph==='closed'){try{if(d.ts&&sessionStorage.getItem('hdclosed')==String(d.ts))return;sessionStorage.setItem('hdclosed',String(d.ts))}catch(e){}if(!K)S.room='';S.seat=null;ls('fryme-v1',S);location.reload();return}ST=d;lastSeen=Date.now();pending=false;
+ function join(){handlers.push(function(t,d){if(t!==T()+'state')return;if(d.ph==='closed'){try{if(d.ts&&sessionStorage.getItem('hdclosed')==String(d.ts))return;sessionStorage.setItem('hdclosed',String(d.ts))}catch(e){}if(!K)S.room='';S.seat=null;ls('fryme-v1',S);location.reload();return}d=normState(d);ST=d;lastSeen=Date.now();pending=false;
    if(S.seat&&d.seats[S.seat]!==S.cid&&d.ph==='lobby'){S.seat=null;ls('fryme-v1',S)}render()});
   connectAll([T()+'state']);setTimeout(function(){send({t:'hello'})},1500);
   setTimeout(function(){if(!ST)render()},6000)}
