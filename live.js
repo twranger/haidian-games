@@ -11,6 +11,12 @@ L.key=(function(){try{var k=new URLSearchParams(location.search).get('k');return
 L.uid=function(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)};
 L.cid=function(){var c=ls('hd-cid');if(!c){c=L.uid();ls('hd-cid',c)}return c};
 L.esc=function(s){return String(s==null?'':s).replace(/[<>&"]/g,'')};
+/* 公開服務上誰都能發訊息：收到的內容一律先洗過，字串（含欄位名稱）裡會被當成網頁語法的符號換成全形，才交給各遊戲畫到畫面上。 */
+var BAD={'<':'＜','>':'＞','&':'＆','"':'＂',"'":'＇','`':'｀'};
+L.clean=function(v,n){n=n||0;if(typeof v==='string')return v.replace(/[<>&"'`]/g,function(c){return BAD[c]});
+ if(v===null||typeof v!=='object')return v;if(n>12)return null;
+ if(Array.isArray(v))return v.map(function(x){return L.clean(x,n+1)});
+ var o={};Object.keys(v).forEach(function(k){if(k!=='__proto__')o[L.clean(k)]=L.clean(v[k],n+1)});return o};
 function loadMqtt(cb){if(window.mqtt)return cb();var s=document.createElement('script');s.src=MQTT_SRC;s.onload=function(){cb()};s.onerror=function(){cb()};document.head.appendChild(s)}
 /* 連線：subs 要訂閱的主題；onmsg(topic,obj)；onstat(ok) */
 L.connect=function(subs,onmsg,onstat){
@@ -22,8 +28,9 @@ L.connect=function(subs,onmsg,onstat){
    CL.push(c);
    c.on('connect',function(){UP[i]=1;subs.forEach(function(t){c.subscribe(t)});onstat&&onstat(true)});
    c.on('close',function(){UP[i]=0;onstat&&onstat(api.ok())});
-   c.on('message',function(t,m){var d;try{d=JSON.parse(m.toString())}catch(e){return}
-    if(d&&d.id){if(SEEN[d.id])return;SEEN[d.id]=1}onmsg(t,d)})})});
+   c.on('message',function(t,m){var d;try{d=L.clean(JSON.parse(m.toString()))}catch(e){return}
+    if(!d||typeof d!=='object'||Array.isArray(d))return;
+    if(d.id){if(SEEN[d.id])return;SEEN[d.id]=1}onmsg(t,d)})})});
  return api};
 
 /* ===== 學生端：遊戲做完以後，把結果送到老師的大螢幕（全班統計看板） =====
